@@ -37,8 +37,8 @@ nav button{flex-direction:column;gap:2px;font-size:13px;padding:5px 2px;backgrou
 <nav id="nav" aria-label="Chapters"></nav>
 </div>
 <style>
-.cats{flex:1;min-height:0;overflow:hidden;display:flex;flex-wrap:wrap;gap:0 16px;align-content:flex-start}.cat h3{font-size:15px;height:24px;line-height:24px;color:var(--mako);white-space:nowrap}.cat>div{display:grid;gap:6px}.sm small,.sm .plinth{display:none}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}.facts div{background:var(--slab);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--dim);line-height:1.2}.facts b{display:block;color:var(--ink);font-size:17px;margin-top:2px}.tip{background:#3a2f10;color:var(--gold);border-radius:12px;padding:9px 12px;font-size:16px;text-align:center}.lit>*{animation:lit 1.1s ease-out}@keyframes lit{0%,30%{filter:brightness(0);transform:scale(.8)}55%{filter:brightness(2.5)}}
-.hero{flex:0 0 30%;min-height:96px;border-radius:16px;overflow:hidden;position:relative;background:#062c2b}.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.cats{flex:1;min-height:0;overflow:hidden;display:flex;flex-wrap:wrap;gap:0 16px;align-content:flex-start}.cat h3{font-size:14px;height:21px;line-height:21px;color:var(--mako);white-space:nowrap}.cat>div{display:grid;gap:6px}.sm small,.sm .plinth{display:none}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}.facts div{background:var(--slab);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--dim);line-height:1.2}.facts b{display:block;color:var(--ink);font-size:17px;margin-top:2px}.tip{background:#3a2f10;color:var(--gold);border-radius:12px;padding:9px 12px;font-size:16px;text-align:center}.lit>*{animation:lit 1.1s ease-out}@keyframes lit{0%,30%{filter:brightness(0);transform:scale(.8)}55%{filter:brightness(2.5)}}
+.hero{flex:0 0 24%;min-height:92px;border-radius:16px;overflow:hidden;position:relative;background:#062c2b}.hero svg{position:absolute;inset:0;width:100%;height:100%}
 .hero>div{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,#021513e6)}.hero h2{font-size:clamp(22px,5vw,36px)}.hero p{font-size:14px;color:var(--mako)}
 .row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}
 .big{width:100%;min-height:56px;font-size:19px;flex:none}
@@ -47,8 +47,11 @@ nav button{flex-direction:column;gap:2px;font-size:13px;padding:5px 2px;backgrou
 .tile .art{flex:1;min-height:0;width:100%;display:grid;place-items:center;overflow:hidden}.tile .art>*{width:100%;height:100%;object-fit:contain}
 .tile.on{border:2px solid var(--mako);background:var(--slab);color:var(--ink)}.tile.on.boss{border-color:var(--gold)}.tile small{font-size:13px;line-height:1.1;padding:3px 4px 5px;width:100%;text-align:center;overflow-wrap:anywhere}
 .tile .art,.pic{grid-template:minmax(0,1fr)/minmax(0,1fr)}.tile.sil{border-style:solid;background:linear-gradient(#1f7a68,#0d4139)}.tile.sil .art>*{filter:brightness(0);opacity:.9;padding:5px}.pic.sil{background:linear-gradient(#1f7a68,#0d4139);border-radius:16px;padding:14px}.pic.sil>*{filter:brightness(0)}.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}img{-webkit-touch-callout:none;user-select:none;-webkit-user-drag:none}.tile .art img,.pic img{pointer-events:none}.tile.on.mon .art img,.tile.on.boss .art img,.tile.on.party .art img{padding:4px}
+.ctabs{grid-template-columns:repeat(7,1fr)!important}.who{display:flex;gap:6px;flex:none}.who button{width:50px;height:50px;padding:3px;overflow:hidden}.who button>*{width:100%;height:100%;object-fit:contain;pointer-events:none}.who button[aria-pressed=true]{border-color:var(--gold);background:#17544a}.tile.lim{justify-content:center;align-items:center;gap:3px;padding:6px;border-color:var(--gold);text-align:center}.tile.lim b{font-size:13px;color:var(--gold)}.tile.lim span{font:800 16px/1.1 Oxanium,sans-serif}.burst{color:var(--gold)}
+.hold{border:2px solid var(--gold);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;animation:beat 1.8s infinite}.hold .qm{color:var(--gold);position:relative}.hold.charging{animation:none;z-index:2;overflow:visible}.hold .fill{position:absolute;left:0;right:0;bottom:0;height:calc(var(--p,0)*100%);background:linear-gradient(#fff6cf,#ffc94d 30%,#ff6b57);border-radius:9px;opacity:.95}.hold.charging .qm{color:#2b0b00}
+@keyframes beat{50%{box-shadow:0 0 16px #ffc94d99}}#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}.flash{position:fixed;inset:0;background:#fff8e0;pointer-events:none;z-index:8;animation:fl .7s ease-out forwards}@keyframes fl{to{opacity:0}}.quake{animation:qk .55s linear}@keyframes qk{0%,100%{transform:none}15%{transform:translate(-9px,6px)}30%{transform:translate(8px,-7px)}45%{transform:translate(-6px,-4px)}60%{transform:translate(5px,4px)}80%{transform:translate(-2px,2px)}}
 .qm{display:grid;place-items:center;font:800 30px/1 Oxanium,sans-serif;color:#4f8f80}.plinth{height:16%;width:78%;max-height:22px;background:linear-gradient(#2c6f63,#134840);border-radius:4px 4px 0 0;margin:0 auto;flex:none}
-.pager{flex:none;display:flex;align-items:center;justify-content:center;gap:14px;font-size:14px;color:var(--dim)}.pager button{width:52px;padding:0}
+.pager{flex:none;min-height:44px;display:flex;align-items:center;justify-content:center;gap:14px;font-size:14px;color:var(--dim)}.pager button{width:52px;padding:0}
 .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;flex:none}.tabs button{padding:4px 2px;font-size:13px;flex-direction:column;gap:2px;line-height:1.1}.tabs button[aria-pressed=true]{background:var(--mako);color:#03231a;border-color:var(--mako)}
 .card{flex:1;min-height:0;background:var(--slab);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}.card .scene{flex:1;min-height:60px;position:relative}.card .scene svg{position:absolute;inset:0;width:100%;height:100%}.card .txt{padding:12px 16px 14px;display:grid;gap:8px}
 .stamp{position:absolute;right:14px;top:14px;border:4px solid var(--gold);color:var(--gold);border-radius:50%;width:92px;height:92px;display:grid;place-items:center;text-align:center;transform:rotate(-12deg);font:800 14px/1.1 Oxanium,sans-serif;background:#021513cc}
@@ -60,9 +63,9 @@ nav button{flex-direction:column;gap:2px;font-size:13px;padding:5px 2px;backgrou
 .li{width:100%;height:100%;justify-content:flex-start;text-align:left;padding:4px 10px;font-size:15px;line-height:1.15}.li.on{border-color:var(--mako)}.li span{flex:1}.li em{font-style:normal;font-size:13px;color:var(--dim)}
 .dn{font-size:15px;line-height:1.35}.dn p{background:var(--slab);border-radius:12px;padding:10px 12px;height:100%;overflow:hidden}.dn b{color:var(--gold);display:block}
 @media(min-width:700px){.tile small{font-size:15px}nav button{font-size:15px}.dn{font-size:17px}}
-@media(max-height:580px){.dn{font-size:13px}.big{min-height:48px;font-size:17px}.keys button{min-height:44px}}
+@media(max-width:560px){.ctabs span{display:none}}@media(max-height:640px){.big{min-height:46px;font-size:17px}}@media(max-height:580px){.dn{font-size:13px}.big{min-height:48px;font-size:17px}.keys button{min-height:44px}}
 </style>
-<div id="ov"></div>
+<div id="ov"></div><canvas id="fx" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
 <symbol id="i-party" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M3 20c0-4 2.600-6 6-6s6 2 6 6M16 5a3.300 3.300 0 0 1 0 6.400M18 14.500c2 .8 3 2.700 3 5.500"/></symbol>
@@ -70,6 +73,8 @@ nav button{flex-direction:column;gap:2px;font-size:13px;padding:5px 2px;backgrou
 <symbol id="i-mon" viewBox="0 0 24 24"><path d="M5 20V9L3 4l5 2h8l5-2-2 5v11l-3.500-2L12 20l-3.500-2zM9 11v1M15 11v1"/></symbol>
 <symbol id="i-mat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 11a4 4 0 0 1 4-4"/></symbol>
 <symbol id="i-sum" viewBox="0 0 24 24"><path d="M12 3l2.500 6.500L21 12l-6.500 2.500L12 21l-2.500-6.500L3 12l6.500-2.500z"/></symbol>
+<symbol id="i-wep" viewBox="0 0 24 24"><path d="M20 4l-1 5-8.500 8.500-4-4L15 5zM5 12l7 7M8 16l-4 4"/></symbol>
+<symbol id="i-lim" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3v18M5 7h11l3 3-3 3H5zM8 21h8"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14"/></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="1"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1"/></symbol>
@@ -81,34 +86,40 @@ nav button{flex-direction:column;gap:2px;font-size:13px;padding:5px 2px;backgrou
 </defs></svg>
 <script>
 {
-const VERSION='1.6';
+const VERSION='1.9';
 /* Totals only for anything not written up yet, so nothing ahead can leak from this file. */
-const KIND={party:['Friends',9],mon:['Enemies',223],boss:['Bosses',41],mat:['Materia',67],sum:['Summons',16]};
+const KIND={party:['Friends',9],mon:['Enemies',223],boss:['Bosses',41],mat:['Materia',67],sum:['Summons',16],wep:['Weapons',0]};
 const TOTAL=Object.values(KIND).reduce((a,k)=>a+k[1],0);
 /* id | name | look | line. The last chapter in the list is the end of what is written. */
 const CH=[
 {t:'The night raid',scene:'reactor',say:'Cloud and his new team sneaked into a giant reactor and made a daring escape.',items:{
+wep:['buster|Buster Sword|cloud|Almost as big as he is.','gatling|Gatling Gun|barret|Rat-a-tat-tat! It spins as it fires.','assault|Assault Gun|barret|A stronger gun, won from the first big boss.'],
 party:['cloud|Cloud|C|A quiet fighter with a very big sword.','barret|Barret|B|He is loud, he is brave, and he leads the team.'],
 mat:['lightning|Lightning|#4fe08a|Zap! Great against machines.','ice|Ice|#4fe08a|A freezing cold blast.','restore|Restore|#4fe08a|Heals your friends.'],
 mon:['mp|MP|man|A guard on patrol.','hound|Guard Hound|dog|A guard dog with a nasty bite.','mono|Mono Drive|bot|A floating machine that casts fire.','grunt|Grunt|man|A soldier with blades on his arms.','ray|1st Ray|bot|A laser on the lookout.','sweeper|Sweeper|bot|A stomping robot with big guns.'],
 boss:['scorp|Guard Scorpion|bot|The first big boss. Watch out for that tail!']}},
 {t:'Under the plate',scene:'city',say:'The team hid out in the slums, and Tifa joined the adventure.',items:{
+wep:['leather|Leather Glove|tifa|Simple gloves for powerful punches.'],
 party:['tifa|Tifa|T|Kind, strong, and amazing with her fists.'],mat:['fire|Fire|#4fe08a|A burst of flame.','all|All|#58b7ff|Makes one spell hit everybody.']}},
 {t:'The second reactor',scene:'reactor',say:'The next reactor was a trap! A giant robot attacked, and Cloud took a very big fall.',items:{
 mon:['blugu|Blugu|crit|A floating blob that likes the dark.','chuse|Chuse Tank|crit|It rolls up and charges.','proto|Proto Machinegun|bot|A gun fixed to the spot.','rocket|Rocket Launcher|bot|It fires rockets. Duck!','smogger|Smogger|bot|A robot that puffs out smoke.','special|Special Combatant|man|A tougher kind of guard.','taste|Blood Taste|dog|A fierce beast with a long snout.','grash|Grashtrike|crit|A bug that shoots sticky thread.'],
 boss:['airb|Air Buster|bot|A giant robot. Hit it from behind!']}},
 {t:'The flower girl',scene:'church',say:'Cloud landed in a bed of flowers, met Aeris, and became her bodyguard.',items:{
+wep:['gstick|Guard Stick|aeris|A staff that helps keep her safe.'],
 party:['aeris|Aeris|A|She grows flowers where nothing else will.'],
 mat:['cover|Cover|#c58bff|Jump in front to protect a friend.'],
 mon:['hedge|Hedgehog Pie|crit|A little spiky troublemaker.','vice|Vice|man|A sneaky thief who grabs and runs.','whole|Whole Eater|crit|A big bug with a big appetite.','hell|Hell House|house|It is a house. It fights!']}},
 {t:'The bright market',scene:'market',say:'The team tricked their way into a mansion, then tumbled down into the sewers.',items:{
+wep:['metalk|Metal Knuckle|tifa|Spiky metal gloves. Ouch!','mrod|Mythril Rod|aeris|A shiny staff with a ring at each end.'],
 mat:['steal|Steal|#ffd84f|Grab an item from a monster.'],
 mon:['lackey|Corneo\'s Lackey|man|He works for the boss of the mansion.','scotch|Scotch|man|Another of the mansion\'s guards.','ceasar|Ceasar|crit|A soggy sewer creature.','sahagin|Sahagin|fish|A fishy fighter with a spear.'],
 boss:['aps|Aps|crit|A sewer monster that makes giant waves.']}},
 {t:'Race to the tower',scene:'train',say:'They raced through a spooky train yard to save their home, but the plate came down.',items:{
+wep:['strike|Striking Staff|aeris|A very strong staff, stolen from Eligor.'],
 mon:['crip|Cripshay|crit|A beetle that lives in old trains.','deen|Deenglow|ghost|A spooky floater that loves magic.','ghost|Ghost|ghost|Boo! It can vanish.','eligor|Eligor|ghost|A strange rider on wheels.','aero|Aero Combatant|man|A guard who can fly.'],
 boss:['reno|Reno|man|Fast, cheeky, and trouble.']}},
 {t:'The tallest building',scene:'pillar',say:'The team climbed a giant tower to rescue Aeris, and met a brave new friend.',items:{
+wep:['hardedge|Hardedge|cloud|A chunky blade, stolen from a SOLDIER:3rd.','mclip|Mythril Clip|red|He wears it in his mane.'],
 party:['red|Red XIII|R|A clever, four-legged friend with a fiery tail.'],
 mat:['sense|Sense|#ffd84f|Shows how strong an enemy is.','elemental|Elemental|#58b7ff|Adds magic power to swords and armour.','poison|Poison|#4fe08a|A green cloud that hurts over time.','eskill|Enemy Skill|#ffd84f|Learn the monsters\' own moves!'],
 mon:['mgun|Machine Gun|bot|A gun guarding the halls.','laser|Laser Cannon|bot|It shoots a hot beam.','vargid|Vargid Police|crit|A bug-like guard.','gren|Grenade Combatant|man|He throws grenades.','sword|Sword Dance|bot|A spinning machine of blades.','mighty|Mighty Grunt|man|It has a surprise under its armour.','hammer|Hammer Blaster|bot|It smashes with a giant hammer.','warn|Warning Board|bot|A sign that calls for help.','moth|Moth Slasher|bot|A fast, slicing robot.','sol3|SOLDIER:3rd|man|A member of an elite army.','brain|Brain Pod|crit|A gooey thing from a laboratory.','zen|Zenene|dog|A wild laboratory beast.'],
@@ -126,10 +137,22 @@ const NOTES=[
 [['Nothing to miss','After this you leave the city, and the written part of the book ends. Ask Claude for the next pages before you get here.']]];
 /* foes: level / health / weak to */
 const FOE={mp:'2/30/',hound:'3/42/',mono:'2/28/wind',grunt:'7/40/',ray:'4/18/lightning',sweeper:'8/140/lightning',blugu:'4/120/lightning, wind',chuse:'6/36/',proto:'4/100/lightning',rocket:'5/50/lightning',smogger:'8/90/',special:'9/60/',taste:'8/72/',grash:'8/42/',hedge:'6/40/ice',vice:'7/68/',whole:'9/72/',hell:'11/450/',lackey:'8/42/',scotch:'11/150/',ceasar:'8/120/ice',sahagin:'10/150/',crip:'8/100/',deen:'10/120/wind',ghost:'10/130/fire',eligor:'12/300/',aero:'11/190/wind, gravity',mgun:'8/155/lightning',laser:'8/155/lightning',vargid:'9/140/',gren:'10/130/',sword:'11/160/',mighty:'12/230/',hammer:'12/210/lightning',warn:'12/270/',moth:'13/260/lightning',sol3:'13/250/fire',brain:'15/240/holy',zen:'14/250/holy',scorp:'12/800/lightning',airb:'15/1200/lightning',aps:'18/1800/fire',reno:'17/1000/',h0512:'19/1000/',hundred:'18/1600/lightning',heli:'19/1000/lightning, wind',rufus:'21/500/',motor:'19/2600/lightning'};
-const FACT={cloud:['Weapon|Giant swords','First Limit Break|Braver','Best at|Big sword hits'],barret:['Weapon|A gun for an arm','First Limit Break|Big Shot','Best at|Hitting from far away'],tifa:['Weapon|Fighting gloves','First Limit Break|Beat Rush','Best at|Punching combos'],aeris:['Weapon|Magic staffs','First Limit Break|Healing Wind','Best at|Magic and healing'],red:['Weapon|Special hair clips','First Limit Break|Sled Fang','Best at|A bit of everything'],
+const FACT={cloud:['Weapon|Giant swords','Job|Sword for hire','Best at|Big sword hits'],barret:['Weapon|A gun for an arm','Job|Team leader','Best at|Hitting from far away'],tifa:['Weapon|Fighting gloves','Job|Runs the hideout','Best at|Punching combos'],aeris:['Weapon|Magic staffs','Job|Flower seller','Best at|Magic and healing'],red:['Weapon|Special hair clips','What is he?|A clever beast','Best at|A bit of everything'],
 lightning:['Type|Magic','Spell|Bolt','Grows into|Bolt 2, Bolt 3'],ice:['Type|Magic','Spell|Ice','Grows into|Ice 2, Ice 3'],fire:['Type|Magic','Spell|Fire','Grows into|Fire 2, Fire 3'],restore:['Type|Magic','Spell|Cure','Grows into|Cure 2, Regen, Cure 3'],poison:['Type|Magic','Spell|Bio','Grows into|Bio 2, Bio 3'],all:['Type|Support','How to use it|Link it to a spell'],elemental:['Type|Support','How to use it|Link it to magic'],cover:['Type|Independent','How to use it|Just wear it'],steal:['Type|Command','Move|Steal','Grows into|Mug'],sense:['Type|Command','Move|Sense'],eskill:['Type|Command','Moves to learn|24']};
+/* weapons: attack, how to get it */
+const GEAR={"buster":[18,"He starts with it"],"gatling":[14,"He starts with it"],"assault":[17,"Beat the Guard Scorpion"],"leather":[13,"She starts with it"],"gstick":[12,"She starts with it"],"metalk":[18,"Buy it in Wall Market"],"mrod":[16,"Buy it in Wall Market"],"strike":[32,"Steal it from Eligor"],"hardedge":[32,"Steal it from a SOLDIER:3rd"],"mclip":[24,"He starts with it"]};
+/* how many weapons each friend can collect in the whole game */
+const WTOT={cloud:16,barret:16,tifa:16,aeris:11,red:14};
+const LIM={cloud:['Braver|A mighty downward slash.','Cross-slash|Three slashes that can freeze an enemy.','Blade Beam|A wave of energy that hits everyone.','Climhazzard|He leaps up, dragging the sword with him.','Meteorain|Six blazing meteors fall from the sky.','Finishing Touch|A whirlwind that blows enemies away.','Omnislash|A storm of sword hits. The best of all!'],
+barret:['Big Shot|One huge fireball.','Mindblow|Drains all of an enemy\'s magic power.','Grenade Bomb|A big bomb that can hit everyone.','Hammerblow|One punch that can knock an enemy right out.','Satellite Beam|A beam from space hits everyone.','Ungarmax|Bullets fly everywhere.','Catastrophe|A giant energy blast, aimed from the air.'],
+tifa:['Beat Rush|A flurry of quick punches.','Somersault|A flipping kick.','Waterkick|A low, sweeping kick.','Meteodrive|She grabs the enemy and throws it.','Dolphin Blow|A punch with a leaping dolphin.','Meteor Strike|She jumps up high and hurls the enemy down.','Final Heaven|One glowing punch with a giant blast.'],
+aeris:['Healing Wind|A gentle breeze heals everyone.','Seal Evil|Stops enemies in their tracks.','Breath of the Earth|Cures the team when they are poorly.','Fury Brand|Fills up everyone else\'s Limit gauge.','Planet Protector|Nothing can hurt the team for a while.','Pulse of Life|Heals everyone and wakes up fallen friends.','Great Gospel|Heals everyone and keeps them safe.'],
+red:['Sled Fang|A fast, charging tackle.','Lunatic High|Makes the whole team quicker.','Blood Fang|A bite that gives him energy back.','Stardust Ray|Falling stars hit the enemies.','Howling Moon|He howls and becomes stronger and faster.','Earth Rave|Five powerful attacks in a row.','Cosmo Memory|A huge blast of fire and light.']};
+const LNUM={cloud:[8,120,7,320,6],barret:[9,80,8,160,6],tifa:[9,96,7,192,6],aeris:[8,80,6,160,5],red:[8,72,7,144,6]};
+const lname=(o,i)=>LIM[o][i].split('|')[0],learned=o=>Math.min(7,(S.found['lim-'+o]||{}).n|0),llevel=i=>(i>>1)+1;
+const lhow=(o,i)=>i===0?'Known from the start':i===6?'Find a secret item':i%2?`Use ${lname(o,i-1)} ${LNUM[o][i-1]} times`:`${IT[o].n} beats ${LNUM[o][i-1]} enemies`;
 const TIP={scorp:'Stop attacking when its tail goes up, or it fires a laser.',airb:'Hit it from behind for much more damage.',aps:'Fire magic works well. Heal up after its big wave.',reno:'If a friend is trapped in a pyramid, attack the pyramid to free them.',h0512:'Go for the big one. It keeps bringing its helpers back.',hundred:'It is out of reach, so use magic and long-range weapons.',heli:'It is out of reach, so use magic and long-range weapons.',rufus:'Cloud fights alone. Beat the guard beast first.',motor:'Lightning magic is your best friend here.'};
-const facts=id=>FOE[id]?(([l,h,w])=>['Level|'+l,'Health|'+(+h).toLocaleString('en-GB'),...(w?['Weak to|'+w[0].toUpperCase()+w.slice(1)]:[])])(FOE[id].split('/')):FACT[id]||[];
+const facts=id=>FOE[id]?(([l,h,w])=>['Level|'+l,'Health|'+(+h).toLocaleString('en-GB'),...(w?['Weak to|'+w[0].toUpperCase()+w.slice(1)]:[])])(FOE[id].split('/')):GEAR[id]?['Used by|'+IT[IT[id].look].n,'Attack|'+GEAR[id][0],'How to get it|'+GEAR[id][1]]:FACT[id]||[];
 const IT={},ORD={};for(const k in KIND)ORD[k]=[];
 CH.forEach((c,ci)=>{for(const k in c.items)c.items[k].forEach(s=>{const[id,n,look,line]=s.split('|');IT[id]={id,n,look,line,k,ci,no:ORD[k].length};ORD[k].push(id)})});
 const chItems=i=>Object.values(IT).filter(x=>x.ci===i);
@@ -140,9 +163,11 @@ let tab='today',ctab='party',pageNo={},dad=null,sheet=null,pinBuf='',modal=null;
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ic=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const cur=()=>Math.min(Math.max(0,S.main.chapter|0),CH.length),chapter=()=>CH[Math.min(cur(),CH.length-1)];
-const has=id=>!!S.found[id],count=k=>ORD[k].filter(has).length,allCount=()=>Object.keys(IT).filter(has).length;
+const has=id=>!!S.found[id],count=k=>ORD[k].filter(has).length,allCount=()=>Object.keys(IT).filter(id=>has(id)&&vis(IT[id])).length;
+/* a weapon stays out of sight until its owner has been revealed */
+const vis=x=>x.k!=='wep'||has(x.look),vItems=i=>chItems(i).filter(vis),mates=()=>ORD.party.filter(id=>has(id)&&WTOT[id]),total=()=>TOTAL+mates().reduce((a,o)=>a+WTOT[o],0),gear=o=>ORD.wep.filter(id=>IT[id].look===o);
 /* a chapter is ready to finish once its bosses are beaten, or every slot is full if it has none */
-const secReady=()=>{const c=cur();if(c>=CH.length)return false;const a=chItems(c),b=a.filter(x=>x.k==='boss');return (b.length?b:a).every(x=>has(x.id))};
+const secReady=()=>{const c=cur();if(c>=CH.length)return false;const a=vItems(c),b=a.filter(x=>x.k==='boss');return (b.length?b:a).every(x=>has(x.id))};
 function note(t){const n=$('#note');n.hidden=!t;n.textContent=t||''}
 /* one write at a time, with the change shown straight away */
 let chain=Promise.resolve();
@@ -151,13 +176,16 @@ function put(path,val){const[c,id]=path.split('/');
   else if(val)S[c]={...S[c],[id]:val};else{const o={...S[c]};delete o[id];S[c]=o}
   draw();if(!db){if(mode==='device')saveLocal();return}
   chain=chain.then(()=>val?db.doc(path).set(val):db.doc(path).delete()).catch(()=>note('That change did not save. Check the connection, then reopen the book.'))}
+/* clear many finds in one go */
+function wipe(ids){const o={...S.found};ids.forEach(id=>delete o[id]);S.found=o;draw();if(!db){if(mode==='device')saveLocal();return}
+  chain=chain.then(()=>Promise.all(ids.map(id=>db.doc('found/'+id).delete()))).catch(()=>note('The reset did not finish. Check the connection and try again.'))}
 const ready=()=>{if(mode==='opening'){note('Still opening the saved book. Try again in a moment.');return false}return true};
 
 /* pictures drawn by the book itself, used until a real one is added */
 const G={bot:'<path d="M30 34h40v28H30zM38 62v16M62 62v16M30 42H18v16M70 42h12v16"/><circle cx="50" cy="47" r="7" fill="currentColor"/>',man:'<circle cx="50" cy="30" r="11"/><path d="M28 80c0-22 8-33 22-33s22 11 22 33M50 47v20"/>',dog:'<path d="M20 42l12-14 8 10h26l12 8v10H66v22M32 50v28M46 58v20M78 46l8-12"/><circle cx="33" cy="38" r="2.500" fill="currentColor"/>',crit:'<path d="M24 62c0-20 10-32 26-32s26 12 26 32c0 8-52 8-52 0zM30 34L22 20M70 34l8-14M32 70l-6 10M50 70v12M68 70l6 10"/><circle cx="42" cy="48" r="3" fill="currentColor"/><circle cx="58" cy="48" r="3" fill="currentColor"/>',ghost:'<path d="M28 78V44a22 22 0 0 1 44 0v34l-7-7-8 7-7-7-7 7-8-7z"/><circle cx="42" cy="45" r="3" fill="currentColor"/><circle cx="58" cy="45" r="3" fill="currentColor"/>',house:'<path d="M20 48l30-26 30 26M28 44v34h44V44M44 78V60h12v18M36 52h6M58 52h6"/>',fish:'<path d="M18 50c12-20 38-20 50 0-12 20-38 20-50 0zM68 50l16-14v28z"/><circle cx="34" cy="46" r="3" fill="currentColor"/>'};
 const P={reactor:'<path d="M20 100V52l14-18h32l14 18v48z" fill="#0f5148"/><path d="M34 34h32l-5-12H39z" fill="#1c7463"/><circle cx="50" cy="66" r="15" fill="#6ff2b4"/><circle cx="50" cy="66" r="8" fill="#eafff5"/><path d="M42 20q-8-8 0-18M56 20q8-9 1-18" stroke="#6ff2b4" stroke-width="4" fill="none"/>',city:'<path d="M4 100V60h16V42h14v24h12V30h18v36h10V48h14v52z" fill="#0f5148"/><path d="M24 50h6M24 60h6M50 38h8M50 50h8M50 62h8M78 58h6M78 70h6M9 70h7" stroke="#ffc94d" stroke-width="4"/>',church:'<path d="M20 100V56l30-26 30 26v44z" fill="#175a4e"/><path d="M50 30V10M43 17h14" stroke="#eafff5" stroke-width="4"/><path d="M40 100V72a10 10 0 0 1 20 0v28z" fill="#ffe9a6"/><path d="M26 98l0-9M34 98v-7M66 98v-7M74 98v-9" stroke="#ffc94d" stroke-width="6" stroke-linecap="round"/>',flower:'<path d="M50 100V56M50 84q-18-2-20-16M50 78q16-2 20-14" stroke="#36b67d" stroke-width="5" fill="none"/><g fill="#ffd84f"><circle cx="50" cy="28" r="10"/><circle cx="64" cy="38" r="10"/><circle cx="59" cy="54" r="10"/><circle cx="41" cy="54" r="10"/><circle cx="36" cy="38" r="10"/></g><circle cx="50" cy="43" r="9" fill="#fff6d6"/>',market:'<path d="M12 100V46h76v54z" fill="#43223a"/><path d="M8 46l8-18h68l8 18z" fill="#ff6b57"/><path d="M28 28l-5 18M43 28l-2 18M57 28l2 18M72 28l5 18" stroke="#ffe9a6" stroke-width="5"/><path d="M20 58h26v24H20zM56 58h24v42H56z" fill="#ffc94d"/>',pipe:'<circle cx="50" cy="52" r="36" fill="#1c5e53"/><circle cx="50" cy="52" r="27" fill="#021513"/><path d="M26 64q12-7 24 0t24 0v36H26z" fill="#3fae86"/>',train:'<path d="M18 26h64v54H18z" fill="#28695e"/><path d="M26 36h20v18H26zM54 36h20v18H54z" fill="#ffe9a6"/><circle cx="32" cy="82" r="8" fill="#021513"/><circle cx="68" cy="82" r="8" fill="#021513"/><path d="M4 94h92" stroke="#a5cfc0" stroke-width="4"/>',pillar:'<path d="M34 100V14h32v86z" fill="#1a6557"/><path d="M24 14h52v-8H24zM26 100V56h12v44zM62 100V44h12v56z" fill="#0f5148"/><path d="M42 24h16M42 36h16M42 48h16M42 60h16M42 72h16M42 84h16" stroke="#6ff2b4" stroke-width="5"/>',road:'<path d="M38 30h24l34 70H4z" fill="#17443d"/><path d="M50 36v8M50 54v12M50 78v18" stroke="#ffc94d" stroke-width="4"/><circle cx="50" cy="22" r="12" fill="#ff9a5c"/>'};
 /* Pictures come straight from the Final Fantasy Wiki when shown. If one fails: a picture proxy, then the book's own drawing. */
-const WIKI='https://static.wikia.nocookie.net/finalfantasy/images/',IMG={"scorp":"5/5e/Guard_scorpionFFVII.png","airb":"e/e8/Air_buster.png","aps":"b/b5/Aps.png","reno":"6/63/Reno_enemyFFVII.png","h0512":"1/1d/Sample_H0512FFVII.png","hundred":"c/c8/Hundred_gunnerFFVII.png","heli":"3/3d/Heli_gunnerFFVII.png","rufus":"5/5f/Rufus_enemyFFVII.png","motor":"0/03/MotorBall-ffvii-upright.png","mp":"0/0a/MP_FF7.png","hound":"1/14/Guard_Hound.png","mono":"7/78/Mono_Drive_FF7.png","grunt":"c/c6/Grunt_FF7.png","ray":"2/2d/1st_Ray_FF7.png","sweeper":"a/a0/Sweeper_FF7.png","blugu":"6/6a/Blugu_FF7.png","chuse":"4/44/Chuse_Tank_FF7.png","proto":"a/a1/Proto_Machinegun_FF7.png","rocket":"b/bd/Rocket_Launcher_FF7.png","smogger":"4/4d/Smogger_FF7.png","special":"2/26/Special_Combatant_FF7.png","taste":"4/4f/Blood_Taste.png","grash":"5/52/Grashtrike_FF7.png","hedge":"4/4a/Hedgehogpie.png","vice":"d/db/Vice_FF7.png","whole":"4/4a/Whole_Eater_FF7.png","hell":"a/a2/Hellhouse-calm.png","lackey":"d/d9/Corneos_Lackey_FF7.png","scotch":"b/b1/Scotch_from_FFVII_field_render.png","ceasar":"2/25/Ceasar_FF7.png","sahagin":"3/39/Sahagin_FF7.png","crip":"4/4b/Cripshay_FF7.png","deen":"1/1a/Deenglow_FVII.png","ghost":"6/67/Ghost_FF7.png","eligor":"5/5d/Eligor_FF7.png","aero":"7/7c/Aero_Combatant_FF7.png","mgun":"b/b1/Machinegun_FF7.png","laser":"6/60/Laser_Cannon_FF7.png","vargid":"1/1c/Vargid_Police_FF7.png","gren":"9/9c/Grenade_Combatant_FF7.png","sword":"4/43/Sword-Dance-FF7.png","mighty":"e/e4/Mighty_Grunt_FF7.png","hammer":"c/c1/Hammer-Blaster-FF7.png","warn":"9/93/Warning-Board-FF7.png","moth":"4/4e/Moth_Slasher_FF7.png","sol3":"a/a3/SOLDIER_3RD_FF7.png","brain":"a/a9/Brain_Pod_FF7.png","zen":"3/38/Zenene_FF7.png","cloud":"5/54/Cloud_Strife_from_FFVII_battle_render.png","barret":"2/2e/Barret_Wallace_from_FFVII_battle_render.png","tifa":"1/13/Tifa_Lockhart_from_FFVII_battle_render.png","aeris":"4/4f/Aeris_Gainsborough_from_FFVII_battle_render.png","red":"2/21/Red_XIII_from_FFVII_battle_render.png"},
+const WIKI='https://static.wikia.nocookie.net/finalfantasy/images/',IMG={"scorp":"5/5e/Guard_scorpionFFVII.png","airb":"e/e8/Air_buster.png","aps":"b/b5/Aps.png","reno":"6/63/Reno_enemyFFVII.png","h0512":"1/1d/Sample_H0512FFVII.png","hundred":"c/c8/Hundred_gunnerFFVII.png","heli":"3/3d/Heli_gunnerFFVII.png","rufus":"5/5f/Rufus_enemyFFVII.png","motor":"0/03/MotorBall-ffvii-upright.png","mp":"0/0a/MP_FF7.png","hound":"1/14/Guard_Hound.png","mono":"7/78/Mono_Drive_FF7.png","grunt":"c/c6/Grunt_FF7.png","ray":"2/2d/1st_Ray_FF7.png","sweeper":"a/a0/Sweeper_FF7.png","blugu":"6/6a/Blugu_FF7.png","chuse":"4/44/Chuse_Tank_FF7.png","proto":"a/a1/Proto_Machinegun_FF7.png","rocket":"b/bd/Rocket_Launcher_FF7.png","smogger":"4/4d/Smogger_FF7.png","special":"2/26/Special_Combatant_FF7.png","taste":"4/4f/Blood_Taste.png","grash":"5/52/Grashtrike_FF7.png","hedge":"4/4a/Hedgehogpie.png","vice":"d/db/Vice_FF7.png","whole":"4/4a/Whole_Eater_FF7.png","hell":"a/a2/Hellhouse-calm.png","lackey":"d/d9/Corneos_Lackey_FF7.png","scotch":"b/b1/Scotch_from_FFVII_field_render.png","ceasar":"2/25/Ceasar_FF7.png","sahagin":"3/39/Sahagin_FF7.png","crip":"4/4b/Cripshay_FF7.png","deen":"1/1a/Deenglow_FVII.png","ghost":"6/67/Ghost_FF7.png","eligor":"5/5d/Eligor_FF7.png","aero":"7/7c/Aero_Combatant_FF7.png","mgun":"b/b1/Machinegun_FF7.png","laser":"6/60/Laser_Cannon_FF7.png","vargid":"1/1c/Vargid_Police_FF7.png","gren":"9/9c/Grenade_Combatant_FF7.png","sword":"4/43/Sword-Dance-FF7.png","mighty":"e/e4/Mighty_Grunt_FF7.png","hammer":"c/c1/Hammer-Blaster-FF7.png","warn":"9/93/Warning-Board-FF7.png","moth":"4/4e/Moth_Slasher_FF7.png","sol3":"a/a3/SOLDIER_3RD_FF7.png","brain":"a/a9/Brain_Pod_FF7.png","zen":"3/38/Zenene_FF7.png","cloud":"5/54/Cloud_Strife_from_FFVII_battle_render.png","barret":"2/2e/Barret_Wallace_from_FFVII_battle_render.png","tifa":"1/13/Tifa_Lockhart_from_FFVII_battle_render.png","aeris":"4/4f/Aeris_Gainsborough_from_FFVII_battle_render.png","red":"2/21/Red_XIII_from_FFVII_battle_render.png","buster":"3/35/BusterSword-ffvii-cloud.png","gatling":"a/a0/GatlingGun-ffvii-barret.png","assault":"3/30/AssaultGun-ffvii-barret.png","leather":"0/06/LeatherGlove-ffvii-tifa.png","gstick":"2/21/GuardStick-ffvii-aeris.png","metalk":"0/00/MetalKnuckle-ffvii-tifa.png","mrod":"f/fe/MythrilRod-ffvii-aeris.png","strike":"4/41/StrikingStaff-ffvii-aeris.png","hardedge":"9/94/Hardedge-ffvii-cloud.png","mclip":"5/53/Mythril_Clip_from_FFVII_concept_art.png"},
 /* one screenshot for the start of each chapter */
 SHOT=["b/b1/Train_station.png","a/a1/Sector7-ffvii.png","b/b9/Train-ffvii-2-p6s2.png","e/ed/S5Church-ffvii-rooftopdown.png","8/8f/Wall_market_south.png","6/66/Train_graveyard.png","6/67/ShinraBldg-ffvii-outside.png","4/4c/MidgarHighway-ffvii.png"];
 const src=p=>WIKI+encodeURI(p)+'/revision/latest';
@@ -169,7 +197,8 @@ const black=id=>IMG[id]?art(id).replace(/ alt="[^"]*"/,' alt=""'):drawn(IT[id]);
 const shot=i=>`<img class="shot" src="${src(SHOT[i])}" data-shot="${i}" alt="" referrerpolicy="no-referrer" draggable="false">`;
 document.addEventListener('error',e=>{const m=e.target;if(!m||m.tagName!=='IMG')return;if(!m.dataset.retry){m.dataset.retry=1;m.src='https://wsrv.nl/?url='+encodeURIComponent(m.src.replace(/^https:\/\//,''))+'&w=600&output=webp';return}
   if(m.dataset.shot)m.outerHTML=scene(CH[m.dataset.shot].scene);else if(IT[m.dataset.pic])m.outerHTML=drawn(IT[m.dataset.pic])},true);
-function drawn(x){if(x.k==='mat')return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="${x.look}"/><path d="M18 60a34 34 0 0 0 64 0c-12 14-52 14-64 0z" fill="#021513" opacity=".35"/><ellipse cx="39" cy="35" rx="11" ry="7" fill="#fff" opacity=".85" transform="rotate(-30 39 35)"/></svg>`;
+function drawn(x){if(x.k==='wep')return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#a9f5d2" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><use href="#i-wep"/></svg>`;
+  if(x.k==='mat')return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="${x.look}"/><path d="M18 60a34 34 0 0 0 64 0c-12 14-52 14-64 0z" fill="#021513" opacity=".35"/><ellipse cx="39" cy="35" rx="11" ry="7" fill="#fff" opacity=".85" transform="rotate(-30 39 35)"/></svg>`;
   if(x.k==='party')return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="#0f5148" stroke="#6ff2b4" stroke-width="4"/><text x="50" y="66" text-anchor="middle" font-family="Oxanium,sans-serif" font-weight="800" font-size="46" fill="#effff7">${x.look}</text></svg>`;
   return `<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="color:${x.k==='boss'?'#ffc94d':'#a9f5d2'}">${G[x.look]}</svg>`}
 function scene(s){return `<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03211f"/><stop offset="1" stop-color="#16755f"/></linearGradient></defs><path fill="url(#sk)" d="M0 0h400v200H0z"/><circle cx="70" cy="46" r="18" fill="#d8ffe9" opacity=".85"/><path d="M0 200v-60h26v-22h30v34h22V96h28v50h30v-24h34v30h40v-40h26v24h30v-44h30v54h26v-28h30v32h48v82z" fill="#0c4a41"/><path d="M0 200v-26q100-22 200 0t200-4v30z" fill="#052b27"/><svg x="222" y="52" width="144" height="144" viewBox="0 0 100 100">${P[s]}</svg></svg>`}
@@ -184,25 +213,35 @@ function pager(host,key,n,min,h,cell){const g=document.createElement('div'),f=do
   f.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.d)};let x0=null;g.ontouchstart=e=>x0=e.touches[0].clientX;g.ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(d<0?1:-1)};
   ro.observe(g);g._fill=fill;fill()}
 
-function tile(k,i){const id=ORD[k][i],on=id&&has(id),sh=!on&&shadow(k,i);
+function tile(k,i){const id=ORD[k][i],on=id&&has(id),sh=!on&&shadow(k,i);if(sh&&k==='boss')return `<button class="tile boss hold" data-hold="${id}" aria-label="Mystery boss. Press and hold to reveal"><i class="fill"></i><span class="art">${slot()}</span><span class="plinth"></span></button>`;
   return `<button class="tile ${on?'on':sh?'sil':''} ${k}" ${on?`data-open="${id}"`:sh?`data-find="${id}"`:'data-blank="1"'} aria-label="${on?esc(IT[id].n):sh?'Silhouette. Tap to reveal':'Not reached yet'}"><span class="art">${on?art(id):sh?black(id):slot()}</span>${k==='boss'?'<span class="plinth"></span>':''}${on?`<small>${esc(IT[id].n)}</small>`:''}</button>`}
 
 /* views */
 function draw(){ro&&ro.disconnect();ro=new ResizeObserver(es=>es.forEach(e=>e.target._fill&&e.target._fill()));
-  $('#alln').textContent=`${allCount()} of ${TOTAL}`;$('#allbar').style.width=100*allCount()/TOTAL+'%';$('#lockn').hidden=!secReady();$('#lockn').textContent='1';
+  $('#alln').textContent=`${allCount()} of ${total()}`;$('#allbar').style.width=100*allCount()/total()+'%';$('#lockn').hidden=!secReady();$('#lockn').textContent='1';
   $('#nav').innerHTML=[['today','home','Today'],['col','grid','Collections'],['story','book','Story']].map(([k,i,t])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${ic(i)}${t}</button>`).join('');
   const v=$('#view');v.innerHTML='';({today,col,story})[tab](v);drawOv()}
-const ORDER=['party','mat','mon','boss'];
-function today(v){const n=Math.min(cur(),CH.length-1),c=CH[n],its=chItems(n),got=its.filter(x=>has(x.id)).length,end=cur()>=CH.length;
+const perms=a=>a.length<2?[a]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]));
+const ORDER=['party','mat','wep','mon','boss'];
+function today(v){const n=Math.min(cur(),CH.length-1),c=CH[n],its=vItems(n),got=its.filter(x=>has(x.id)).length,end=cur()>=CH.length;
   v.innerHTML=`<div class="hero">${shot(n)}<div><h2>${end?'You left the city!':esc(c.t)}</h2><p>${end?'The next chapter is being written':got===its.length?`Chapter ${n+1} complete!`:`Chapter ${n+1}: ${got} of ${its.length} discovered`}</p><div class="bar" style="margin-top:6px"><i style="width:${100*got/its.length}%"></i></div></div></div><div class="cats" id="cats"></div>${secReady()?`<button class="big gold" data-act="asknext">${ic('lock')}Next chapter</button>`:''}`;
   const g=$('#cats'),L=ORDER.map(k=>its.filter(x=>x.k===k)).filter(a=>a.length);let last='';
   /* the biggest tile size at which every group fits without scrolling */
-  g._fill=()=>{const W=g.clientWidth,H=g.clientHeight,G=6,sig=W+'x'+H;if(!W||!H||sig===last)return;last=sig;let t=170,cols;
-    for(;t>34;t-=2){cols=Math.max(1,Math.floor((W+G)/(t+G)));let x=0,row=0,tot=0;for(const a of L){const w=Math.max(96,Math.min(a.length,cols)*(t+G)-G),h=24+Math.ceil(a.length/cols)*(t+G);if(x&&x+16+w<=W){x+=16+w;row=Math.max(row,h)}else{tot+=row;x=w;row=h}}if(tot+row<=H)break}
-    g.innerHTML=L.map(a=>`<div class="cat" style="width:${Math.max(96,Math.min(a.length,cols)*(t+G)-G)}px"><h3>${KIND[a[0].k][0]}</h3><div class="${t<84?'sm':''}" style="grid-template-columns:repeat(${Math.min(a.length,cols)},${t}px);grid-auto-rows:${t}px">${a.map(x=>tile(x.k,x.no)).join('')}</div></div>`).join('')};
+  g._fill=()=>{const W=g.clientWidth,H=g.clientHeight,G=6,sig=W+'x'+H;if(!W||!H||sig===last)return;last=sig;let t=170,cols,best;const fit=a=>Math.max(72,Math.min(a.length,cols)*(t+G)-G);
+    for(;t>30&&!best;t-=2){cols=Math.max(1,Math.floor((W+G)/(t+G)));for(const O of perms(L)){let x=0,row=0,tot=0;for(const a of O){const w=fit(a),h=21+Math.ceil(a.length/cols)*(t+G);if(x&&x+16+w<=W){x+=16+w;row=Math.max(row,h)}else{tot+=row;x=w;row=h}}if(tot+row<=H){best=O;break}}if(best)break}
+    best=best||L;
+    g.innerHTML=best.map(a=>`<div class="cat" style="width:${fit(a)}px"><h3>${KIND[a[0].k][0]}</h3><div class="${t<84?'sm':''}" style="grid-template-columns:repeat(${Math.min(a.length,cols)},${t}px);grid-auto-rows:${t}px">${a.map(x=>tile(x.k,x.no)).join('')}</div></div>`).join('')};
   ro.observe(g);g._fill()}
-function col(v){v.innerHTML=`<div class="tabs">${['party','mon','boss','mat','sum'].map(k=>`<button data-ctab="${k}" aria-pressed="${ctab===k}">${ic(k)}${KIND[k][0]}</button>`).join('')}</div><div class="row sp"><h2 style="font-size:23px">${KIND[ctab][0]}</h2><span class="num" style="color:var(--mako)">${count(ctab)} of ${KIND[ctab][1]}</span></div>`;const w=innerWidth>700;pager(v,ctab,KIND[ctab][1],w?125:78,w?125:84,i=>tile(ctab,i))}
-function story(v){const n=Math.min(cur()+1,CH.length),p=pageNo.story=Math.min(n-1,Math.max(0,pageNo.story??n-1)),c=CH[p],its=chItems(p),got=its.filter(x=>has(x.id)).length,past=p<cur();
+const CT=[['party','Friends'],['wep','Weapons'],['lim','Limits'],['mon','Enemies'],['boss','Bosses'],['mat','Materia'],['sum','Summons']];let who='cloud';
+function limTile(o,i){return i<learned(o)?`<button class="tile on lim" data-lim="${o}:${i}"><b>Level ${llevel(i)}</b><span>${esc(lname(o,i))}</span></button>`:`<button class="tile" data-asklim="${o}" aria-label="Next Limit Break. Tap when it is learned"><span class="art">${slot()}</span></button>`}
+function col(v){const w=innerWidth>700,own=ctab==='wep'||ctab==='lim',ms=mates();if(own&&!ms.includes(who))who=ms[0];const o=who,t=CT.find(x=>x[0]===ctab)[1];
+  const num=!own?`${count(ctab)} of ${KIND[ctab][1]}`:!o?'':ctab==='wep'?`${gear(o).filter(has).length} of ${WTOT[o]}`:`${learned(o)} learned`;
+  v.innerHTML=`<div class="tabs ctabs">${CT.map(([k,n])=>`<button data-ctab="${k}" aria-pressed="${ctab===k}" aria-label="${n}">${ic(k)}<span>${n}</span></button>`).join('')}</div><div class="row sp"><h2 style="font-size:23px">${own&&o?esc(IT[o].n)+': ':''}${t}</h2><span class="num" style="color:var(--mako)">${num}</span></div>${own&&o?`<div class="who">${ms.map(m=>`<button data-who="${m}" aria-pressed="${m===o}" aria-label="${esc(IT[m].n)}">${art(m)}</button>`).join('')}</div>`:''}`;
+  if(own&&!o)return v.insertAdjacentHTML('beforeend',`<p style="margin:auto;text-align:center;color:var(--dim);font-size:18px">Discover a friend first to see their ${ctab==='wep'?'weapons':'Limit Breaks'}.</p>`);
+  if(ctab==='wep'){const g=gear(o);return pager(v,'wep'+o,WTOT[o],w?125:78,w?125:84,i=>g[i]?tile('wep',IT[g[i]].no):'<button class="tile" data-blank="1" aria-label="Not reached yet"><span class="art">'+slot()+'</span></button>')}
+  if(ctab==='lim'){pageNo['lim'+o]??=99;return pager(v,'lim'+o,Math.min(7,learned(o)+1),w?200:104,w?130:76,i=>limTile(o,i))}
+  pager(v,ctab,KIND[ctab][1],w?125:78,w?125:84,i=>tile(ctab,i))}
+function story(v){const n=Math.min(cur()+1,CH.length),p=pageNo.story=Math.min(n-1,Math.max(0,pageNo.story??n-1)),c=CH[p],its=vItems(p),got=its.filter(x=>has(x.id)).length,past=p<cur();
   v.innerHTML=`<h2 style="font-size:26px">The story so far</h2><div class="card"><div class="scene">${shot(p)}${got===its.length?'<div class="stamp">Chapter complete</div>':''}</div><div class="txt"><h3 style="font-size:23px">${esc(c.t)}</h3><p style="font-size:18px">${past?esc(c.say):'This part is happening now!'}</p><div class="row sp"><span style="color:var(--gold)">${got} of ${its.length} discovered</span>${past?`<button data-say="${esc(c.say)}">${ic('say')}Read it to me</button>`:''}</div></div></div>
   <div class="pager"><button data-story="-1" aria-label="Earlier" ${p?'':'disabled'}>${ic('l')}</button><span>Chapter ${p+1}</span><button data-story="1" aria-label="Later" ${p<n-1?'':'disabled'}>${ic('r')}</button></div>`}
 
@@ -211,25 +250,72 @@ const close=`<button data-act="close" aria-label="Close" style="width:48px;paddi
 function drawOv(){const o=$('#ov');
   if(sheet||dad)o._h=null;if(sheet)return drawSheet(o);if(dad)return drawDad(o);if(!modal){o.innerHTML='';o._h=null;return}
   const m=modal;let h='';
-  if(m.type==='next'){const miss=chItems(cur()).filter(x=>!has(x.id));h=`<h2 style="font-size:28px;text-align:center">Open the next chapter?</h2><p style="text-align:center;font-size:17px">${miss.length?`${miss.length} still to discover here. You can reveal ${miss.length>1?'them':'it'} in later from Collections.`:'Everything in this chapter has been found.'}</p><button class="big gold" data-act="next">Yes, open it</button><button class="big" data-act="close">Not yet</button>`}
+  if(m.type==='next'){const miss=vItems(cur()).filter(x=>!has(x.id));h=`<h2 style="font-size:28px;text-align:center">Open the next chapter?</h2><p style="text-align:center;font-size:17px">${miss.length?`${miss.length} still to discover here. You can reveal ${miss.length>1?'them':'it'} in later from Collections.`:'Everything in this chapter has been found.'}</p><button class="big gold" data-act="next">Yes, open it</button><button class="big" data-act="close">Not yet</button>`}
   if(m.type==='newsec'){const n=cur(),c=CH[n];h=c?`<p style="text-align:center;color:var(--gold);font-size:20px">New chapter unlocked!</p><div class="pop" style="position:relative;height:46vh;border-radius:16px;overflow:hidden">${shot(n)}</div><h2 style="font-size:34px;text-align:center">${esc(c.t)}</h2><button class="big go" data-act="close">Let's go!</button>`:`<h2 style="font-size:34px;text-align:center" class="pop">You left the city!</h2><p style="text-align:center;font-size:18px">The next chapter is being written.</p><button class="big go" data-act="close">Hooray!</button>`}
   if(m.type==='item'){const x=IT[m.id],f=facts(m.id),tip=TIP[m.id];h=`<div class="row sp"><h2 style="font-size:28px">${esc(x.n)}</h2>${close}</div><div class="pic ${m.fresh?'lit':''}" style="height:34vh;flex:none">${art(m.id)}</div><p style="font-size:19px;text-align:center">${esc(x.line)}</p><div class="facts">${f.map(t=>{const[a,b]=t.split('|');return `<div>${esc(a)}<b>${esc(b)}</b></div>`}).join('')}</div>${tip?`<p class="tip">Top tip: ${esc(tip)}</p>`:''}<div class="row" style="justify-content:center"><button data-say="${esc([x.n,x.line,...f.map(t=>t.replace('|',': ')),tip].filter(Boolean).join('. ').replace(/\.\. /g,'. '))}">${ic('say')}Read it to me</button>${m.fresh?'<button class="go" data-act="close">Great!</button>':''}</div>`}
+  if(m.type==='asklim'){const o=m.o,i=learned(o);h=`<div class="row sp"><h2 style="font-size:26px">Has ${esc(IT[o].n)} learned a new Limit Break?</h2>${close}</div><div class="pic" style="height:24vh;flex:none"><span class="qm" style="font-size:110px">?</span></div><p class="tip">Clue: ${esc(lhow(o,i))}</p><button class="big go" data-learn="${o}">Yes, show us!</button><button class="big" data-act="close">Not yet</button>`}
+  if(m.type==='lim'){const o=m.o,i=m.i,[n,l]=LIM[o][i].split('|');h=`<div class="row sp"><h2 style="font-size:28px">${esc(n)}</h2>${close}</div><div class="pic burst ${m.fresh?'pop':''}" style="height:28vh;flex:none"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><use href="#i-lim"/></svg></div><p style="font-size:19px;text-align:center">${esc(l)}</p><div class="facts"><div>Used by<b>${esc(IT[o].n)}</b></div><div>Limit level<b>${llevel(i)}</b></div><div>How to learn it<b>${esc(lhow(o,i))}</b></div></div><div class="row" style="justify-content:center"><button data-say="${esc(`${n}. ${l} Level ${llevel(i)}.`)}">${ic('say')}Read it to me</button>${m.fresh?'<button class="go" data-act="close">Great!</button>':''}</div>`}
   if(m.type==='pin')h=`<div class="row sp"><h2 style="font-size:26px">${S.main.pin?'Dad\'s PIN':'Dad, choose a PIN'}</h2>${close}</div><p style="text-align:center">${m.msg||(S.main.pin?'Kids, no peeking!':'Four numbers the kids will not guess')}</p><p class="num" style="font-size:36px;text-align:center;letter-spacing:12px;height:42px" aria-label="${pinBuf.length} of 4 entered">${'●'.repeat(pinBuf.length)}${'○'.repeat(4-pinBuf.length)}</p><div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-key="${n}">${n}</button>`).join('')}<span></span><button data-key="0">0</button><button data-key="b" aria-label="Delete">${ic('l')}</button></div>`;
   if(o._h===h)return;o._h=h;o.innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="in">${h}</div></div>`}
 
 /* Dad's side */
 function drawDad(o){const D=dad;o.innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="in full" id="dadin"><div class="row"><h2 style="font-size:22px;flex:1">Dad's side</h2>${close}</div>
-  <div class="tabs" style="grid-template-columns:repeat(2,1fr)">${[['list','Checklist'],['notes','Chapter notes']].map(([k,t])=>`<button data-dt="${k}" aria-pressed="${D.t===k}">${t}</button>`).join('')}</div></div></div>`;const v=$('#dadin');
+  <div class="tabs" style="grid-template-columns:repeat(4,1fr)">${[['list','Checklist'],['lims','Limits'],['notes','Notes'],['reset','Reset']].map(([k,t])=>`<button data-dt="${k}" aria-pressed="${D.t===k}">${t}</button>`).join('')}</div></div></div>`;const v=$('#dadin');
   const nav=`<div class="row sp"><button data-ch="-1" aria-label="Previous chapter" ${D.ch?'':'disabled'}>${ic('l')}</button><b style="text-align:center;font-size:15px">${D.ch+1}. ${esc(CH[D.ch].t)}${D.ch===cur()?' (now)':''}</b><button data-ch="1" aria-label="Next chapter" ${D.ch<CH.length-1?'':'disabled'}>${ic('r')}</button></div>`;
   const add=h=>v.insertAdjacentHTML('beforeend',h);
+  if(D.t==='lims'){const a=mates().filter(o=>learned(o));add(`<p style="text-align:center;color:var(--dim)">${a.length?'Tap to take back the last one learned':'No Limit Breaks learned yet'}</p>`);if(a.length)pager(v,'lims',a.length,300,60,i=>`<button class="li" data-unlearn="${a[i]}">${ic('lim')}<span>${esc(IT[a[i]].n)}<br><em>${learned(a[i])} learned. Last: ${esc(lname(a[i],learned(a[i])-1))}</em></span></button>`);return}
+  if(D.t==='reset'){const c=Math.min(cur(),CH.length-1),n=chItems(c).filter(x=>has(x.id)).length;
+    return add(D.sure?`<h3 style="font-size:24px;text-align:center;margin-top:auto">Are you sure?</h3><p style="text-align:center;font-size:17px">${D.sure==='all'?'This clears every discovery and Limit Break, and goes back to chapter 1. Your PIN stays the same.':`This hides all ${n} discoveries in chapter ${c+1} again.`} It cannot be undone.</p><button class="big" style="background:var(--red);border-color:var(--red);color:#2a0500" data-wipe="${D.sure}">Yes, reset ${D.sure==='all'?'everything':'this chapter'}</button><button class="big" style="margin-bottom:auto" data-sure="">No, keep it</button>`
+     :`<div style="margin:auto 0;display:grid;gap:12px"><button class="big" data-sure="chapter" ${n?'':'disabled'}>Reset chapter ${c+1}: ${esc(CH[c].t)}</button><p style="text-align:center;color:var(--dim)">${n?`Hides its ${n} discoveries so they can be found again. Limit Breaks stay.`:'Nothing discovered in this chapter yet.'}</p><button class="big" data-sure="all">Reset all progress</button><p style="text-align:center;color:var(--dim)">Back to the very start. Your PIN stays the same.</p></div>`)}
   if(D.t==='notes'){add(nav+'<div class="dn pg" id="nt" style="grid-auto-rows:minmax(0,1fr)"></div>');$('#nt').innerHTML=NOTES[D.ch].map(([a,b])=>`<p><b>${esc(a)}</b>${esc(b)}</p>`).join('');
     add(D.ch===cur()?'<button class="big go" data-act="next">Finish this chapter and open the next</button>':D.ch===cur()-1?'<button class="big" data-act="back">Go back to this chapter</button>':'');add(`<p style="font-size:13px;color:var(--dim);text-align:center">Version ${VERSION}. ${mode==='shared'?'Progress is shared between devices.':'Progress is saved on this device only.'}</p>`);return}
   const L=chItems(D.ch);add(nav);
   pager(v,'l'+D.ch,L.length,220,52,i=>{const x=L[i],on=has(x.id);return `<button class="li ${on?'on':''}" data-it="${x.id}">${ic(on?'ok':KIND[x.k][3])}<span>${esc(x.n)}<br><em>${on?'Found':'Silhouette'}</em></span></button>`})}
 function drawSheet(o){const x=IT[sheet.id],on=has(x.id);o.innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="in full"><div class="row sp"><h2 style="font-size:24px">${esc(x.n)}</h2><button data-act="shut" aria-label="Back" style="width:48px;padding:0">${ic('x')}</button></div><div class="pic">${art(x.id)}</div><p style="text-align:center;font-size:18px">${esc(x.line)}</p>
   <button class="big ${on?'':'go'}" data-act="${on?'hide':'reveal'}">${on?'Take it back out of the book':'Mark as found'}</button></div></div>`}
-/* sound */
-let ac;function chime(f){try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();f.forEach((n,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.13;o.type='triangle';o.frequency.value=n;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.5)})}catch(e){}}
+/* sound: everything is made here with Web Audio, no recordings */
+let ac;const audio=()=>{ac=ac||new(window.AudioContext||webkitAudioContext)();if(ac.state!=='running')ac.resume();return ac};
+function tone(f,at,len,vol,type,to){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type||'triangle';o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+len);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.02)}
+function hiss(at,len,vol,from,to){const n=ac.createBufferSource(),b=ac.createBuffer(1,Math.ceil(ac.sampleRate*len),ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const q=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime+at;q.type='lowpass';q.frequency.setValueAtTime(from,t);q.frequency.exponentialRampToValueAtTime(to,t+len);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+len);n.buffer=b;n.connect(q).connect(g).connect(ac.destination);n.start(t)}
+const SFX={move(){tone(1480,0,.05,.09,'square');tone(2220,.012,.045,.05,'sine')},ok(){tone(1175,0,.06,.08,'square');tone(1760,.055,.11,.08,'square')},back(){tone(990,0,.06,.07,'square');tone(660,.05,.1,.07,'square')},no(){tone(150,0,.09,.12,'square');tone(140,.11,.12,.12,'square')},
+ fizz(){hiss(0,.25,.12,1800,200);tone(300,0,.22,.08,'triangle',90)},
+ boom(){tone(170,0,1.1,.6,'sine',32);hiss(0,.9,.45,7000,120);[392,523,659,784,1047].forEach((n,i)=>{tone(n,.1+i*.07,.9,.1,'triangle');tone(n*2,.1+i*.07,.5,.04,'sine')});tone(196,.45,1.3,.1,'sawtooth')}};
+const sfx=n=>{try{audio();SFX[n]()}catch(e){}};
+function chime(f){try{audio();f.forEach((n,i)=>tone(n,i*.13,.5,.18))}catch(e){}}
+
+/* sparks and rings on a full-screen canvas; it only runs while something is alive */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fx=$('#fx'),cx=fx.getContext('2d');let bits=[],fxOn=false;
+function fxRun(){if(fxOn)return;fxOn=true;const dpr=Math.min(2,devicePixelRatio||1);fx.width=innerWidth*dpr;fx.height=innerHeight*dpr;cx.setTransform(dpr,0,0,dpr,0,0);let last=performance.now();
+  (function step(now){const dt=Math.min(.04,Math.max(0,(now-last)/1000));last=now;cx.clearRect(0,0,innerWidth,innerHeight);cx.globalCompositeOperation='lighter';
+    bits=bits.filter(b=>(b.t+=dt)<b.life);for(const b of bits){if(b.t<0)continue;const k=b.t/b.life;cx.globalAlpha=b.pull?Math.min(1,k*2):1-k;
+      if(b.ring){cx.strokeStyle=b.c;cx.lineWidth=b.w*(1-k)+.5;cx.beginPath();cx.arc(b.x,b.y,b.ring*(1-(1-k)*(1-k)),0,7);cx.stroke();continue}
+      let x,y;if(b.pull){const e=1-k*k;x=b.x+Math.cos(b.a+k*2)*b.r*e;y=b.y+Math.sin(b.a+k*2)*b.r*e}else{b.vx*=1-1.6*dt;b.vy=b.vy*(1-1.6*dt)+380*dt;x=b.x+=b.vx*dt;y=b.y+=b.vy*dt}
+      cx.fillStyle=b.c;cx.beginPath();cx.arc(x,y,b.s*(b.pull?1:1-k*.7),0,7);cx.fill()}
+    if(bits.length||hold)requestAnimationFrame(step);else{cx.clearRect(0,0,innerWidth,innerHeight);fxOn=false}})(last)}
+const HOT=['#fff6cf','#ffc94d','#ff9a3d','#ff6b57','#6ff2b4'];
+function blast(x,y){if(calm)return;for(let i=0;i<130;i++){const a=Math.random()*6.283,v=120+Math.random()*760;bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,s:1.5+Math.random()*5,c:HOT[i%5],t:0,life:.6+Math.random()*.9})}
+  [[260,14],[420,9],[640,5]].forEach(([q,w],i)=>bits.push({x,y,ring:q,w,c:HOT[i],t:-i*.09,life:.7}));fxRun()}
+
+/* hold a boss for a second to reveal it */
+let hold=null,eat=false;const HOLD=1000;
+function holdStart(el,e){if(hold||!ready())return;const id=el.dataset.hold,h=hold={id,t0:performance.now(),pid:e.pointerId,spark:0};
+  try{const a=audio(),g=a.createGain(),q=a.createBiquadFilter(),t=a.currentTime;q.type='lowpass';q.frequency.setValueAtTime(300,t);q.frequency.exponentialRampToValueAtTime(5000,t+1);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.2,t+1);q.connect(g).connect(a.destination);
+    h.os=[[70,'sawtooth'],[70.8,'sawtooth'],[140,'square']].map(([f,type])=>{const o=a.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*9,t+1);o.connect(q);o.start(t);o.stop(t+1.3);return o});h.g=g;h.beats=[0,.3,.52,.68,.8,.89,.95].map((b,i)=>tone(320+i*110,b,.08,.09,'square'))}catch(_){}
+  (function tick(){if(hold!==h)return;const n=$(`[data-hold="${id}"]`);if(!n)return holdEnd();const p=Math.min(1,(performance.now()-h.t0)/HOLD),b=n.getBoundingClientRect(),j=calm?0:p*p*5;h.x=b.left+b.width/2;h.y=b.top+b.height/2;
+    n.classList.add('charging');n.style.setProperty('--p',p);n.style.transform=`translate(${(Math.random()-.5)*j}px,${(Math.random()-.5)*j}px) scale(${1+p*.22})`;n.style.boxShadow=`0 0 ${10+p*46}px ${p*10}px #ffc94d`;
+    if(!calm){for(h.spark+=.6+p*3;h.spark>=1;h.spark--)bits.push({x:h.x,y:h.y,pull:1,a:Math.random()*6.283,r:70+Math.random()*130,s:1.2+Math.random()*3,c:HOT[(Math.random()*5)|0],t:0,life:.35+Math.random()*.25})}
+    if(p<1)return requestAnimationFrame(tick);holdDone(h,n)})();if(!calm)fxRun()}
+function quiet(h){try{const t=ac.currentTime;h.g.gain.cancelScheduledValues(t);h.g.gain.setTargetAtTime(.0001,t,.02)}catch(e){}}
+function holdEnd(){const h=hold;if(!h)return;hold=null;quiet(h);sfx('fizz');const n=$(`[data-hold="${h.id}"]`);if(n){n.classList.remove('charging');n.style.cssText=''}bits=bits.filter(b=>!b.pull)}
+function holdDone(h,n){hold=null;eat=true;quiet(h);sfx('boom');try{navigator.vibrate&&navigator.vibrate([40,30,120])}catch(e){}bits=bits.filter(b=>!b.pull);blast(h.x,h.y);
+  if(!calm){const f=document.createElement('div');f.className='flash';document.body.append(f);setTimeout(()=>f.remove(),800);}
+  modal={type:'item',id:h.id,fresh:true,boss:true};put('found/'+h.id,{at:Date.now()});
+  const c=$('#ov .in');if(c&&!calm){c.classList.add('quake');setTimeout(()=>c.classList.remove('quake'),600)}}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-hold]');if(b&&e.button===0){e.preventDefault();try{b.releasePointerCapture(e.pointerId)}catch(_){}holdStart(b,e)}});
+for(const n of ['pointerup','pointercancel'])document.addEventListener(n,e=>{if(hold&&e.pointerId===hold.pid)holdEnd();if(eat)setTimeout(()=>eat=false,60)});
+addEventListener('blur',holdEnd);document.addEventListener('visibilitychange',()=>document.hidden&&holdEnd());
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.tile'))e.preventDefault()});
+
 function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.95;const v=speechSynthesis.getVoices().find(v=>v.lang==='en-GB');if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){note('Reading aloud is not available here.')}}
 const hash=p=>{let h=5381;for(const c of 'ff7'+p)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
 const openDad=()=>{modal=null;dad={t:'list',ch:Math.min(cur(),CH.length-1)};draw()};
@@ -238,15 +324,24 @@ function reveal(id){if(!ready())return;put('found/'+id,{at:Date.now()});sheet=nu
 const ACT={asknext(){if(!secReady())return;pinBuf='';modal={type:'pin',next:true};drawOv()},close(){if(dad)dad=null;modal=null;draw()},
  shut(){sheet=null;drawOv()},reveal(){reveal(sheet.id)},hide(){if(ready())put('found/'+sheet.id,null)},
  next(){if(!ready())return;delete pageNo.story;tab='today';dad=null;modal={type:'newsec'};chime([392,523,659,784,1047]);put('state/main',{...S.main,chapter:cur()+1})},back(){if(!ready())return;delete pageNo.story;put('state/main',{...S.main,chapter:cur()-1});drawOv()}};
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(eat){eat=false;return}if(!b||b.disabled)return;const d=b.dataset;
+  if(d.hold){if(e.detail===0){chime([392,523,659,784,1047]);modal={type:'item',id:d.hold,fresh:true};put('found/'+d.hold,{at:Date.now()})}return}
+  sfx(d.blank?'no':d.act==='close'||d.act==='shut'||d.key==='b'?'back':d.tab||d.ctab||d.who||d.d||d.story||d.ch||d.dt||d.key?'move':'ok');
   if(b.id==='lock'){pinBuf='';modal={type:'pin'};return drawOv()}
   if(d.tab){tab=d.tab;return draw()}if(d.ctab){ctab=d.ctab;return draw()}if(d.act)return ACT[d.act]();if(d.say)return speak(d.say);
   if(d.open){modal={type:'item',id:d.open};return drawOv()}if(d.blank){b.animate&&b.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],180);return}
   if(d.story){pageNo.story+=+d.story;return draw()}
+  if(d.sure!==undefined){dad.sure=d.sure;return drawOv()}
+  if(d.wipe){if(!ready())return;const all=d.wipe==='all';dad.sure='';wipe(all?Object.keys(S.found):chItems(Math.min(cur(),CH.length-1)).map(x=>x.id).filter(has));if(all){pageNo={};dad.ch=0;put('state/main',{...S.main,chapter:0,resetAt:Date.now()})}note(all?'All progress has been reset.':'Chapter reset.');setTimeout(()=>note(''),2500);return drawOv()}
+  if(d.who){who=d.who;return draw()}
+  if(d.lim){const[o,i]=d.lim.split(':');modal={type:'lim',o,i:+i};return drawOv()}
+  if(d.asklim){modal={type:'asklim',o:d.asklim};return drawOv()}
+  if(d.learn){if(!ready())return;const o=d.learn,i=learned(o);if(i>6)return;pageNo['lim'+o]=99;chime([523,659,784,1047]);modal={type:'lim',o,i,fresh:true};return put('found/lim-'+o,{at:Date.now(),n:i+1})}
+  if(d.unlearn){if(!ready())return;const n=learned(d.unlearn)-1;return put('found/lim-'+d.unlearn,n>0?{at:Date.now(),n}:null)}
   if(d.find){if(!ready())return;const id=d.find;chime(IT[id].k==='boss'?[392,523,659,784,1047]:[659,784,1047]);modal={type:'item',id,fresh:true};return put('found/'+id,{at:Date.now()})}
   if(d.key){if(d.key==='b')pinBuf=pinBuf.slice(0,-1);else if(pinBuf.length<4)pinBuf+=d.key;if(pinBuf.length<4)return drawOv();if(!ready()){pinBuf='';return drawOv()}
     const nx=modal.next,go=()=>{if(!nx)return openDad();modal={type:'next'};drawOv()},h=hash(pinBuf);pinBuf='';if(!S.main.pin){put('state/main',{...S.main,pin:h});return go()}if(h===S.main.pin)return go();modal={type:'pin',next:nx,msg:'Not quite. Try again.'};return drawOv()}
-  if(d.dt){dad.t=d.dt;return drawOv()}if(d.ch){dad.ch+=+d.ch;return drawOv()}if(d.it){sheet={id:d.it};return drawOv()}});
+  if(d.dt){dad.t=d.dt;dad.sure='';return drawOv()}if(d.ch){dad.ch+=+d.ch;return drawOv()}if(d.it){sheet={id:d.it};return drawOv()}});
 draw();
 
 /* saving: shared through Firebase; on this device only if Firebase refuses, or with #demo in the address */
@@ -254,6 +349,11 @@ const LS='ff7book_v1',COL={state:'ff7State',found:'ff7Found'};
 const readLocal=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return {}}};
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({main:S.main,found:S.found}))}catch(e){note('This device would not save that change.')}}
 function useDevice(){if(mode==='device')return;db=null;mode='device';const l=readLocal();S.main=l.main||{};S.found=l.found||{};note('');draw()}
+/* once per device: add anything it saved on its own to the shared book, never taking anything away */
+function merge(){let done;try{done=localStorage.getItem(LS+'_merged')}catch(e){done=1}if(done)return;const l=readLocal(),m=l.main||{},f=l.found||{},cut=S.main.resetAt||0;if(cut)m.chapter=0;
+  if((m.chapter|0)>(S.main.chapter|0)||m.pin&&!S.main.pin)put('state/main',{...S.main,pin:S.main.pin||m.pin||null,chapter:Math.max(m.chapter|0,S.main.chapter|0)});
+  for(const id in f)if((f[id].at||0)>cut)if(!S.found[id]||(f[id].n|0)>(S.found[id].n|0))put('found/'+id,f[id]);
+  chain.then(()=>{try{localStorage.setItem(LS+'_merged','1')}catch(e){}})}
 (async()=>{if(location.hash==='#demo')return useDevice();
   const slow=setTimeout(()=>note('Cannot reach the saved book yet. Check the internet connection.'),10000);
   try{const b='https://www.gstatic.com/firebasejs/10.12.2',[A,U,F]=await Promise.all([import(b+'/firebase-app.js'),import(b+'/firebase-auth.js'),import(b+'/firebase-firestore.js')]);
@@ -263,9 +363,7 @@ function useDevice(){if(mode==='device')return;db=null;mode='device';const l=rea
     const fail=e=>{clearTimeout(slow);if(mode==='opening'&&/permission/.test(e.code||''))useDevice();else if(mode!=='device')note('Lost touch with the saved book. Close it and open it again.')};
     for(const c in COL)F.onSnapshot(F.collection(fs,COL[c]),s=>{if(mode==='device')return;const o=raw[c]={};s.forEach(d=>o[d.id]=d.data());if(!s.metadata.fromCache)got.add(c);
       if(c==='state'){S.main=o.main||{}}else S[c]=o;
-      if(mode==='opening'&&got.size===2){clearTimeout(slow);note('');db=api;live=true;mode='shared';const l=readLocal();
-        /* first shared visit: bring over anything this device saved on its own */
-        if(!Object.keys(raw.state).length&&!Object.keys(raw.found).length&&l.main){put('state/main',l.main);for(const id in l.found||{})put('found/'+id,l.found[id]);}}
+      if(mode==='opening'&&got.size===2){clearTimeout(slow);note('');db=api;live=true;mode='shared';merge()}
       draw()},fail)}
   catch(e){note('Cannot reach the saved book. Check the connection, then open it again.')}})();
 }
