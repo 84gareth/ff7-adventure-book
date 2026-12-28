@@ -25,7 +25,7 @@ svg{display:block}.ic{width:24px;height:24px;fill:none;stroke:currentColor;strok
 header{display:flex;align-items:center;gap:12px;padding:8px 14px;flex:none}header h1{font-size:19px}header .bar{margin-top:6px}header>div{flex:1}header .num{color:var(--mako);font-size:17px;white-space:nowrap}
 header button{width:44px;padding:0;position:relative}.dot{position:absolute;top:-6px;right:-6px;background:var(--red);color:#1d0300;border-radius:10px;min-width:20px;height:20px;font-size:13px;line-height:20px;padding:0 5px}
 main{flex:1;min-height:0;padding:0 14px;display:flex;flex-direction:column;gap:8px}
-nav{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 14px max(8px,env(safe-area-inset-bottom))}
+nav{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 14px max(8px,env(safe-area-inset-bottom))}
 nav button{flex-direction:column;gap:2px;font-size:13px;padding:5px 2px;background:none;border-color:transparent;color:var(--dim)}nav button[aria-current=page]{color:var(--mako);background:var(--slab)}
 #note{background:var(--gold);color:#2b1b00;padding:6px 14px;font-size:14px;flex:none}
 </style>
@@ -34,14 +34,14 @@ nav button{flex-direction:column;gap:2px;font-size:13px;padding:5px 2px;backgrou
 <button id="lock" aria-label="Dad's side"><svg class="ic"><use href="#i-lock"/></svg><span class="dot" id="lockn" hidden></span></button></header>
 <div id="note" role="status" hidden></div>
 <main id="view"><p style="margin:auto;color:var(--dim)">Opening the book</p></main>
-<nav id="nav" aria-label="Sections"></nav>
+<nav id="nav" aria-label="Chapters"></nav>
 </div>
 <style>
-.hero{flex:1 1 34%;min-height:90px;border-radius:16px;overflow:hidden;position:relative;background:#062c2b}.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.cats{flex:1;min-height:0;overflow:hidden;display:flex;flex-wrap:wrap;gap:0 16px;align-content:flex-start}.cat h3{font-size:15px;height:24px;line-height:24px;color:var(--mako);white-space:nowrap}.cat>div{display:grid;gap:6px}.sm small,.sm .plinth{display:none}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}.facts div{background:var(--slab);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--dim);line-height:1.2}.facts b{display:block;color:var(--ink);font-size:17px;margin-top:2px}.tip{background:#3a2f10;color:var(--gold);border-radius:12px;padding:9px 12px;font-size:16px;text-align:center}.lit>*{animation:lit 1.1s ease-out}@keyframes lit{0%,30%{filter:brightness(0);transform:scale(.8)}55%{filter:brightness(2.5)}}
+.hero{flex:0 0 30%;min-height:96px;border-radius:16px;overflow:hidden;position:relative;background:#062c2b}.hero svg{position:absolute;inset:0;width:100%;height:100%}
 .hero>div{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,#021513e6)}.hero h2{font-size:clamp(22px,5vw,36px)}.hero p{font-size:14px;color:var(--mako)}
 .row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}
-.mis{display:grid;gap:6px;flex:none}.mis>*{background:var(--slab);border:2px solid transparent;border-radius:12px;padding:6px 12px;min-height:46px;display:flex;align-items:center;gap:10px;font-size:16px;text-align:left;justify-content:flex-start;width:100%;line-height:1.2}.mis .done{border-color:var(--gold);color:var(--gold)}
-.mis b{margin-left:auto;font-family:Oxanium,sans-serif;white-space:nowrap}.big{width:100%;min-height:56px;font-size:19px;flex:none}
+.big{width:100%;min-height:56px;font-size:19px;flex:none}
 .pg{flex:1;min-height:0;display:grid;gap:8px;touch-action:pan-y}
 .tile{background:var(--deep);border:2px dashed var(--line);border-radius:12px;padding:0;overflow:hidden;position:relative;display:flex;flex-direction:column;min-height:0;height:100%;width:100%;gap:0;color:var(--dim)}
 .tile .art{flex:1;min-height:0;width:100%;display:grid;place-items:center;overflow:hidden}.tile .art>*{width:100%;height:100%;object-fit:contain}
@@ -49,19 +49,18 @@ nav button{flex-direction:column;gap:2px;font-size:13px;padding:5px 2px;backgrou
 .tile .art,.pic{grid-template:minmax(0,1fr)/minmax(0,1fr)}.tile.sil{border-style:solid;background:linear-gradient(#1f7a68,#0d4139)}.tile.sil .art>*{filter:brightness(0);opacity:.9;padding:5px}.pic.sil{background:linear-gradient(#1f7a68,#0d4139);border-radius:16px;padding:14px}.pic.sil>*{filter:brightness(0)}.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}img{-webkit-touch-callout:none;user-select:none;-webkit-user-drag:none}.tile .art img,.pic img{pointer-events:none}.tile.on.mon .art img,.tile.on.boss .art img,.tile.on.party .art img{padding:4px}
 .qm{display:grid;place-items:center;font:800 30px/1 Oxanium,sans-serif;color:#4f8f80}.plinth{height:16%;width:78%;max-height:22px;background:linear-gradient(#2c6f63,#134840);border-radius:4px 4px 0 0;margin:0 auto;flex:none}
 .pager{flex:none;display:flex;align-items:center;justify-content:center;gap:14px;font-size:14px;color:var(--dim)}.pager button{width:52px;padding:0}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;flex:none}.tabs button{padding:4px 2px;font-size:13px;flex-direction:column;gap:2px;line-height:1.1}.tabs button[aria-pressed=true]{background:var(--mako);color:#03231a;border-color:var(--mako)}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;flex:none}.tabs button{padding:4px 2px;font-size:13px;flex-direction:column;gap:2px;line-height:1.1}.tabs button[aria-pressed=true]{background:var(--mako);color:#03231a;border-color:var(--mako)}
 .card{flex:1;min-height:0;background:var(--slab);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}.card .scene{flex:1;min-height:60px;position:relative}.card .scene svg{position:absolute;inset:0;width:100%;height:100%}.card .txt{padding:12px 16px 14px;display:grid;gap:8px}
 .stamp{position:absolute;right:14px;top:14px;border:4px solid var(--gold);color:var(--gold);border-radius:50%;width:92px;height:92px;display:grid;place-items:center;text-align:center;transform:rotate(-12deg);font:800 14px/1.1 Oxanium,sans-serif;background:#021513cc}
 .ov{position:fixed;inset:0;background:#021513;z-index:5;display:flex;flex-direction:column;padding:12px 14px max(12px,env(safe-area-inset-bottom));gap:10px;align-items:stretch}.ov>.in{width:100%;max-width:720px;margin:auto;display:flex;flex-direction:column;gap:10px;min-height:0}.ov .full{flex:1;margin:0 auto}
 .pic{flex:1;min-height:80px;display:grid;place-items:center;overflow:hidden}.pic>*{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
-.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice button{flex-direction:column;min-height:92px;font-size:17px}.choice .ic{width:34px;height:34px}
 .pop{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.2) rotate(-20deg);opacity:0}}
 
 .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:280px;margin:0 auto;width:100%}.keys button{font-size:22px;min-height:54px}
 .li{width:100%;height:100%;justify-content:flex-start;text-align:left;padding:4px 10px;font-size:15px;line-height:1.15}.li.on{border-color:var(--mako)}.li span{flex:1}.li em{font-style:normal;font-size:13px;color:var(--dim)}
 .dn{font-size:15px;line-height:1.35}.dn p{background:var(--slab);border-radius:12px;padding:10px 12px;height:100%;overflow:hidden}.dn b{color:var(--gold);display:block}
-@media(min-width:700px){.tile small{font-size:15px}.mis>*{font-size:18px;min-height:54px}nav button{font-size:15px}.dn{font-size:17px}}
-@media(max-height:560px){.mis>*{min-height:44px;font-size:15px}.big{min-height:48px;font-size:17px}.choice button{min-height:64px}.keys button{min-height:44px}}
+@media(min-width:700px){.tile small{font-size:15px}nav button{font-size:15px}.dn{font-size:17px}}
+@media(max-height:580px){.dn{font-size:13px}.big{min-height:48px;font-size:17px}.keys button{min-height:44px}}
 </style>
 <div id="ov"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -82,9 +81,9 @@ nav button{flex-direction:column;gap:2px;font-size:13px;padding:5px 2px;backgrou
 </defs></svg>
 <script>
 {
-const VERSION='1.5';
+const VERSION='1.6';
 /* Totals only for anything not written up yet, so nothing ahead can leak from this file. */
-const KIND={party:['Friends',9,'We made a new friend!','party'],boss:['Hall of foes',41,'We beat a boss!','boss'],mon:['Monsters',223,'We beat a new monster!','mon'],mat:['Materia',67,'We found new materia!','mat'],sum:['Summons',16,'We found a summon!','sum']};
+const KIND={party:['Friends',9],mon:['Enemies',223],boss:['Bosses',41],mat:['Materia',67],sum:['Summons',16]};
 const TOTAL=Object.values(KIND).reduce((a,k)=>a+k[1],0);
 /* id | name | look | line. The last chapter in the list is the end of what is written. */
 const CH=[
@@ -125,26 +124,30 @@ const NOTES=[
 [['Can be missed','Eligor in the train yard is the only enemy with the Striking Staff to steal. The pillar\'s flying guards are here only.'],['Heavier scenes','The plate falls and many people die, including friends of the team. This may be the page to pause and talk.']],
 [['Can be missed','Enemy Skill is on floor 67, after the Sample:H0512 fight. Elemental needs the mayor\'s password on floor 62. The Turtle\'s Paradise flyer is on the floor 1 notice board.'],['Watch for','Sense is in the Sector 5 and 6 playground before you climb.'],['Heavier scenes','Prisoners in a laboratory, a trail of blood, and a murdered president. The scariest stretch so far.']],
 [['Nothing to miss','After this you leave the city, and the written part of the book ends. Ask Claude for the next pages before you get here.']]];
-/* Always things that happen in the game. The numbers are the story pages where each one can be done. */
-const SPOTS=[['Win 5 battles',[0,2,3,4,5,6]],['Win a fight with nobody knocked out',[0,2,3,4,5,6]],['Use a Limit Break',[0,2,3,4,5,6,7]],['Beat an enemy with magic',[0,2,3,4,5,6,7]],['Heal a friend in battle',[0,2,3,4,5,6,7]],['Level up a character',[0,2,3,4,5,6,7]],['Open a treasure chest',[0,2,3,5,6]],['Save at a save point',[0,1,2,3,4,5,6]],['Buy something from a shop',[1,3,4]],['Put materia in a weapon',[1,2,3,4,5,6]],['Talk to 3 people in town',[1,3,4]]];
+/* foes: level / health / weak to */
+const FOE={mp:'2/30/',hound:'3/42/',mono:'2/28/wind',grunt:'7/40/',ray:'4/18/lightning',sweeper:'8/140/lightning',blugu:'4/120/lightning, wind',chuse:'6/36/',proto:'4/100/lightning',rocket:'5/50/lightning',smogger:'8/90/',special:'9/60/',taste:'8/72/',grash:'8/42/',hedge:'6/40/ice',vice:'7/68/',whole:'9/72/',hell:'11/450/',lackey:'8/42/',scotch:'11/150/',ceasar:'8/120/ice',sahagin:'10/150/',crip:'8/100/',deen:'10/120/wind',ghost:'10/130/fire',eligor:'12/300/',aero:'11/190/wind, gravity',mgun:'8/155/lightning',laser:'8/155/lightning',vargid:'9/140/',gren:'10/130/',sword:'11/160/',mighty:'12/230/',hammer:'12/210/lightning',warn:'12/270/',moth:'13/260/lightning',sol3:'13/250/fire',brain:'15/240/holy',zen:'14/250/holy',scorp:'12/800/lightning',airb:'15/1200/lightning',aps:'18/1800/fire',reno:'17/1000/',h0512:'19/1000/',hundred:'18/1600/lightning',heli:'19/1000/lightning, wind',rufus:'21/500/',motor:'19/2600/lightning'};
+const FACT={cloud:['Weapon|Giant swords','First Limit Break|Braver','Best at|Big sword hits'],barret:['Weapon|A gun for an arm','First Limit Break|Big Shot','Best at|Hitting from far away'],tifa:['Weapon|Fighting gloves','First Limit Break|Beat Rush','Best at|Punching combos'],aeris:['Weapon|Magic staffs','First Limit Break|Healing Wind','Best at|Magic and healing'],red:['Weapon|Special hair clips','First Limit Break|Sled Fang','Best at|A bit of everything'],
+lightning:['Type|Magic','Spell|Bolt','Grows into|Bolt 2, Bolt 3'],ice:['Type|Magic','Spell|Ice','Grows into|Ice 2, Ice 3'],fire:['Type|Magic','Spell|Fire','Grows into|Fire 2, Fire 3'],restore:['Type|Magic','Spell|Cure','Grows into|Cure 2, Regen, Cure 3'],poison:['Type|Magic','Spell|Bio','Grows into|Bio 2, Bio 3'],all:['Type|Support','How to use it|Link it to a spell'],elemental:['Type|Support','How to use it|Link it to magic'],cover:['Type|Independent','How to use it|Just wear it'],steal:['Type|Command','Move|Steal','Grows into|Mug'],sense:['Type|Command','Move|Sense'],eskill:['Type|Command','Moves to learn|24']};
+const TIP={scorp:'Stop attacking when its tail goes up, or it fires a laser.',airb:'Hit it from behind for much more damage.',aps:'Fire magic works well. Heal up after its big wave.',reno:'If a friend is trapped in a pyramid, attack the pyramid to free them.',h0512:'Go for the big one. It keeps bringing its helpers back.',hundred:'It is out of reach, so use magic and long-range weapons.',heli:'It is out of reach, so use magic and long-range weapons.',rufus:'Cloud fights alone. Beat the guard beast first.',motor:'Lightning magic is your best friend here.'};
+const facts=id=>FOE[id]?(([l,h,w])=>['Level|'+l,'Health|'+(+h).toLocaleString('en-GB'),...(w?['Weak to|'+w[0].toUpperCase()+w.slice(1)]:[])])(FOE[id].split('/')):FACT[id]||[];
 const IT={},ORD={};for(const k in KIND)ORD[k]=[];
 CH.forEach((c,ci)=>{for(const k in c.items)c.items[k].forEach(s=>{const[id,n,look,line]=s.split('|');IT[id]={id,n,look,line,k,ci,no:ORD[k].length};ORD[k].push(id)})});
 const chItems=i=>Object.values(IT).filter(x=>x.ci===i);
 
 /* state */
-const S={found:{},main:{},session:null,cleared:0};let db=null,live=false,mode='opening';
-let tab='today',ctab='mon',pageNo={},dad=null,sheet=null,pinBuf='',modal=null;
+const S={found:{},main:{}};let db=null,live=false,mode='opening';
+let tab='today',ctab='party',pageNo={},dad=null,sheet=null,pinBuf='',modal=null;
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ic=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const cur=()=>Math.min(Math.max(0,S.main.chapter|0),CH.length),chapter=()=>CH[Math.min(cur(),CH.length-1)];
 const has=id=>!!S.found[id],count=k=>ORD[k].filter(has).length,allCount=()=>Object.keys(IT).filter(has).length;
-/* a section is ready to finish once its bosses are beaten, or every slot is full if it has none */
+/* a chapter is ready to finish once its bosses are beaten, or every slot is full if it has none */
 const secReady=()=>{const c=cur();if(c>=CH.length)return false;const a=chItems(c),b=a.filter(x=>x.k==='boss');return (b.length?b:a).every(x=>has(x.id))};
 function note(t){const n=$('#note');n.hidden=!t;n.textContent=t||''}
 /* one write at a time, with the change shown straight away */
 let chain=Promise.resolve();
 function put(path,val){const[c,id]=path.split('/');
-  if(c==='state'){if(id==='main')S.main=val||{};if(id==='session')S.session=val;if(id==='score')S.cleared=val?val.cleared|0:0}
+  if(c==='state'){if(id==='main')S.main=val||{}}
   else if(val)S[c]={...S[c],[id]:val};else{const o={...S[c]};delete o[id];S[c]=o}
   draw();if(!db){if(mode==='device')saveLocal();return}
   chain=chain.then(()=>val?db.doc(path).set(val):db.doc(path).delete()).catch(()=>note('That change did not save. Check the connection, then reopen the book.'))}
@@ -155,12 +158,12 @@ const G={bot:'<path d="M30 34h40v28H30zM38 62v16M62 62v16M30 42H18v16M70 42h12v1
 const P={reactor:'<path d="M20 100V52l14-18h32l14 18v48z" fill="#0f5148"/><path d="M34 34h32l-5-12H39z" fill="#1c7463"/><circle cx="50" cy="66" r="15" fill="#6ff2b4"/><circle cx="50" cy="66" r="8" fill="#eafff5"/><path d="M42 20q-8-8 0-18M56 20q8-9 1-18" stroke="#6ff2b4" stroke-width="4" fill="none"/>',city:'<path d="M4 100V60h16V42h14v24h12V30h18v36h10V48h14v52z" fill="#0f5148"/><path d="M24 50h6M24 60h6M50 38h8M50 50h8M50 62h8M78 58h6M78 70h6M9 70h7" stroke="#ffc94d" stroke-width="4"/>',church:'<path d="M20 100V56l30-26 30 26v44z" fill="#175a4e"/><path d="M50 30V10M43 17h14" stroke="#eafff5" stroke-width="4"/><path d="M40 100V72a10 10 0 0 1 20 0v28z" fill="#ffe9a6"/><path d="M26 98l0-9M34 98v-7M66 98v-7M74 98v-9" stroke="#ffc94d" stroke-width="6" stroke-linecap="round"/>',flower:'<path d="M50 100V56M50 84q-18-2-20-16M50 78q16-2 20-14" stroke="#36b67d" stroke-width="5" fill="none"/><g fill="#ffd84f"><circle cx="50" cy="28" r="10"/><circle cx="64" cy="38" r="10"/><circle cx="59" cy="54" r="10"/><circle cx="41" cy="54" r="10"/><circle cx="36" cy="38" r="10"/></g><circle cx="50" cy="43" r="9" fill="#fff6d6"/>',market:'<path d="M12 100V46h76v54z" fill="#43223a"/><path d="M8 46l8-18h68l8 18z" fill="#ff6b57"/><path d="M28 28l-5 18M43 28l-2 18M57 28l2 18M72 28l5 18" stroke="#ffe9a6" stroke-width="5"/><path d="M20 58h26v24H20zM56 58h24v42H56z" fill="#ffc94d"/>',pipe:'<circle cx="50" cy="52" r="36" fill="#1c5e53"/><circle cx="50" cy="52" r="27" fill="#021513"/><path d="M26 64q12-7 24 0t24 0v36H26z" fill="#3fae86"/>',train:'<path d="M18 26h64v54H18z" fill="#28695e"/><path d="M26 36h20v18H26zM54 36h20v18H54z" fill="#ffe9a6"/><circle cx="32" cy="82" r="8" fill="#021513"/><circle cx="68" cy="82" r="8" fill="#021513"/><path d="M4 94h92" stroke="#a5cfc0" stroke-width="4"/>',pillar:'<path d="M34 100V14h32v86z" fill="#1a6557"/><path d="M24 14h52v-8H24zM26 100V56h12v44zM62 100V44h12v56z" fill="#0f5148"/><path d="M42 24h16M42 36h16M42 48h16M42 60h16M42 72h16M42 84h16" stroke="#6ff2b4" stroke-width="5"/>',road:'<path d="M38 30h24l34 70H4z" fill="#17443d"/><path d="M50 36v8M50 54v12M50 78v18" stroke="#ffc94d" stroke-width="4"/><circle cx="50" cy="22" r="12" fill="#ff9a5c"/>'};
 /* Pictures come straight from the Final Fantasy Wiki when shown. If one fails: a picture proxy, then the book's own drawing. */
 const WIKI='https://static.wikia.nocookie.net/finalfantasy/images/',IMG={"scorp":"5/5e/Guard_scorpionFFVII.png","airb":"e/e8/Air_buster.png","aps":"b/b5/Aps.png","reno":"6/63/Reno_enemyFFVII.png","h0512":"1/1d/Sample_H0512FFVII.png","hundred":"c/c8/Hundred_gunnerFFVII.png","heli":"3/3d/Heli_gunnerFFVII.png","rufus":"5/5f/Rufus_enemyFFVII.png","motor":"0/03/MotorBall-ffvii-upright.png","mp":"0/0a/MP_FF7.png","hound":"1/14/Guard_Hound.png","mono":"7/78/Mono_Drive_FF7.png","grunt":"c/c6/Grunt_FF7.png","ray":"2/2d/1st_Ray_FF7.png","sweeper":"a/a0/Sweeper_FF7.png","blugu":"6/6a/Blugu_FF7.png","chuse":"4/44/Chuse_Tank_FF7.png","proto":"a/a1/Proto_Machinegun_FF7.png","rocket":"b/bd/Rocket_Launcher_FF7.png","smogger":"4/4d/Smogger_FF7.png","special":"2/26/Special_Combatant_FF7.png","taste":"4/4f/Blood_Taste.png","grash":"5/52/Grashtrike_FF7.png","hedge":"4/4a/Hedgehogpie.png","vice":"d/db/Vice_FF7.png","whole":"4/4a/Whole_Eater_FF7.png","hell":"a/a2/Hellhouse-calm.png","lackey":"d/d9/Corneos_Lackey_FF7.png","scotch":"b/b1/Scotch_from_FFVII_field_render.png","ceasar":"2/25/Ceasar_FF7.png","sahagin":"3/39/Sahagin_FF7.png","crip":"4/4b/Cripshay_FF7.png","deen":"1/1a/Deenglow_FVII.png","ghost":"6/67/Ghost_FF7.png","eligor":"5/5d/Eligor_FF7.png","aero":"7/7c/Aero_Combatant_FF7.png","mgun":"b/b1/Machinegun_FF7.png","laser":"6/60/Laser_Cannon_FF7.png","vargid":"1/1c/Vargid_Police_FF7.png","gren":"9/9c/Grenade_Combatant_FF7.png","sword":"4/43/Sword-Dance-FF7.png","mighty":"e/e4/Mighty_Grunt_FF7.png","hammer":"c/c1/Hammer-Blaster-FF7.png","warn":"9/93/Warning-Board-FF7.png","moth":"4/4e/Moth_Slasher_FF7.png","sol3":"a/a3/SOLDIER_3RD_FF7.png","brain":"a/a9/Brain_Pod_FF7.png","zen":"3/38/Zenene_FF7.png","cloud":"5/54/Cloud_Strife_from_FFVII_battle_render.png","barret":"2/2e/Barret_Wallace_from_FFVII_battle_render.png","tifa":"1/13/Tifa_Lockhart_from_FFVII_battle_render.png","aeris":"4/4f/Aeris_Gainsborough_from_FFVII_battle_render.png","red":"2/21/Red_XIII_from_FFVII_battle_render.png"},
-/* one screenshot for the start of each section */
+/* one screenshot for the start of each chapter */
 SHOT=["b/b1/Train_station.png","a/a1/Sector7-ffvii.png","b/b9/Train-ffvii-2-p6s2.png","e/ed/S5Church-ffvii-rooftopdown.png","8/8f/Wall_market_south.png","6/66/Train_graveyard.png","6/67/ShinraBldg-ffvii-outside.png","4/4c/MidgarHighway-ffvii.png"];
 const src=p=>WIKI+encodeURI(p)+'/revision/latest';
 const art=id=>IMG[id]?`<img src="${src(IMG[id])}" data-pic="${id}" alt="${esc(IT[id].n)}" referrerpolicy="no-referrer" draggable="false">`:drawn(IT[id]);
 const slot=()=>'<span class="qm">?</span>';
-/* Silhouettes only for sections already opened. Everything later stays blank. */
+/* Silhouettes only for chapters already opened. Everything later stays blank. */
 const shadow=(k,i)=>{const id=ORD[k][i];return id&&IT[id].ci<=cur()?id:''};
 const black=id=>IMG[id]?art(id).replace(/ alt="[^"]*"/,' alt=""'):drawn(IT[id]);
 const shot=i=>`<img class="shot" src="${src(SHOT[i])}" data-shot="${i}" alt="" referrerpolicy="no-referrer" draggable="false">`;
@@ -182,56 +185,45 @@ function pager(host,key,n,min,h,cell){const g=document.createElement('div'),f=do
   ro.observe(g);g._fill=fill;fill()}
 
 function tile(k,i){const id=ORD[k][i],on=id&&has(id),sh=!on&&shadow(k,i);
-  return `<button class="tile ${on?'on':sh?'sil':''} ${k}" ${on?`data-open="${id}"`:sh?`data-find="${id}"`:'data-blank="1"'} aria-label="${on?esc(IT[id].n):sh?'Silhouette. Tap if we found it':'Not reached yet'}"><span class="art">${on?art(id):sh?black(id):slot()}</span>${k==='boss'?'<span class="plinth"></span>':''}${on?`<small>${esc(IT[id].n)}</small>`:''}</button>`}
-
-/* missions; a saved set that uses a dropped collection is thrown away */
-const okSession=x=>x&&Array.isArray(x.list)&&x.list.every(m=>!m.k||KIND[m.k])?x:null;
-const misProg=m=>m.k?Object.keys(IT).filter(id=>IT[id].k===m.k&&has(id)&&S.found[id].at>S.session.at).length:m.done?1:0;
-const misDone=m=>misProg(m)>=(m.k?m.n:1);
-function newSession(){if(!ready())return;const left={};for(const x of chItems(Math.min(cur(),CH.length-1)))if(!has(x.id))left[x.k]=(left[x.k]||0)+1;const L=[];
-  if(left.mon)L.push(left.mon>1?{t:'Beat 2 new monsters',k:'mon',n:2}:{t:'Beat a new monster',k:'mon',n:1});
-  const o=[left.mat&&{t:'Find new materia',k:'mat',n:1},left.boss&&{t:'Beat a boss',k:'boss',n:1}].filter(Boolean).sort(()=>Math.random()-.5);if(o[0])L.push(o[0]);
-  const sp=SPOTS.filter(x=>x[1].includes(Math.min(cur(),CH.length-1))).map(x=>x[0]).sort(()=>Math.random()-.5);while(L.length<3)L.push({t:sp.pop(),done:false});put('state/session',{at:Date.now(),list:L,done:false})}
-function checkSession(){const s=S.session;if(!s||s.done||!s.list||!s.list.every(misDone)||dad||modal)return;put('state/session',{...s,done:true});put('state/score',{cleared:S.cleared+1});chime([523,659,784,1047]);modal={type:'win'};drawOv()}
+  return `<button class="tile ${on?'on':sh?'sil':''} ${k}" ${on?`data-open="${id}"`:sh?`data-find="${id}"`:'data-blank="1"'} aria-label="${on?esc(IT[id].n):sh?'Silhouette. Tap to reveal':'Not reached yet'}"><span class="art">${on?art(id):sh?black(id):slot()}</span>${k==='boss'?'<span class="plinth"></span>':''}${on?`<small>${esc(IT[id].n)}</small>`:''}</button>`}
 
 /* views */
 function draw(){ro&&ro.disconnect();ro=new ResizeObserver(es=>es.forEach(e=>e.target._fill&&e.target._fill()));
   $('#alln').textContent=`${allCount()} of ${TOTAL}`;$('#allbar').style.width=100*allCount()/TOTAL+'%';$('#lockn').hidden=!secReady();$('#lockn').textContent='1';
-  $('#nav').innerHTML=[['today','home','Today'],['hall','boss','Hall of foes'],['col','grid','Collections'],['story','book','Story']].map(([k,i,t])=>`<button data-tab="${k}" ${tab===k||tab==='sec'&&k==='today'?'aria-current="page"':''}>${ic(i)}${t}</button>`).join('');
-  const v=$('#view');v.innerHTML='';({today,sec,hall,col,story})[tab](v);drawOv()}
-function today(v){const c=chapter(),its=chItems(CH.indexOf(c)),got=its.filter(x=>has(x.id)).length,s=S.session,end=cur()>=CH.length;
-  v.innerHTML=`<div class="hero">${shot(CH.indexOf(c))}<div><h2>${end?'You left the city!':esc(c.t)}</h2><p>${end?'The next section is being written':`Section ${cur()+1}: ${got} of ${its.length} found`}</p><div class="bar" style="margin-top:6px"><i style="width:${100*got/its.length}%"></i></div></div></div>
-  <div class="row sp"><h3 style="font-size:18px">${s&&!s.done?'Missions':'Ready to play?'}</h3><span style="font-size:14px;color:var(--gold)">Sessions cleared: ${S.cleared}</span></div>
-  ${s&&!s.done?`<div class="mis">${s.list.map((m,i)=>{const d=misDone(m);return `<button data-mis="${i}" class="${d?'done':''}" ${m.k?'aria-disabled="true"':''}>${ic(d?'ok':m.k?KIND[m.k][3]:'home')}<span>${esc(m.t)}</span><b>${m.k?Math.min(misProg(m),m.n)+'/'+m.n:d?'Done':'Tap'}</b></button>`}).join('')}</div>`:`<button class="big" data-act="session">Get three missions</button>`}
-  <button class="big go" data-act="sec">We found something!</button>${secReady()?`<button class="big gold" data-act="asknext">${ic('lock')}Next section</button>`:''}`}
-function sec(v){const n=Math.min(cur(),CH.length-1),its=chItems(n),got=its.filter(x=>has(x.id)).length,w=innerWidth>700;v.innerHTML=`<div class="row sp"><h2 style="font-size:24px">${esc(CH[n].t)}</h2><span class="num" style="color:var(--mako)">${got} of ${its.length}</span></div><p style="font-size:15px;color:var(--dim)">${got===its.length?'Every slot is full!':'Tap a shadow when you find it in the game'}</p>`;
-  pager(v,'sec',its.length,w?130:78,w?130:78,i=>tile(its[i].k,its[i].no));if(secReady())v.insertAdjacentHTML('beforeend',`<button class="big gold" data-act="asknext">${ic('lock')}Next section</button>`)}
-function hall(v){v.innerHTML=`<div class="row sp"><h2 style="font-size:26px">Hall of foes</h2><span class="num" style="color:var(--gold)">${count('boss')} of ${KIND.boss[1]}</span></div>`;pager(v,'hall',KIND.boss[1],innerWidth>700?150:100,innerWidth>700?160:118,i=>tile('boss',i))}
-function col(v){v.innerHTML=`<div class="tabs">${['party','mon','mat','sum'].map(k=>`<button data-ctab="${k}" aria-pressed="${ctab===k}">${ic(k)}${KIND[k][0]}</button>`).join('')}</div><div class="row sp"><h2 style="font-size:23px">${KIND[ctab][0]}</h2><span class="num" style="color:var(--mako)">${count(ctab)} of ${KIND[ctab][1]}</span></div>`;const w=innerWidth>700;pager(v,ctab,KIND[ctab][1],w?125:78,w?125:84,i=>tile(ctab,i))}
+  $('#nav').innerHTML=[['today','home','Today'],['col','grid','Collections'],['story','book','Story']].map(([k,i,t])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${ic(i)}${t}</button>`).join('');
+  const v=$('#view');v.innerHTML='';({today,col,story})[tab](v);drawOv()}
+const ORDER=['party','mat','mon','boss'];
+function today(v){const n=Math.min(cur(),CH.length-1),c=CH[n],its=chItems(n),got=its.filter(x=>has(x.id)).length,end=cur()>=CH.length;
+  v.innerHTML=`<div class="hero">${shot(n)}<div><h2>${end?'You left the city!':esc(c.t)}</h2><p>${end?'The next chapter is being written':got===its.length?`Chapter ${n+1} complete!`:`Chapter ${n+1}: ${got} of ${its.length} discovered`}</p><div class="bar" style="margin-top:6px"><i style="width:${100*got/its.length}%"></i></div></div></div><div class="cats" id="cats"></div>${secReady()?`<button class="big gold" data-act="asknext">${ic('lock')}Next chapter</button>`:''}`;
+  const g=$('#cats'),L=ORDER.map(k=>its.filter(x=>x.k===k)).filter(a=>a.length);let last='';
+  /* the biggest tile size at which every group fits without scrolling */
+  g._fill=()=>{const W=g.clientWidth,H=g.clientHeight,G=6,sig=W+'x'+H;if(!W||!H||sig===last)return;last=sig;let t=170,cols;
+    for(;t>34;t-=2){cols=Math.max(1,Math.floor((W+G)/(t+G)));let x=0,row=0,tot=0;for(const a of L){const w=Math.max(96,Math.min(a.length,cols)*(t+G)-G),h=24+Math.ceil(a.length/cols)*(t+G);if(x&&x+16+w<=W){x+=16+w;row=Math.max(row,h)}else{tot+=row;x=w;row=h}}if(tot+row<=H)break}
+    g.innerHTML=L.map(a=>`<div class="cat" style="width:${Math.max(96,Math.min(a.length,cols)*(t+G)-G)}px"><h3>${KIND[a[0].k][0]}</h3><div class="${t<84?'sm':''}" style="grid-template-columns:repeat(${Math.min(a.length,cols)},${t}px);grid-auto-rows:${t}px">${a.map(x=>tile(x.k,x.no)).join('')}</div></div>`).join('')};
+  ro.observe(g);g._fill()}
+function col(v){v.innerHTML=`<div class="tabs">${['party','mon','boss','mat','sum'].map(k=>`<button data-ctab="${k}" aria-pressed="${ctab===k}">${ic(k)}${KIND[k][0]}</button>`).join('')}</div><div class="row sp"><h2 style="font-size:23px">${KIND[ctab][0]}</h2><span class="num" style="color:var(--mako)">${count(ctab)} of ${KIND[ctab][1]}</span></div>`;const w=innerWidth>700;pager(v,ctab,KIND[ctab][1],w?125:78,w?125:84,i=>tile(ctab,i))}
 function story(v){const n=Math.min(cur()+1,CH.length),p=pageNo.story=Math.min(n-1,Math.max(0,pageNo.story??n-1)),c=CH[p],its=chItems(p),got=its.filter(x=>has(x.id)).length,past=p<cur();
-  v.innerHTML=`<h2 style="font-size:26px">The story so far</h2><div class="card"><div class="scene">${shot(p)}${got===its.length?'<div class="stamp">Section complete</div>':''}</div><div class="txt"><h3 style="font-size:23px">${esc(c.t)}</h3><p style="font-size:18px">${past?esc(c.say):'This part is happening now!'}</p><div class="row sp"><span style="color:var(--gold)">${got} of ${its.length} found</span>${past?`<button data-say="${esc(c.say)}">${ic('say')}Read it to me</button>`:''}</div></div></div>
-  <div class="pager"><button data-story="-1" aria-label="Earlier" ${p?'':'disabled'}>${ic('l')}</button><span>Section ${p+1}</span><button data-story="1" aria-label="Later" ${p<n-1?'':'disabled'}>${ic('r')}</button></div>`}
+  v.innerHTML=`<h2 style="font-size:26px">The story so far</h2><div class="card"><div class="scene">${shot(p)}${got===its.length?'<div class="stamp">Chapter complete</div>':''}</div><div class="txt"><h3 style="font-size:23px">${esc(c.t)}</h3><p style="font-size:18px">${past?esc(c.say):'This part is happening now!'}</p><div class="row sp"><span style="color:var(--gold)">${got} of ${its.length} discovered</span>${past?`<button data-say="${esc(c.say)}">${ic('say')}Read it to me</button>`:''}</div></div></div>
+  <div class="pager"><button data-story="-1" aria-label="Earlier" ${p?'':'disabled'}>${ic('l')}</button><span>Chapter ${p+1}</span><button data-story="1" aria-label="Later" ${p<n-1?'':'disabled'}>${ic('r')}</button></div>`}
 
 /* overlays */
 const close=`<button data-act="close" aria-label="Close" style="width:48px;padding:0">${ic('x')}</button>`;
 function drawOv(){const o=$('#ov');
   if(sheet||dad)o._h=null;if(sheet)return drawSheet(o);if(dad)return drawDad(o);if(!modal){o.innerHTML='';o._h=null;return}
   const m=modal;let h='';
-  if(m.type==='find')h=`<div class="row sp"><h2 style="font-size:28px">Did we find this one?</h2>${close}</div><div class="pic sil" style="height:42vh;flex:none">${black(m.id)}</div><button class="big go" data-got="${m.id}">Yes, we found it!</button><button class="big" data-act="close">Not yet</button>`;
-  if(m.type==='next'){const miss=chItems(cur()).filter(x=>!has(x.id));h=`<h2 style="font-size:28px;text-align:center">Open the next section?</h2><p style="text-align:center;font-size:17px">${miss.length?`${miss.length} still to find here. You can fill ${miss.length>1?'them':'it'} in later from Collections.`:'Everything in this section has been found.'}</p><button class="big gold" data-act="next">Yes, open it</button><button class="big" data-act="close">Not yet</button>`}
-  if(m.type==='newsec'){const n=cur(),c=CH[n];h=c?`<p style="text-align:center;color:var(--gold);font-size:20px">New section unlocked!</p><div class="pop" style="position:relative;height:46vh;border-radius:16px;overflow:hidden">${shot(n)}</div><h2 style="font-size:34px;text-align:center">${esc(c.t)}</h2><button class="big go" data-act="close">Let's go!</button>`:`<h2 style="font-size:34px;text-align:center" class="pop">You left the city!</h2><p style="text-align:center;font-size:18px">The next section is being written.</p><button class="big go" data-act="close">Hooray!</button>`}
-  if(m.type==='win')h=`<div class="stamp pop" style="position:static;margin:auto;width:170px;height:170px;font-size:25px">Session cleared</div><h2 style="font-size:30px;text-align:center">All three missions done!</h2><button class="big gold" data-act="close">Hooray!</button>`;
-  if(m.type==='item'){const x=IT[m.id];h=`<div class="row sp"><h2 style="font-size:28px">${esc(x.n)}</h2>${close}</div><div class="pic ${m.fresh?'pop':''}" style="height:44vh;flex:none">${art(m.id)}</div><p style="font-size:20px;text-align:center">${esc(x.line)}</p><div class="row" style="justify-content:center"><button data-say="${esc(x.n+'. '+x.line)}">${ic('say')}Read it to me</button>${m.fresh?'<button class="go" data-act="close">Put it in the book</button>':''}</div>`}
+  if(m.type==='next'){const miss=chItems(cur()).filter(x=>!has(x.id));h=`<h2 style="font-size:28px;text-align:center">Open the next chapter?</h2><p style="text-align:center;font-size:17px">${miss.length?`${miss.length} still to discover here. You can reveal ${miss.length>1?'them':'it'} in later from Collections.`:'Everything in this chapter has been found.'}</p><button class="big gold" data-act="next">Yes, open it</button><button class="big" data-act="close">Not yet</button>`}
+  if(m.type==='newsec'){const n=cur(),c=CH[n];h=c?`<p style="text-align:center;color:var(--gold);font-size:20px">New chapter unlocked!</p><div class="pop" style="position:relative;height:46vh;border-radius:16px;overflow:hidden">${shot(n)}</div><h2 style="font-size:34px;text-align:center">${esc(c.t)}</h2><button class="big go" data-act="close">Let's go!</button>`:`<h2 style="font-size:34px;text-align:center" class="pop">You left the city!</h2><p style="text-align:center;font-size:18px">The next chapter is being written.</p><button class="big go" data-act="close">Hooray!</button>`}
+  if(m.type==='item'){const x=IT[m.id],f=facts(m.id),tip=TIP[m.id];h=`<div class="row sp"><h2 style="font-size:28px">${esc(x.n)}</h2>${close}</div><div class="pic ${m.fresh?'lit':''}" style="height:34vh;flex:none">${art(m.id)}</div><p style="font-size:19px;text-align:center">${esc(x.line)}</p><div class="facts">${f.map(t=>{const[a,b]=t.split('|');return `<div>${esc(a)}<b>${esc(b)}</b></div>`}).join('')}</div>${tip?`<p class="tip">Top tip: ${esc(tip)}</p>`:''}<div class="row" style="justify-content:center"><button data-say="${esc([x.n,x.line,...f.map(t=>t.replace('|',': ')),tip].filter(Boolean).join('. ').replace(/\.\. /g,'. '))}">${ic('say')}Read it to me</button>${m.fresh?'<button class="go" data-act="close">Great!</button>':''}</div>`}
   if(m.type==='pin')h=`<div class="row sp"><h2 style="font-size:26px">${S.main.pin?'Dad\'s PIN':'Dad, choose a PIN'}</h2>${close}</div><p style="text-align:center">${m.msg||(S.main.pin?'Kids, no peeking!':'Four numbers the kids will not guess')}</p><p class="num" style="font-size:36px;text-align:center;letter-spacing:12px;height:42px" aria-label="${pinBuf.length} of 4 entered">${'●'.repeat(pinBuf.length)}${'○'.repeat(4-pinBuf.length)}</p><div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-key="${n}">${n}</button>`).join('')}<span></span><button data-key="0">0</button><button data-key="b" aria-label="Delete">${ic('l')}</button></div>`;
   if(o._h===h)return;o._h=h;o.innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="in">${h}</div></div>`}
 
 /* Dad's side */
 function drawDad(o){const D=dad;o.innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="in full" id="dadin"><div class="row"><h2 style="font-size:22px;flex:1">Dad's side</h2>${close}</div>
-  <div class="tabs" style="grid-template-columns:repeat(2,1fr)">${[['list','Checklist'],['notes','Section notes']].map(([k,t])=>`<button data-dt="${k}" aria-pressed="${D.t===k}">${t}</button>`).join('')}</div></div></div>`;const v=$('#dadin');
-  const nav=`<div class="row sp"><button data-ch="-1" aria-label="Previous section" ${D.ch?'':'disabled'}>${ic('l')}</button><b style="text-align:center;font-size:15px">${D.ch+1}. ${esc(CH[D.ch].t)}${D.ch===cur()?' (now)':''}</b><button data-ch="1" aria-label="Next section" ${D.ch<CH.length-1?'':'disabled'}>${ic('r')}</button></div>`;
+  <div class="tabs" style="grid-template-columns:repeat(2,1fr)">${[['list','Checklist'],['notes','Chapter notes']].map(([k,t])=>`<button data-dt="${k}" aria-pressed="${D.t===k}">${t}</button>`).join('')}</div></div></div>`;const v=$('#dadin');
+  const nav=`<div class="row sp"><button data-ch="-1" aria-label="Previous chapter" ${D.ch?'':'disabled'}>${ic('l')}</button><b style="text-align:center;font-size:15px">${D.ch+1}. ${esc(CH[D.ch].t)}${D.ch===cur()?' (now)':''}</b><button data-ch="1" aria-label="Next chapter" ${D.ch<CH.length-1?'':'disabled'}>${ic('r')}</button></div>`;
   const add=h=>v.insertAdjacentHTML('beforeend',h);
   if(D.t==='notes'){add(nav+'<div class="dn pg" id="nt" style="grid-auto-rows:minmax(0,1fr)"></div>');$('#nt').innerHTML=NOTES[D.ch].map(([a,b])=>`<p><b>${esc(a)}</b>${esc(b)}</p>`).join('');
-    add(D.ch===cur()?'<button class="big go" data-act="next">Finish this section and open the next</button>':D.ch===cur()-1?'<button class="big" data-act="back">Go back to this section</button>':'');add(`<p style="font-size:13px;color:var(--dim);text-align:center">Version ${VERSION}. ${mode==='shared'?'Progress is shared between devices.':'Progress is saved on this device only.'}</p>`);return}
+    add(D.ch===cur()?'<button class="big go" data-act="next">Finish this chapter and open the next</button>':D.ch===cur()-1?'<button class="big" data-act="back">Go back to this chapter</button>':'');add(`<p style="font-size:13px;color:var(--dim);text-align:center">Version ${VERSION}. ${mode==='shared'?'Progress is shared between devices.':'Progress is saved on this device only.'}</p>`);return}
   const L=chItems(D.ch);add(nav);
   pager(v,'l'+D.ch,L.length,220,52,i=>{const x=L[i],on=has(x.id);return `<button class="li ${on?'on':''}" data-it="${x.id}">${ic(on?'ok':KIND[x.k][3])}<span>${esc(x.n)}<br><em>${on?'Found':'Silhouette'}</em></span></button>`})}
 function drawSheet(o){const x=IT[sheet.id],on=has(x.id);o.innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="in full"><div class="row sp"><h2 style="font-size:24px">${esc(x.n)}</h2><button data-act="shut" aria-label="Back" style="width:48px;padding:0">${ic('x')}</button></div><div class="pic">${art(x.id)}</div><p style="text-align:center;font-size:18px">${esc(x.line)}</p>
@@ -243,7 +235,7 @@ const hash=p=>{let h=5381;for(const c of 'ff7'+p)h=(h*33^c.charCodeAt(0))>>>0;re
 const openDad=()=>{modal=null;dad={t:'list',ch:Math.min(cur(),CH.length-1)};draw()};
 function reveal(id){if(!ready())return;put('found/'+id,{at:Date.now()});sheet=null;draw()}
 
-const ACT={session:newSession,sec(){pageNo.sec=0;tab='sec';draw()},asknext(){if(!secReady())return;pinBuf='';modal={type:'pin',next:true};drawOv()},close(){if(dad)dad=null;modal=null;draw();checkSession()},
+const ACT={asknext(){if(!secReady())return;pinBuf='';modal={type:'pin',next:true};drawOv()},close(){if(dad)dad=null;modal=null;draw()},
  shut(){sheet=null;drawOv()},reveal(){reveal(sheet.id)},hide(){if(ready())put('found/'+sheet.id,null)},
  next(){if(!ready())return;delete pageNo.story;tab='today';dad=null;modal={type:'newsec'};chime([392,523,659,784,1047]);put('state/main',{...S.main,chapter:cur()+1})},back(){if(!ready())return;delete pageNo.story;put('state/main',{...S.main,chapter:cur()-1});drawOv()}};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
@@ -251,9 +243,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   if(d.tab){tab=d.tab;return draw()}if(d.ctab){ctab=d.ctab;return draw()}if(d.act)return ACT[d.act]();if(d.say)return speak(d.say);
   if(d.open){modal={type:'item',id:d.open};return drawOv()}if(d.blank){b.animate&&b.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],180);return}
   if(d.story){pageNo.story+=+d.story;return draw()}
-  if(d.find){modal={type:'find',id:d.find};return drawOv()}
-  if(d.got){if(!ready())return;chime(IT[d.got].k==='boss'?[392,523,659,784,1047]:[659,784,1047]);modal={type:'item',id:d.got,fresh:true};return put('found/'+d.got,{at:Date.now()})}
-  if(d.mis){const m=S.session.list[+d.mis];if(m.k||!ready())return;const list=S.session.list.map((x,i)=>i===+d.mis?{...x,done:!x.done}:x);put('state/session',{...S.session,list});return checkSession()}
+  if(d.find){if(!ready())return;const id=d.find;chime(IT[id].k==='boss'?[392,523,659,784,1047]:[659,784,1047]);modal={type:'item',id,fresh:true};return put('found/'+id,{at:Date.now()})}
   if(d.key){if(d.key==='b')pinBuf=pinBuf.slice(0,-1);else if(pinBuf.length<4)pinBuf+=d.key;if(pinBuf.length<4)return drawOv();if(!ready()){pinBuf='';return drawOv()}
     const nx=modal.next,go=()=>{if(!nx)return openDad();modal={type:'next'};drawOv()},h=hash(pinBuf);pinBuf='';if(!S.main.pin){put('state/main',{...S.main,pin:h});return go()}if(h===S.main.pin)return go();modal={type:'pin',next:nx,msg:'Not quite. Try again.'};return drawOv()}
   if(d.dt){dad.t=d.dt;return drawOv()}if(d.ch){dad.ch+=+d.ch;return drawOv()}if(d.it){sheet={id:d.it};return drawOv()}});
@@ -262,8 +252,8 @@ draw();
 /* saving: shared through Firebase; on this device only if Firebase refuses, or with #demo in the address */
 const LS='ff7book_v1',COL={state:'ff7State',found:'ff7Found'};
 const readLocal=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return {}}};
-function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({main:S.main,session:S.session,cleared:S.cleared,found:S.found}))}catch(e){note('This device would not save that change.')}}
-function useDevice(){if(mode==='device')return;db=null;mode='device';Object.assign(S,readLocal());S.session=okSession(S.session);note('');draw();checkSession()}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({main:S.main,found:S.found}))}catch(e){note('This device would not save that change.')}}
+function useDevice(){if(mode==='device')return;db=null;mode='device';const l=readLocal();S.main=l.main||{};S.found=l.found||{};note('');draw()}
 (async()=>{if(location.hash==='#demo')return useDevice();
   const slow=setTimeout(()=>note('Cannot reach the saved book yet. Check the internet connection.'),10000);
   try{const b='https://www.gstatic.com/firebasejs/10.12.2',[A,U,F]=await Promise.all([import(b+'/firebase-app.js'),import(b+'/firebase-auth.js'),import(b+'/firebase-firestore.js')]);
@@ -272,11 +262,11 @@ function useDevice(){if(mode==='device')return;db=null;mode='device';Object.assi
     const ref=p=>{const[c,id]=p.split('/');return F.doc(fs,COL[c],id)},api={doc:p=>({set:v=>F.setDoc(ref(p),v),delete:()=>F.deleteDoc(ref(p))})};
     const fail=e=>{clearTimeout(slow);if(mode==='opening'&&/permission/.test(e.code||''))useDevice();else if(mode!=='device')note('Lost touch with the saved book. Close it and open it again.')};
     for(const c in COL)F.onSnapshot(F.collection(fs,COL[c]),s=>{if(mode==='device')return;const o=raw[c]={};s.forEach(d=>o[d.id]=d.data());if(!s.metadata.fromCache)got.add(c);
-      if(c==='state'){S.main=o.main||{};S.session=okSession(o.session);S.cleared=o.score?o.score.cleared|0:0}else S[c]=o;
+      if(c==='state'){S.main=o.main||{}}else S[c]=o;
       if(mode==='opening'&&got.size===2){clearTimeout(slow);note('');db=api;live=true;mode='shared';const l=readLocal();
         /* first shared visit: bring over anything this device saved on its own */
-        if(!Object.keys(raw.state).length&&!Object.keys(raw.found).length&&l.main){put('state/main',l.main);if(l.session)put('state/session',l.session);if(l.cleared)put('state/score',{cleared:l.cleared});for(const id in l.found||{})put('found/'+id,l.found[id]);}}
-      draw();if(mode==='shared')checkSession()},fail)}
+        if(!Object.keys(raw.state).length&&!Object.keys(raw.found).length&&l.main){put('state/main',l.main);for(const id in l.found||{})put('found/'+id,l.found[id]);}}
+      draw()},fail)}
   catch(e){note('Cannot reach the saved book. Check the connection, then open it again.')}})();
 }
 </script></body></html>
