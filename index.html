@@ -37,7 +37,7 @@ nav button{flex-direction:column;gap:2px;font-size:13px;padding:5px 2px;backgrou
 <nav id="nav" aria-label="Chapters"></nav>
 </div>
 <style>
-.cats{flex:1;min-height:0;overflow:hidden;display:flex;flex-wrap:wrap;gap:0 16px;align-content:flex-start}.cat h3{font-size:14px;height:21px;line-height:21px;color:var(--mako);white-space:nowrap}.cat>div{display:grid;gap:6px}.sm small,.sm .plinth{display:none}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}.facts div{background:var(--slab);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--dim);line-height:1.2}.facts b{display:block;color:var(--ink);font-size:17px;margin-top:2px}.tip{background:#3a2f10;color:var(--gold);border-radius:12px;padding:9px 12px;font-size:16px;text-align:center}.lit>*{animation:lit 1.1s ease-out}@keyframes lit{0%,30%{filter:brightness(0);transform:scale(.8)}55%{filter:brightness(2.5)}}
+.cats{flex:1;min-height:0;overflow:hidden}.shelf{display:grid;column-gap:7px}.cats .plinth{display:none}.cat h3{font-size:14px;height:22px;line-height:22px;color:var(--mako);white-space:nowrap}.cat>div{display:grid;gap:7px;padding-bottom:7px}.sm small,.sm .plinth{display:none}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}.facts div{background:var(--slab);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--dim);line-height:1.2}.facts b{display:block;color:var(--ink);font-size:17px;margin-top:2px}.tip{background:#3a2f10;color:var(--gold);border-radius:12px;padding:9px 12px;font-size:16px;text-align:center}.lit>*{animation:lit 1.1s ease-out}@keyframes lit{0%,30%{filter:brightness(0);transform:scale(.8)}55%{filter:brightness(2.5)}}
 .hero{flex:0 0 24%;min-height:92px;border-radius:16px;overflow:hidden;position:relative;background:#062c2b}.hero svg{position:absolute;inset:0;width:100%;height:100%}
 .hero>div{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,#021513e6)}.hero h2{font-size:clamp(22px,5vw,36px)}.hero p{font-size:14px;color:var(--mako)}
 .row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}
@@ -63,7 +63,7 @@ nav button{flex-direction:column;gap:2px;font-size:13px;padding:5px 2px;backgrou
 .li{width:100%;height:100%;justify-content:flex-start;text-align:left;padding:4px 10px;font-size:15px;line-height:1.15}.li.on{border-color:var(--mako)}.li span{flex:1}.li em{font-style:normal;font-size:13px;color:var(--dim)}
 .dn{font-size:15px;line-height:1.35}.dn p{background:var(--slab);border-radius:12px;padding:10px 12px;height:100%;overflow:hidden}.dn b{color:var(--gold);display:block}
 @media(min-width:700px){.tile small{font-size:15px}nav button{font-size:15px}.dn{font-size:17px}}
-@media(max-width:560px){.ctabs span{display:none}}@media(max-height:640px){.big{min-height:46px;font-size:17px}}@media(max-height:580px){.dn{font-size:13px}.big{min-height:48px;font-size:17px}.keys button{min-height:44px}}
+@media(max-width:560px){.ctabs span{display:none}}@media(max-height:760px){main>.big{min-height:48px}.hero{flex-basis:21%;min-height:88px}}@media(max-height:640px){.big{min-height:46px;font-size:17px}}@media(max-height:580px){.dn{font-size:13px}.big{min-height:48px;font-size:17px}.keys button{min-height:44px}}
 </style>
 <div id="ov"></div><canvas id="fx" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -85,7 +85,7 @@ nav button{flex-direction:column;gap:2px;font-size:13px;padding:5px 2px;backgrou
 </defs></svg>
 <script>
 {
-const VERSION='2.1';
+const VERSION='2.2';
 /* Totals only for anything not written up yet, so nothing ahead can leak from this file. */
 const KIND={party:['Friends',9],mon:['Enemies',223],boss:['Bosses',41],sum:['Summons',16],wep:['Weapons',0]};
 const TOTAL=Object.values(KIND).reduce((a,k)=>a+k[1],0);
@@ -192,15 +192,19 @@ function draw(){ro&&ro.disconnect();ro=new ResizeObserver(es=>es.forEach(e=>e.ta
   $('#nav').innerHTML=[['today','home','Today'],['col','grid','Collections'],['story','book','Story']].map(([k,i,t])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${ic(i)}${t}</button>`).join('');
   const v=$('#view');v.innerHTML='';({today,col,story})[tab](v);drawOv()}
 const perms=a=>a.length<2?[a]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]));
-const ORDER=['party','sum','wep','mon','boss'];
+const ORDER=['party','boss','sum','mon','wep'];
 function today(v){const n=Math.min(cur(),CH.length-1),c=CH[n],its=vItems(n),got=its.filter(x=>has(x.id)).length,end=cur()>=CH.length;
-  v.innerHTML=`<div class="hero">${shot(n)}<div><h2>${end?'You left the city!':esc(c.t)}</h2><p>${end?'The next chapter is being written':got===its.length?`Chapter ${n+1} complete!`:`Chapter ${n+1}: ${got} of ${its.length} discovered`}</p><div class="bar" style="margin-top:6px"><i style="width:${100*got/its.length}%"></i></div></div></div><div class="cats" id="cats"></div>${secReady()?`<button class="big gold" data-act="asknext">${ic('lock')}Next chapter</button>`:''}`;
-  const g=$('#cats'),L=ORDER.map(k=>its.filter(x=>x.k===k)).filter(a=>a.length);let last='';
-  /* the biggest tile size at which every group fits without scrolling */
-  g._fill=()=>{const W=g.clientWidth,H=g.clientHeight,G=6,sig=W+'x'+H;if(!W||!H||sig===last)return;last=sig;let t=170,cols,best;const fit=a=>Math.max(72,Math.min(a.length,cols)*(t+G)-G);
-    for(;t>30&&!best;t-=2){cols=Math.max(1,Math.floor((W+G)/(t+G)));for(const O of perms(L)){let x=0,row=0,tot=0;for(const a of O){const w=fit(a),h=21+Math.ceil(a.length/cols)*(t+G);if(x&&x+16+w<=W){x+=16+w;row=Math.max(row,h)}else{tot+=row;x=w;row=h}}if(tot+row<=H){best=O;break}}if(best)break}
-    best=best||L;
-    g.innerHTML=best.map(a=>`<div class="cat" style="width:${fit(a)}px"><h3>${KIND[a[0].k][0]}</h3><div class="${t<84?'sm':''}" style="grid-template-columns:repeat(${Math.min(a.length,cols)},${t}px);grid-auto-rows:${t}px">${a.map(x=>tile(x.k,x.no)).join('')}</div></div>`).join('')};
+  v.innerHTML=`<div class="hero">${shot(n)}<div><h2>${end?'You left the city!':esc(c.t)}</h2><p>${end?'The next chapter is being written':got===its.length?`Chapter ${n+1} complete!`:`Chapter ${n+1}: ${got} of ${its.length} discovered`}</p><div class="bar" style="margin-top:6px"><i style="width:${100*got/its.length}%"></i></div></div></div><div class="cats" id="cats"></div><button class="big ${secReady()?'gold':''}" data-act="asknext" ${secReady()?'':'disabled'}>${ic('lock')}Next chapter</button>`;
+  /* One grid for the whole page: every tile is the same size, columns line up, and the full width is used.
+     Weapons join the grid once their owner is known. */
+  const g=$('#cats'),all=chItems(n),L=ORDER.map(k=>all.filter(x=>x.k===k)).filter(a=>a.some(vis));let last='';
+  g._fill=()=>{const W=g.clientWidth,H=g.clientHeight,G=7,HD=22,sig=W+'x'+H;if(!W||!H||sig===last)return;last=sig;let best=null;
+    const tail=L.filter(a=>a[0].k==='wep'),head=L.filter(a=>a[0].k!=='wep');
+    for(let c=L.length===1&&L[0].length===1?1:2;c<=10;c++){const w=(W-(c-1)*G)/c,need=Math.ceil((66+G)/(w+G));
+      for(const p of perms(head)){let x=c,rows=0,shelves=0,top=0;const put=[];
+        for(const a of [...p,...tail]){const span=Math.min(c,Math.max(need,a.length)),r=Math.ceil(a.length/c);if(x+span>c){rows+=top;shelves++;x=0;top=0}put.push({a,x,span,s:shelves});x+=span;top=Math.max(top,r)}rows+=top;
+        const h=Math.min(w*1.12,(H-shelves*HD-rows*G)/rows),score=Math.min(w,h);if(!best||score>best.score*1.05)best={score,w,h,c,put,shelves}}}
+    let out='';for(let q=1;q<=best.shelves;q++)out+=`<div class="shelf" style="grid-template-columns:repeat(${best.c},minmax(0,1fr))">${best.put.filter(b=>b.s===q).map(b=>{const v=b.a.filter(vis);return v.length?`<div class="cat" style="grid-column:${b.x+1}/span ${b.span}"><h3>${KIND[b.a[0].k][0]}</h3><div class="${best.h<84?'sm':''}" style="grid-template-columns:repeat(${b.span},minmax(0,1fr));grid-auto-rows:${Math.floor(best.h)}px">${v.map(x=>tile(x.k,x.no)).join('')}</div></div>`:''}).join('')}</div>`;g.innerHTML=out};
   ro.observe(g);g._fill()}
 const CT=[['party','Friends'],['wep','Weapons'],['lim','Limits'],['mon','Enemies'],['boss','Bosses'],['sum','Summons']];let who='cloud';
 function limTile(o,i){return i<learned(o)?`<button class="tile on lim" data-lim="${o}:${i}"><b>Level ${llevel(i)}</b><span>${esc(lname(o,i))}</span></button>`:`<button class="tile" data-asklim="${o}" aria-label="Next Limit Break. Tap when it is learned"><span class="art">${slot()}</span></button>`}
@@ -235,8 +239,8 @@ function drawDad(o){const D=dad;o.innerHTML=`<div class="ov" role="dialog" aria-
   const add=h=>v.insertAdjacentHTML('beforeend',h);
   if(D.t==='lims'){const a=mates().filter(o=>learned(o));add(`<p style="text-align:center;color:var(--dim)">${a.length?'Tap to take back the last one learned':'No Limit Breaks learned yet'}</p>`);if(a.length)pager(v,'lims',a.length,300,60,i=>`<button class="li" data-unlearn="${a[i]}">${ic('lim')}<span>${esc(IT[a[i]].n)}<br><em>${learned(a[i])} learned. Last: ${esc(lname(a[i],learned(a[i])-1))}</em></span></button>`);return}
   if(D.t==='reset'){const c=Math.min(cur(),CH.length-1),n=chItems(c).filter(x=>has(x.id)).length;
-    return add(D.sure?`<h3 style="font-size:24px;text-align:center;margin-top:auto">Are you sure?</h3><p style="text-align:center;font-size:17px">${D.sure==='all'?'This clears every discovery and Limit Break, and goes back to chapter 1. Your PIN stays the same.':`This hides all ${n} discoveries in chapter ${c+1} again.`} It cannot be undone.</p><button class="big" style="background:var(--red);border-color:var(--red);color:#2a0500" data-wipe="${D.sure}">Yes, reset ${D.sure==='all'?'everything':'this chapter'}</button><button class="big" style="margin-bottom:auto" data-sure="">No, keep it</button>`
-     :`<div style="margin:auto 0;display:grid;gap:12px"><button class="big" data-sure="chapter" ${n?'':'disabled'}>Reset chapter ${c+1}: ${esc(CH[c].t)}</button><p style="text-align:center;color:var(--dim)">${n?`Hides its ${n} discoveries so they can be found again. Limit Breaks stay.`:'Nothing discovered in this chapter yet.'}</p><button class="big" data-sure="all">Reset all progress</button><p style="text-align:center;color:var(--dim)">Back to the very start. Your PIN stays the same.</p></div>`)}
+    return add(D.sure?`<h3 style="font-size:24px;text-align:center;margin-top:auto">Are you sure?</h3><p style="text-align:center;font-size:17px">${D.sure==='all'?'This clears every discovery and Limit Break, and goes back to chapter 1. Your PIN stays the same.':`This hides everything found in chapter ${c+1} again.`} It cannot be undone.</p><button class="big" style="background:var(--red);border-color:var(--red);color:#2a0500" data-wipe="${D.sure}">Yes, reset ${D.sure==='all'?'everything':'this chapter'}</button><button class="big" style="margin-bottom:auto" data-sure="">No, keep it</button>`
+     :`<div style="margin:auto 0;display:grid;gap:12px"><button class="big" data-sure="chapter" ${n?'':'disabled'}>Reset chapter ${c+1}: ${esc(CH[c].t)}</button><p style="text-align:center;color:var(--dim)">${n?`Hides its ${n===1?'one discovery':n+' discoveries'} so they can be found again. Limit Breaks stay.`:'Nothing discovered in this chapter yet.'}</p><button class="big" data-sure="all">Reset all progress</button><p style="text-align:center;color:var(--dim)">Back to the very start. Your PIN stays the same.</p></div>`)}
   if(D.t==='notes'){add(nav+'<div class="dn pg" id="nt" style="grid-auto-rows:minmax(0,1fr)"></div>');$('#nt').innerHTML=NOTES[D.ch].map(([a,b])=>`<p><b>${esc(a)}</b>${esc(b)}</p>`).join('');
     add(D.ch===cur()?'<button class="big go" data-act="next">Finish this chapter and open the next</button>':D.ch===cur()-1?'<button class="big" data-act="back">Go back to this chapter</button>':'');add(`<p style="font-size:13px;color:var(--dim);text-align:center">Version ${VERSION}. ${mode==='shared'?'Progress is shared between devices.':'Progress is saved on this device only.'}</p>`);return}
   const L=chItems(D.ch);add(nav);
