@@ -47,7 +47,7 @@ nav button{flex-direction:column;gap:2px;font-size:13px;padding:5px 2px;backgrou
 .tile .art{flex:1;min-height:0;width:100%;display:grid;place-items:center;overflow:hidden}.tile .art>*{width:100%;height:100%;object-fit:contain}
 .tile.on{border:2px solid var(--mako);background:var(--slab);color:var(--ink)}.tile.on.boss{border-color:var(--gold)}.tile small{font-size:13px;line-height:1.1;padding:3px 4px 5px;width:100%;text-align:center;overflow-wrap:anywhere}
 .tile .art,.pic{grid-template:minmax(0,1fr)/minmax(0,1fr)}.tile.sil{border-style:solid;background:linear-gradient(#1f7a68,#0d4139)}.tile.sil .art>*{filter:brightness(0);opacity:.9;padding:5px}.pic.sil{background:linear-gradient(#1f7a68,#0d4139);border-radius:16px;padding:14px}.pic.sil>*{filter:brightness(0)}.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}img{-webkit-touch-callout:none;user-select:none;-webkit-user-drag:none}.tile .art img,.pic img{pointer-events:none}.tile.on.mon .art img,.tile.on.boss .art img,.tile.on.party .art img{padding:4px}
-.ctabs{grid-template-columns:repeat(7,1fr)!important}.who{display:flex;gap:6px;flex:none}.who button{width:50px;height:50px;padding:3px;overflow:hidden}.who button>*{width:100%;height:100%;object-fit:contain;pointer-events:none}.who button[aria-pressed=true]{border-color:var(--gold);background:#17544a}.tile.lim{justify-content:center;align-items:center;gap:3px;padding:6px;border-color:var(--gold);text-align:center}.tile.lim b{font-size:13px;color:var(--gold)}.tile.lim span{font:800 16px/1.1 Oxanium,sans-serif}.burst{color:var(--gold)}
+.ctabs{grid-template-columns:repeat(var(--n),1fr)!important}.who{display:flex;gap:6px;flex:none}.who button{width:50px;height:50px;padding:3px;overflow:hidden}.who button>*{width:100%;height:100%;object-fit:contain;pointer-events:none}.who button[aria-pressed=true]{border-color:var(--gold);background:#17544a}.tile.lim{justify-content:center;align-items:center;gap:3px;padding:6px;border-color:var(--gold);text-align:center}.tile.lim b{font-size:13px;color:var(--gold)}.tile.lim span{font:800 16px/1.1 Oxanium,sans-serif}.burst{color:var(--gold)}
 .hold{border:2px solid var(--gold);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;animation:beat 1.8s infinite}.hold .qm{color:var(--gold);position:relative}.hold.charging{animation:none;z-index:2;overflow:visible}.hold .fill{position:absolute;left:0;right:0;bottom:0;height:calc(var(--p,0)*100%);background:linear-gradient(#fff6cf,#ffc94d 30%,#ff6b57);border-radius:9px;opacity:.95}.hold.charging .qm{color:#2b0b00}
 @keyframes beat{50%{box-shadow:0 0 16px #ffc94d99}}#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}.flash{position:fixed;inset:0;background:#fff8e0;pointer-events:none;z-index:8;animation:fl .7s ease-out forwards}@keyframes fl{to{opacity:0}}.quake{animation:qk .55s linear}@keyframes qk{0%,100%{transform:none}15%{transform:translate(-9px,6px)}30%{transform:translate(8px,-7px)}45%{transform:translate(-6px,-4px)}60%{transform:translate(5px,4px)}80%{transform:translate(-2px,2px)}}
 .qm{display:grid;place-items:center;font:800 30px/1 Oxanium,sans-serif;color:#4f8f80}.plinth{height:16%;width:78%;max-height:22px;background:linear-gradient(#2c6f63,#134840);border-radius:4px 4px 0 0;margin:0 auto;flex:none}
@@ -71,7 +71,6 @@ nav button{flex-direction:column;gap:2px;font-size:13px;padding:5px 2px;backgrou
 <symbol id="i-party" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M3 20c0-4 2.600-6 6-6s6 2 6 6M16 5a3.300 3.300 0 0 1 0 6.400M18 14.500c2 .8 3 2.700 3 5.500"/></symbol>
 <symbol id="i-boss" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3.500 5M17 6h3c0 3-1 5-3.500 5M12 14v4M8 20h8"/></symbol>
 <symbol id="i-mon" viewBox="0 0 24 24"><path d="M5 20V9L3 4l5 2h8l5-2-2 5v11l-3.500-2L12 20l-3.500-2zM9 11v1M15 11v1"/></symbol>
-<symbol id="i-mat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 11a4 4 0 0 1 4-4"/></symbol>
 <symbol id="i-sum" viewBox="0 0 24 24"><path d="M12 3l2.500 6.500L21 12l-6.500 2.500L12 21l-2.500-6.500L3 12l6.500-2.500z"/></symbol>
 <symbol id="i-wep" viewBox="0 0 24 24"><path d="M20 4l-1 5-8.500 8.500-4-4L15 5zM5 12l7 7M8 16l-4 4"/></symbol>
 <symbol id="i-lim" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
@@ -86,32 +85,29 @@ nav button{flex-direction:column;gap:2px;font-size:13px;padding:5px 2px;backgrou
 </defs></svg>
 <script>
 {
-const VERSION='1.9';
+const VERSION='2.0';
 /* Totals only for anything not written up yet, so nothing ahead can leak from this file. */
-const KIND={party:['Friends',9],mon:['Enemies',223],boss:['Bosses',41],mat:['Materia',67],sum:['Summons',16],wep:['Weapons',0]};
+const KIND={party:['Friends',9],mon:['Enemies',223],boss:['Bosses',41],sum:['Summons',16],wep:['Weapons',0]};
 const TOTAL=Object.values(KIND).reduce((a,k)=>a+k[1],0);
 /* id | name | look | line. The last chapter in the list is the end of what is written. */
 const CH=[
 {t:'The night raid',scene:'reactor',say:'Cloud and his new team sneaked into a giant reactor and made a daring escape.',items:{
 wep:['buster|Buster Sword|cloud|Almost as big as he is.','gatling|Gatling Gun|barret|Rat-a-tat-tat! It spins as it fires.','assault|Assault Gun|barret|A stronger gun, won from the first big boss.'],
 party:['cloud|Cloud|C|A quiet fighter with a very big sword.','barret|Barret|B|He is loud, he is brave, and he leads the team.'],
-mat:['lightning|Lightning|#4fe08a|Zap! Great against machines.','ice|Ice|#4fe08a|A freezing cold blast.','restore|Restore|#4fe08a|Heals your friends.'],
 mon:['mp|MP|man|A guard on patrol.','hound|Guard Hound|dog|A guard dog with a nasty bite.','mono|Mono Drive|bot|A floating machine that casts fire.','grunt|Grunt|man|A soldier with blades on his arms.','ray|1st Ray|bot|A laser on the lookout.','sweeper|Sweeper|bot|A stomping robot with big guns.'],
 boss:['scorp|Guard Scorpion|bot|The first big boss. Watch out for that tail!']}},
 {t:'Under the plate',scene:'city',say:'The team hid out in the slums, and Tifa joined the adventure.',items:{
 wep:['leather|Leather Glove|tifa|Simple gloves for powerful punches.'],
-party:['tifa|Tifa|T|Kind, strong, and amazing with her fists.'],mat:['fire|Fire|#4fe08a|A burst of flame.','all|All|#58b7ff|Makes one spell hit everybody.']}},
+party:['tifa|Tifa|T|Kind, strong, and amazing with her fists.']}},
 {t:'The second reactor',scene:'reactor',say:'The next reactor was a trap! A giant robot attacked, and Cloud took a very big fall.',items:{
 mon:['blugu|Blugu|crit|A floating blob that likes the dark.','chuse|Chuse Tank|crit|It rolls up and charges.','proto|Proto Machinegun|bot|A gun fixed to the spot.','rocket|Rocket Launcher|bot|It fires rockets. Duck!','smogger|Smogger|bot|A robot that puffs out smoke.','special|Special Combatant|man|A tougher kind of guard.','taste|Blood Taste|dog|A fierce beast with a long snout.','grash|Grashtrike|crit|A bug that shoots sticky thread.'],
 boss:['airb|Air Buster|bot|A giant robot. Hit it from behind!']}},
 {t:'The flower girl',scene:'church',say:'Cloud landed in a bed of flowers, met Aeris, and became her bodyguard.',items:{
 wep:['gstick|Guard Stick|aeris|A staff that helps keep her safe.'],
 party:['aeris|Aeris|A|She grows flowers where nothing else will.'],
-mat:['cover|Cover|#c58bff|Jump in front to protect a friend.'],
 mon:['hedge|Hedgehog Pie|crit|A little spiky troublemaker.','vice|Vice|man|A sneaky thief who grabs and runs.','whole|Whole Eater|crit|A big bug with a big appetite.','hell|Hell House|house|It is a house. It fights!']}},
 {t:'The bright market',scene:'market',say:'The team tricked their way into a mansion, then tumbled down into the sewers.',items:{
 wep:['metalk|Metal Knuckle|tifa|Spiky metal gloves. Ouch!','mrod|Mythril Rod|aeris|A shiny staff with a ring at each end.'],
-mat:['steal|Steal|#ffd84f|Grab an item from a monster.'],
 mon:['lackey|Corneo\'s Lackey|man|He works for the boss of the mansion.','scotch|Scotch|man|Another of the mansion\'s guards.','ceasar|Ceasar|crit|A soggy sewer creature.','sahagin|Sahagin|fish|A fishy fighter with a spear.'],
 boss:['aps|Aps|crit|A sewer monster that makes giant waves.']}},
 {t:'Race to the tower',scene:'train',say:'They raced through a spooky train yard to save their home, but the plate came down.',items:{
@@ -121,7 +117,6 @@ boss:['reno|Reno|man|Fast, cheeky, and trouble.']}},
 {t:'The tallest building',scene:'pillar',say:'The team climbed a giant tower to rescue Aeris, and met a brave new friend.',items:{
 wep:['hardedge|Hardedge|cloud|A chunky blade, stolen from a SOLDIER:3rd.','mclip|Mythril Clip|red|He wears it in his mane.'],
 party:['red|Red XIII|R|A clever, four-legged friend with a fiery tail.'],
-mat:['sense|Sense|#ffd84f|Shows how strong an enemy is.','elemental|Elemental|#58b7ff|Adds magic power to swords and armour.','poison|Poison|#4fe08a|A green cloud that hurts over time.','eskill|Enemy Skill|#ffd84f|Learn the monsters\' own moves!'],
 mon:['mgun|Machine Gun|bot|A gun guarding the halls.','laser|Laser Cannon|bot|It shoots a hot beam.','vargid|Vargid Police|crit|A bug-like guard.','gren|Grenade Combatant|man|He throws grenades.','sword|Sword Dance|bot|A spinning machine of blades.','mighty|Mighty Grunt|man|It has a surprise under its armour.','hammer|Hammer Blaster|bot|It smashes with a giant hammer.','warn|Warning Board|bot|A sign that calls for help.','moth|Moth Slasher|bot|A fast, slicing robot.','sol3|SOLDIER:3rd|man|A member of an elite army.','brain|Brain Pod|crit|A gooey thing from a laboratory.','zen|Zenene|dog|A wild laboratory beast.'],
 boss:['h0512|Sample:H0512|crit|A laboratory monster with little helpers.','hundred|Hundred Gunner|bot|A tank covered in guns.','heli|Heli Gunner|bot|A flying gunner in the lift shaft.','rufus|Rufus|man|The new boss of Shinra, all in white.']}},
 {t:'The great escape',scene:'road',say:'A wild motorbike chase, one last boss, and the whole world is waiting outside.',items:{
@@ -138,7 +133,7 @@ const NOTES=[
 /* foes: level / health / weak to */
 const FOE={mp:'2/30/',hound:'3/42/',mono:'2/28/wind',grunt:'7/40/',ray:'4/18/lightning',sweeper:'8/140/lightning',blugu:'4/120/lightning, wind',chuse:'6/36/',proto:'4/100/lightning',rocket:'5/50/lightning',smogger:'8/90/',special:'9/60/',taste:'8/72/',grash:'8/42/',hedge:'6/40/ice',vice:'7/68/',whole:'9/72/',hell:'11/450/',lackey:'8/42/',scotch:'11/150/',ceasar:'8/120/ice',sahagin:'10/150/',crip:'8/100/',deen:'10/120/wind',ghost:'10/130/fire',eligor:'12/300/',aero:'11/190/wind, gravity',mgun:'8/155/lightning',laser:'8/155/lightning',vargid:'9/140/',gren:'10/130/',sword:'11/160/',mighty:'12/230/',hammer:'12/210/lightning',warn:'12/270/',moth:'13/260/lightning',sol3:'13/250/fire',brain:'15/240/holy',zen:'14/250/holy',scorp:'12/800/lightning',airb:'15/1200/lightning',aps:'18/1800/fire',reno:'17/1000/',h0512:'19/1000/',hundred:'18/1600/lightning',heli:'19/1000/lightning, wind',rufus:'21/500/',motor:'19/2600/lightning'};
 const FACT={cloud:['Weapon|Giant swords','Job|Sword for hire','Best at|Big sword hits'],barret:['Weapon|A gun for an arm','Job|Team leader','Best at|Hitting from far away'],tifa:['Weapon|Fighting gloves','Job|Runs the hideout','Best at|Punching combos'],aeris:['Weapon|Magic staffs','Job|Flower seller','Best at|Magic and healing'],red:['Weapon|Special hair clips','What is he?|A clever beast','Best at|A bit of everything'],
-lightning:['Type|Magic','Spell|Bolt','Grows into|Bolt 2, Bolt 3'],ice:['Type|Magic','Spell|Ice','Grows into|Ice 2, Ice 3'],fire:['Type|Magic','Spell|Fire','Grows into|Fire 2, Fire 3'],restore:['Type|Magic','Spell|Cure','Grows into|Cure 2, Regen, Cure 3'],poison:['Type|Magic','Spell|Bio','Grows into|Bio 2, Bio 3'],all:['Type|Support','How to use it|Link it to a spell'],elemental:['Type|Support','How to use it|Link it to magic'],cover:['Type|Independent','How to use it|Just wear it'],steal:['Type|Command','Move|Steal','Grows into|Mug'],sense:['Type|Command','Move|Sense'],eskill:['Type|Command','Moves to learn|24']};
+};
 /* weapons: attack, how to get it */
 const GEAR={"buster":[18,"He starts with it"],"gatling":[14,"He starts with it"],"assault":[17,"Beat the Guard Scorpion"],"leather":[13,"She starts with it"],"gstick":[12,"She starts with it"],"metalk":[18,"Buy it in Wall Market"],"mrod":[16,"Buy it in Wall Market"],"strike":[32,"Steal it from Eligor"],"hardedge":[32,"Steal it from a SOLDIER:3rd"],"mclip":[24,"He starts with it"]};
 /* how many weapons each friend can collect in the whole game */
@@ -165,7 +160,7 @@ const ic=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const cur=()=>Math.min(Math.max(0,S.main.chapter|0),CH.length),chapter=()=>CH[Math.min(cur(),CH.length-1)];
 const has=id=>!!S.found[id],count=k=>ORD[k].filter(has).length,allCount=()=>Object.keys(IT).filter(id=>has(id)&&vis(IT[id])).length;
 /* a weapon stays out of sight until its owner has been revealed */
-const vis=x=>x.k!=='wep'||has(x.look),vItems=i=>chItems(i).filter(vis),mates=()=>ORD.party.filter(id=>has(id)&&WTOT[id]),total=()=>TOTAL+mates().reduce((a,o)=>a+WTOT[o],0),gear=o=>ORD.wep.filter(id=>IT[id].look===o);
+const vis=x=>x.k!=='wep'||has(x.look),vItems=i=>chItems(i).filter(vis),mates=()=>ORD.party.filter(id=>has(id)&&WTOT[id]),total=()=>TOTAL-(count('sum')?0:KIND.sum[1])+mates().reduce((a,o)=>a+WTOT[o],0),gear=o=>ORD.wep.filter(id=>IT[id].look===o);
 /* a chapter is ready to finish once its bosses are beaten, or every slot is full if it has none */
 const secReady=()=>{const c=cur();if(c>=CH.length)return false;const a=vItems(c),b=a.filter(x=>x.k==='boss');return (b.length?b:a).every(x=>has(x.id))};
 function note(t){const n=$('#note');n.hidden=!t;n.textContent=t||''}
@@ -198,7 +193,6 @@ const shot=i=>`<img class="shot" src="${src(SHOT[i])}" data-shot="${i}" alt="" r
 document.addEventListener('error',e=>{const m=e.target;if(!m||m.tagName!=='IMG')return;if(!m.dataset.retry){m.dataset.retry=1;m.src='https://wsrv.nl/?url='+encodeURIComponent(m.src.replace(/^https:\/\//,''))+'&w=600&output=webp';return}
   if(m.dataset.shot)m.outerHTML=scene(CH[m.dataset.shot].scene);else if(IT[m.dataset.pic])m.outerHTML=drawn(IT[m.dataset.pic])},true);
 function drawn(x){if(x.k==='wep')return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#a9f5d2" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><use href="#i-wep"/></svg>`;
-  if(x.k==='mat')return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="${x.look}"/><path d="M18 60a34 34 0 0 0 64 0c-12 14-52 14-64 0z" fill="#021513" opacity=".35"/><ellipse cx="39" cy="35" rx="11" ry="7" fill="#fff" opacity=".85" transform="rotate(-30 39 35)"/></svg>`;
   if(x.k==='party')return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="#0f5148" stroke="#6ff2b4" stroke-width="4"/><text x="50" y="66" text-anchor="middle" font-family="Oxanium,sans-serif" font-weight="800" font-size="46" fill="#effff7">${x.look}</text></svg>`;
   return `<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="color:${x.k==='boss'?'#ffc94d':'#a9f5d2'}">${G[x.look]}</svg>`}
 function scene(s){return `<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03211f"/><stop offset="1" stop-color="#16755f"/></linearGradient></defs><path fill="url(#sk)" d="M0 0h400v200H0z"/><circle cx="70" cy="46" r="18" fill="#d8ffe9" opacity=".85"/><path d="M0 200v-60h26v-22h30v34h22V96h28v50h30v-24h34v30h40v-40h26v24h30v-44h30v54h26v-28h30v32h48v82z" fill="#0c4a41"/><path d="M0 200v-26q100-22 200 0t200-4v30z" fill="#052b27"/><svg x="222" y="52" width="144" height="144" viewBox="0 0 100 100">${P[s]}</svg></svg>`}
@@ -222,7 +216,7 @@ function draw(){ro&&ro.disconnect();ro=new ResizeObserver(es=>es.forEach(e=>e.ta
   $('#nav').innerHTML=[['today','home','Today'],['col','grid','Collections'],['story','book','Story']].map(([k,i,t])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${ic(i)}${t}</button>`).join('');
   const v=$('#view');v.innerHTML='';({today,col,story})[tab](v);drawOv()}
 const perms=a=>a.length<2?[a]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]));
-const ORDER=['party','mat','wep','mon','boss'];
+const ORDER=['party','sum','wep','mon','boss'];
 function today(v){const n=Math.min(cur(),CH.length-1),c=CH[n],its=vItems(n),got=its.filter(x=>has(x.id)).length,end=cur()>=CH.length;
   v.innerHTML=`<div class="hero">${shot(n)}<div><h2>${end?'You left the city!':esc(c.t)}</h2><p>${end?'The next chapter is being written':got===its.length?`Chapter ${n+1} complete!`:`Chapter ${n+1}: ${got} of ${its.length} discovered`}</p><div class="bar" style="margin-top:6px"><i style="width:${100*got/its.length}%"></i></div></div></div><div class="cats" id="cats"></div>${secReady()?`<button class="big gold" data-act="asknext">${ic('lock')}Next chapter</button>`:''}`;
   const g=$('#cats'),L=ORDER.map(k=>its.filter(x=>x.k===k)).filter(a=>a.length);let last='';
@@ -232,11 +226,11 @@ function today(v){const n=Math.min(cur(),CH.length-1),c=CH[n],its=vItems(n),got=
     best=best||L;
     g.innerHTML=best.map(a=>`<div class="cat" style="width:${fit(a)}px"><h3>${KIND[a[0].k][0]}</h3><div class="${t<84?'sm':''}" style="grid-template-columns:repeat(${Math.min(a.length,cols)},${t}px);grid-auto-rows:${t}px">${a.map(x=>tile(x.k,x.no)).join('')}</div></div>`).join('')};
   ro.observe(g);g._fill()}
-const CT=[['party','Friends'],['wep','Weapons'],['lim','Limits'],['mon','Enemies'],['boss','Bosses'],['mat','Materia'],['sum','Summons']];let who='cloud';
+const CT=[['party','Friends'],['wep','Weapons'],['lim','Limits'],['mon','Enemies'],['boss','Bosses'],['sum','Summons']];let who='cloud';
 function limTile(o,i){return i<learned(o)?`<button class="tile on lim" data-lim="${o}:${i}"><b>Level ${llevel(i)}</b><span>${esc(lname(o,i))}</span></button>`:`<button class="tile" data-asklim="${o}" aria-label="Next Limit Break. Tap when it is learned"><span class="art">${slot()}</span></button>`}
-function col(v){const w=innerWidth>700,own=ctab==='wep'||ctab==='lim',ms=mates();if(own&&!ms.includes(who))who=ms[0];const o=who,t=CT.find(x=>x[0]===ctab)[1];
+function col(v){const T=CT.filter(x=>x[0]!=='sum'||count('sum'));if(!T.some(x=>x[0]===ctab))ctab='party';const w=innerWidth>700,own=ctab==='wep'||ctab==='lim',ms=mates();if(own&&!ms.includes(who))who=ms[0];const o=who,t=CT.find(x=>x[0]===ctab)[1];
   const num=!own?`${count(ctab)} of ${KIND[ctab][1]}`:!o?'':ctab==='wep'?`${gear(o).filter(has).length} of ${WTOT[o]}`:`${learned(o)} learned`;
-  v.innerHTML=`<div class="tabs ctabs">${CT.map(([k,n])=>`<button data-ctab="${k}" aria-pressed="${ctab===k}" aria-label="${n}">${ic(k)}<span>${n}</span></button>`).join('')}</div><div class="row sp"><h2 style="font-size:23px">${own&&o?esc(IT[o].n)+': ':''}${t}</h2><span class="num" style="color:var(--mako)">${num}</span></div>${own&&o?`<div class="who">${ms.map(m=>`<button data-who="${m}" aria-pressed="${m===o}" aria-label="${esc(IT[m].n)}">${art(m)}</button>`).join('')}</div>`:''}`;
+  v.innerHTML=`<div class="tabs ctabs" style="--n:${T.length}">${T.map(([k,n])=>`<button data-ctab="${k}" aria-pressed="${ctab===k}" aria-label="${n}">${ic(k)}<span>${n}</span></button>`).join('')}</div><div class="row sp"><h2 style="font-size:23px">${own&&o?esc(IT[o].n)+': ':''}${t}</h2><span class="num" style="color:var(--mako)">${num}</span></div>${own&&o?`<div class="who">${ms.map(m=>`<button data-who="${m}" aria-pressed="${m===o}" aria-label="${esc(IT[m].n)}">${art(m)}</button>`).join('')}</div>`:''}`;
   if(own&&!o)return v.insertAdjacentHTML('beforeend',`<p style="margin:auto;text-align:center;color:var(--dim);font-size:18px">Discover a friend first to see their ${ctab==='wep'?'weapons':'Limit Breaks'}.</p>`);
   if(ctab==='wep'){const g=gear(o);return pager(v,'wep'+o,WTOT[o],w?125:78,w?125:84,i=>g[i]?tile('wep',IT[g[i]].no):'<button class="tile" data-blank="1" aria-label="Not reached yet"><span class="art">'+slot()+'</span></button>')}
   if(ctab==='lim'){pageNo['lim'+o]??=99;return pager(v,'lim'+o,Math.min(7,learned(o)+1),w?200:104,w?130:76,i=>limTile(o,i))}
