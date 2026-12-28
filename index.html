@@ -85,51 +85,25 @@ nav button{flex-direction:column;gap:2px;font-size:13px;padding:5px 2px;backgrou
 </defs></svg>
 <script>
 {
-const VERSION='2.0';
+const VERSION='2.1';
 /* Totals only for anything not written up yet, so nothing ahead can leak from this file. */
 const KIND={party:['Friends',9],mon:['Enemies',223],boss:['Bosses',41],sum:['Summons',16],wep:['Weapons',0]};
 const TOTAL=Object.values(KIND).reduce((a,k)=>a+k[1],0);
 /* id | name | look | line. The last chapter in the list is the end of what is written. */
 const CH=[
-{t:'The night raid',scene:'reactor',say:'Cloud and his new team sneaked into a giant reactor and made a daring escape.',items:{
-wep:['buster|Buster Sword|cloud|Almost as big as he is.','gatling|Gatling Gun|barret|Rat-a-tat-tat! It spins as it fires.','assault|Assault Gun|barret|A stronger gun, won from the first big boss.'],
-party:['cloud|Cloud|C|A quiet fighter with a very big sword.','barret|Barret|B|He is loud, he is brave, and he leads the team.'],
-mon:['mp|MP|man|A guard on patrol.','hound|Guard Hound|dog|A guard dog with a nasty bite.','mono|Mono Drive|bot|A floating machine that casts fire.','grunt|Grunt|man|A soldier with blades on his arms.','ray|1st Ray|bot|A laser on the lookout.','sweeper|Sweeper|bot|A stomping robot with big guns.'],
-boss:['scorp|Guard Scorpion|bot|The first big boss. Watch out for that tail!']}},
-{t:'Under the plate',scene:'city',say:'The team hid out in the slums, and Tifa joined the adventure.',items:{
-wep:['leather|Leather Glove|tifa|Simple gloves for powerful punches.'],
-party:['tifa|Tifa|T|Kind, strong, and amazing with her fists.']}},
-{t:'The second reactor',scene:'reactor',say:'The next reactor was a trap! A giant robot attacked, and Cloud took a very big fall.',items:{
-mon:['blugu|Blugu|crit|A floating blob that likes the dark.','chuse|Chuse Tank|crit|It rolls up and charges.','proto|Proto Machinegun|bot|A gun fixed to the spot.','rocket|Rocket Launcher|bot|It fires rockets. Duck!','smogger|Smogger|bot|A robot that puffs out smoke.','special|Special Combatant|man|A tougher kind of guard.','taste|Blood Taste|dog|A fierce beast with a long snout.','grash|Grashtrike|crit|A bug that shoots sticky thread.'],
-boss:['airb|Air Buster|bot|A giant robot. Hit it from behind!']}},
-{t:'The flower girl',scene:'church',say:'Cloud landed in a bed of flowers, met Aeris, and became her bodyguard.',items:{
-wep:['gstick|Guard Stick|aeris|A staff that helps keep her safe.'],
-party:['aeris|Aeris|A|She grows flowers where nothing else will.'],
-mon:['hedge|Hedgehog Pie|crit|A little spiky troublemaker.','vice|Vice|man|A sneaky thief who grabs and runs.','whole|Whole Eater|crit|A big bug with a big appetite.','hell|Hell House|house|It is a house. It fights!']}},
-{t:'The bright market',scene:'market',say:'The team tricked their way into a mansion, then tumbled down into the sewers.',items:{
-wep:['metalk|Metal Knuckle|tifa|Spiky metal gloves. Ouch!','mrod|Mythril Rod|aeris|A shiny staff with a ring at each end.'],
-mon:['lackey|Corneo\'s Lackey|man|He works for the boss of the mansion.','scotch|Scotch|man|Another of the mansion\'s guards.','ceasar|Ceasar|crit|A soggy sewer creature.','sahagin|Sahagin|fish|A fishy fighter with a spear.'],
-boss:['aps|Aps|crit|A sewer monster that makes giant waves.']}},
-{t:'Race to the tower',scene:'train',say:'They raced through a spooky train yard to save their home, but the plate came down.',items:{
-wep:['strike|Striking Staff|aeris|A very strong staff, stolen from Eligor.'],
-mon:['crip|Cripshay|crit|A beetle that lives in old trains.','deen|Deenglow|ghost|A spooky floater that loves magic.','ghost|Ghost|ghost|Boo! It can vanish.','eligor|Eligor|ghost|A strange rider on wheels.','aero|Aero Combatant|man|A guard who can fly.'],
-boss:['reno|Reno|man|Fast, cheeky, and trouble.']}},
-{t:'The tallest building',scene:'pillar',say:'The team climbed a giant tower to rescue Aeris, and met a brave new friend.',items:{
-wep:['hardedge|Hardedge|cloud|A chunky blade, stolen from a SOLDIER:3rd.','mclip|Mythril Clip|red|He wears it in his mane.'],
-party:['red|Red XIII|R|A clever, four-legged friend with a fiery tail.'],
-mon:['mgun|Machine Gun|bot|A gun guarding the halls.','laser|Laser Cannon|bot|It shoots a hot beam.','vargid|Vargid Police|crit|A bug-like guard.','gren|Grenade Combatant|man|He throws grenades.','sword|Sword Dance|bot|A spinning machine of blades.','mighty|Mighty Grunt|man|It has a surprise under its armour.','hammer|Hammer Blaster|bot|It smashes with a giant hammer.','warn|Warning Board|bot|A sign that calls for help.','moth|Moth Slasher|bot|A fast, slicing robot.','sol3|SOLDIER:3rd|man|A member of an elite army.','brain|Brain Pod|crit|A gooey thing from a laboratory.','zen|Zenene|dog|A wild laboratory beast.'],
-boss:['h0512|Sample:H0512|crit|A laboratory monster with little helpers.','hundred|Hundred Gunner|bot|A tank covered in guns.','heli|Heli Gunner|bot|A flying gunner in the lift shaft.','rufus|Rufus|man|The new boss of Shinra, all in white.']}},
-{t:'The great escape',scene:'road',say:'A wild motorbike chase, one last boss, and the whole world is waiting outside.',items:{
-boss:['motor|Motor Ball|bot|A huge machine that chases you down the road.']}}];
+{"t":"The night raid","scene":"reactor","say":"Cloud and his new team sneaked into a giant reactor and made a daring escape.","items":{"wep":["buster|Buster Sword|cloud|Almost as big as he is.","gatling|Gatling Gun|barret|Rat-a-tat-tat! It spins as it fires.","assault|Assault Gun|barret|A stronger gun, won from the first big boss."],"party":["cloud|Cloud|C|A quiet fighter with a very big sword.","barret|Barret|B|He is loud, he is brave, and he leads the team."],"mon":["mp|MP|man|A guard on patrol.","hound|Guard Hound|dog|A guard dog with a nasty bite.","mono|Mono Drive|bot|A floating machine that casts fire.","grunt|Grunt|man|A soldier with blades on his arms.","ray|1st Ray|bot|A laser on the lookout.","sweeper|Sweeper|bot|A stomping robot with big guns."],"boss":["scorp|Guard Scorpion|bot|The first big boss. Watch out for that tail!"]}},
+{"t":"Under the plate","scene":"city","say":"Tifa joined the team. The next reactor was a trap, and Cloud took a very big fall.","items":{"wep":["leather|Leather Glove|tifa|Simple gloves for powerful punches."],"party":["tifa|Tifa|T|Kind, strong, and amazing with her fists."],"mon":["blugu|Blugu|crit|A floating blob that likes the dark.","chuse|Chuse Tank|crit|It rolls up and charges.","proto|Proto Machinegun|bot|A gun fixed to the spot.","rocket|Rocket Launcher|bot|It fires rockets. Duck!","smogger|Smogger|bot|A robot that puffs out smoke.","special|Special Combatant|man|A tougher kind of guard.","taste|Blood Taste|dog|A fierce beast with a long snout.","grash|Grashtrike|crit|A bug that shoots sticky thread."],"boss":["airb|Air Buster|bot|A giant robot. Hit it from behind!"]}},
+{"t":"The flower girl","scene":"church","say":"Cloud met Aeris in a bed of flowers. They tricked their way into a mansion, then tumbled into the sewers.","items":{"wep":["gstick|Guard Stick|aeris|A staff that helps keep her safe.","metalk|Metal Knuckle|tifa|Spiky metal gloves. Ouch!","mrod|Mythril Rod|aeris|A shiny staff with a ring at each end."],"party":["aeris|Aeris|A|She grows flowers where nothing else will."],"mon":["hedge|Hedgehog Pie|crit|A little spiky troublemaker.","vice|Vice|man|A sneaky thief who grabs and runs.","whole|Whole Eater|crit|A big bug with a big appetite.","hell|Hell House|house|It is a house. It fights!","lackey|Corneo's Lackey|man|He works for the boss of the mansion.","scotch|Scotch|man|Another of the mansion's guards.","ceasar|Ceasar|crit|A soggy sewer creature.","sahagin|Sahagin|fish|A fishy fighter with a spear."],"boss":["aps|Aps|crit|A sewer monster that makes giant waves."]}},
+{"t":"Race to the tower","scene":"train","say":"They raced through a spooky train yard to save their home, but the plate came down.","items":{"wep":["strike|Striking Staff|aeris|A very strong staff, stolen from Eligor."],"mon":["crip|Cripshay|crit|A beetle that lives in old trains.","deen|Deenglow|ghost|A spooky floater that loves magic.","ghost|Ghost|ghost|Boo! It can vanish.","eligor|Eligor|ghost|A strange rider on wheels.","aero|Aero Combatant|man|A guard who can fly."],"boss":["reno|Reno|man|Fast, cheeky, and trouble."]}},
+{"t":"The tallest building","scene":"pillar","say":"The team climbed a giant tower to rescue Aeris, and met a brave new friend.","items":{"wep":["hardedge|Hardedge|cloud|A chunky blade, stolen from a SOLDIER:3rd.","mclip|Mythril Clip|red|He wears it in his mane."],"party":["red|Red XIII|R|A clever, four-legged friend with a fiery tail."],"mon":["mgun|Machine Gun|bot|A gun guarding the halls.","laser|Laser Cannon|bot|It shoots a hot beam.","vargid|Vargid Police|crit|A bug-like guard.","gren|Grenade Combatant|man|He throws grenades.","sword|Sword Dance|bot|A spinning machine of blades.","mighty|Mighty Grunt|man|It has a surprise under its armour.","hammer|Hammer Blaster|bot|It smashes with a giant hammer.","warn|Warning Board|bot|A sign that calls for help.","moth|Moth Slasher|bot|A fast, slicing robot.","sol3|SOLDIER:3rd|man|A member of an elite army.","brain|Brain Pod|crit|A gooey thing from a laboratory.","zen|Zenene|dog|A wild laboratory beast."],"boss":["h0512|Sample:H0512|crit|A laboratory monster with little helpers.","hundred|Hundred Gunner|bot|A tank covered in guns.","heli|Heli Gunner|bot|A flying gunner in the lift shaft.","rufus|Rufus|man|The new boss of Shinra, all in white."]}},
+{"t":"The great escape","scene":"road","say":"A wild motorbike chase, one last boss, and the whole world is waiting outside.","items":{"boss":["motor|Motor Ball|bot|A huge machine that chases you down the road."]}}];
 const NOTES=[
-[['Can be missed','Fight every monster here before the escape. You cannot come back to this reactor.'],['Heavier scenes','The mission is a bombing, and there is some swearing. Easy to talk about as "stopping the machine".']],
-[['Can be missed','The All materia is upstairs in the beginners\' hall. Get it now, as Sector 7 closes for good later.'],['Buy','Fire is sold in the Sector 7 item shop.']],
-[['Can be missed','The reactor is a one-time visit, so tick off its monsters as you go. Some are only met on the way there.']],
-[['Can be missed','Cover is in the garden at Aeris\' house.'],['Watch for','Whole Eater and Hell House are in Sector 6, on the way to the market.']],
-[['Can be missed','The mansion guards only appear during the mansion rescue.'],['Heavier scenes','Wall Market has adult jokes, the Honey Bee Inn, and a creepy mansion owner who picks a "bride". The inn is optional.']],
-[['Can be missed','Eligor in the train yard is the only enemy with the Striking Staff to steal. The pillar\'s flying guards are here only.'],['Heavier scenes','The plate falls and many people die, including friends of the team. This may be the page to pause and talk.']],
-[['Can be missed','Enemy Skill is on floor 67, after the Sample:H0512 fight. Elemental needs the mayor\'s password on floor 62. The Turtle\'s Paradise flyer is on the floor 1 notice board.'],['Watch for','Sense is in the Sector 5 and 6 playground before you climb.'],['Heavier scenes','Prisoners in a laboratory, a trail of blood, and a murdered president. The scariest stretch so far.']],
-[['Nothing to miss','After this you leave the city, and the written part of the book ends. Ask Claude for the next pages before you get here.']]];
+[["Can be missed","Fight every monster here before the escape. You cannot come back to this reactor."],["Heavier scenes","The mission is a bombing, and there is some swearing. Easy to talk about as \"stopping the machine\"."]],
+[["Can be missed","The All materia is upstairs in the beginners' hall. Sector 7 closes for good later."],["Also missable","The reactor is a one-time visit, so reveal its enemies as you go. Some are only met on the way there."]],
+[["Can be missed","The mansion guards only appear during the mansion rescue. The Cover materia is in the garden at Aeris' house."],["Watch for","Whole Eater and Hell House are in Sector 6, on the way to the market."],["Heavier scenes","Wall Market has adult jokes, the Honey Bee Inn, and a creepy mansion owner who picks a \"bride\". The inn is optional."]],
+[["Can be missed","Eligor in the train yard is the only enemy with the Striking Staff to steal. The pillar's flying guards are here only."],["Heavier scenes","The plate falls and many people die, including friends of the team. This may be the chapter to pause and talk."]],
+[["Can be missed","Enemy Skill is on floor 67, after the Sample:H0512 fight. Elemental needs the mayor's password on floor 62. The Turtle's Paradise flyer is on the floor 1 notice board."],["Watch for","Sense is in the Sector 5 and 6 playground before you climb."],["Heavier scenes","Prisoners in a laboratory, a trail of blood, and a murdered president. The scariest stretch so far."]],
+[["Nothing to miss","After this you leave the city, and the written part of the book ends. Ask Claude for the next chapters before you get here."]]];
 /* foes: level / health / weak to */
 const FOE={mp:'2/30/',hound:'3/42/',mono:'2/28/wind',grunt:'7/40/',ray:'4/18/lightning',sweeper:'8/140/lightning',blugu:'4/120/lightning, wind',chuse:'6/36/',proto:'4/100/lightning',rocket:'5/50/lightning',smogger:'8/90/',special:'9/60/',taste:'8/72/',grash:'8/42/',hedge:'6/40/ice',vice:'7/68/',whole:'9/72/',hell:'11/450/',lackey:'8/42/',scotch:'11/150/',ceasar:'8/120/ice',sahagin:'10/150/',crip:'8/100/',deen:'10/120/wind',ghost:'10/130/fire',eligor:'12/300/',aero:'11/190/wind, gravity',mgun:'8/155/lightning',laser:'8/155/lightning',vargid:'9/140/',gren:'10/130/',sword:'11/160/',mighty:'12/230/',hammer:'12/210/lightning',warn:'12/270/',moth:'13/260/lightning',sol3:'13/250/fire',brain:'15/240/holy',zen:'14/250/holy',scorp:'12/800/lightning',airb:'15/1200/lightning',aps:'18/1800/fire',reno:'17/1000/',h0512:'19/1000/',hundred:'18/1600/lightning',heli:'19/1000/lightning, wind',rufus:'21/500/',motor:'19/2600/lightning'};
 const FACT={cloud:['Weapon|Giant swords','Job|Sword for hire','Best at|Big sword hits'],barret:['Weapon|A gun for an arm','Job|Team leader','Best at|Hitting from far away'],tifa:['Weapon|Fighting gloves','Job|Runs the hideout','Best at|Punching combos'],aeris:['Weapon|Magic staffs','Job|Flower seller','Best at|Magic and healing'],red:['Weapon|Special hair clips','What is he?|A clever beast','Best at|A bit of everything'],
@@ -153,6 +127,8 @@ CH.forEach((c,ci)=>{for(const k in c.items)c.items[k].forEach(s=>{const[id,n,loo
 const chItems=i=>Object.values(IT).filter(x=>x.ci===i);
 
 /* state */
+/* books saved when there were eight chapters move to the matching one of six */
+const up=m=>m&&m.v===2?m:{...m,v:2,chapter:[0,1,1,2,2,3,4,5,6][m&&m.chapter|0]||0};
 const S={found:{},main:{}};let db=null,live=false,mode='opening';
 let tab='today',ctab='party',pageNo={},dad=null,sheet=null,pinBuf='',modal=null;
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -167,7 +143,7 @@ function note(t){const n=$('#note');n.hidden=!t;n.textContent=t||''}
 /* one write at a time, with the change shown straight away */
 let chain=Promise.resolve();
 function put(path,val){const[c,id]=path.split('/');
-  if(c==='state'){if(id==='main')S.main=val||{}}
+  if(c==='state'){if(id==='main')S.main=up(val)}
   else if(val)S[c]={...S[c],[id]:val};else{const o={...S[c]};delete o[id];S[c]=o}
   draw();if(!db){if(mode==='device')saveLocal();return}
   chain=chain.then(()=>val?db.doc(path).set(val):db.doc(path).delete()).catch(()=>note('That change did not save. Check the connection, then reopen the book.'))}
@@ -182,7 +158,7 @@ const P={reactor:'<path d="M20 100V52l14-18h32l14 18v48z" fill="#0f5148"/><path 
 /* Pictures come straight from the Final Fantasy Wiki when shown. If one fails: a picture proxy, then the book's own drawing. */
 const WIKI='https://static.wikia.nocookie.net/finalfantasy/images/',IMG={"scorp":"5/5e/Guard_scorpionFFVII.png","airb":"e/e8/Air_buster.png","aps":"b/b5/Aps.png","reno":"6/63/Reno_enemyFFVII.png","h0512":"1/1d/Sample_H0512FFVII.png","hundred":"c/c8/Hundred_gunnerFFVII.png","heli":"3/3d/Heli_gunnerFFVII.png","rufus":"5/5f/Rufus_enemyFFVII.png","motor":"0/03/MotorBall-ffvii-upright.png","mp":"0/0a/MP_FF7.png","hound":"1/14/Guard_Hound.png","mono":"7/78/Mono_Drive_FF7.png","grunt":"c/c6/Grunt_FF7.png","ray":"2/2d/1st_Ray_FF7.png","sweeper":"a/a0/Sweeper_FF7.png","blugu":"6/6a/Blugu_FF7.png","chuse":"4/44/Chuse_Tank_FF7.png","proto":"a/a1/Proto_Machinegun_FF7.png","rocket":"b/bd/Rocket_Launcher_FF7.png","smogger":"4/4d/Smogger_FF7.png","special":"2/26/Special_Combatant_FF7.png","taste":"4/4f/Blood_Taste.png","grash":"5/52/Grashtrike_FF7.png","hedge":"4/4a/Hedgehogpie.png","vice":"d/db/Vice_FF7.png","whole":"4/4a/Whole_Eater_FF7.png","hell":"a/a2/Hellhouse-calm.png","lackey":"d/d9/Corneos_Lackey_FF7.png","scotch":"b/b1/Scotch_from_FFVII_field_render.png","ceasar":"2/25/Ceasar_FF7.png","sahagin":"3/39/Sahagin_FF7.png","crip":"4/4b/Cripshay_FF7.png","deen":"1/1a/Deenglow_FVII.png","ghost":"6/67/Ghost_FF7.png","eligor":"5/5d/Eligor_FF7.png","aero":"7/7c/Aero_Combatant_FF7.png","mgun":"b/b1/Machinegun_FF7.png","laser":"6/60/Laser_Cannon_FF7.png","vargid":"1/1c/Vargid_Police_FF7.png","gren":"9/9c/Grenade_Combatant_FF7.png","sword":"4/43/Sword-Dance-FF7.png","mighty":"e/e4/Mighty_Grunt_FF7.png","hammer":"c/c1/Hammer-Blaster-FF7.png","warn":"9/93/Warning-Board-FF7.png","moth":"4/4e/Moth_Slasher_FF7.png","sol3":"a/a3/SOLDIER_3RD_FF7.png","brain":"a/a9/Brain_Pod_FF7.png","zen":"3/38/Zenene_FF7.png","cloud":"5/54/Cloud_Strife_from_FFVII_battle_render.png","barret":"2/2e/Barret_Wallace_from_FFVII_battle_render.png","tifa":"1/13/Tifa_Lockhart_from_FFVII_battle_render.png","aeris":"4/4f/Aeris_Gainsborough_from_FFVII_battle_render.png","red":"2/21/Red_XIII_from_FFVII_battle_render.png","buster":"3/35/BusterSword-ffvii-cloud.png","gatling":"a/a0/GatlingGun-ffvii-barret.png","assault":"3/30/AssaultGun-ffvii-barret.png","leather":"0/06/LeatherGlove-ffvii-tifa.png","gstick":"2/21/GuardStick-ffvii-aeris.png","metalk":"0/00/MetalKnuckle-ffvii-tifa.png","mrod":"f/fe/MythrilRod-ffvii-aeris.png","strike":"4/41/StrikingStaff-ffvii-aeris.png","hardedge":"9/94/Hardedge-ffvii-cloud.png","mclip":"5/53/Mythril_Clip_from_FFVII_concept_art.png"},
 /* one screenshot for the start of each chapter */
-SHOT=["b/b1/Train_station.png","a/a1/Sector7-ffvii.png","b/b9/Train-ffvii-2-p6s2.png","e/ed/S5Church-ffvii-rooftopdown.png","8/8f/Wall_market_south.png","6/66/Train_graveyard.png","6/67/ShinraBldg-ffvii-outside.png","4/4c/MidgarHighway-ffvii.png"];
+SHOT=["b/b1/Train_station.png","a/a1/Sector7-ffvii.png","e/ed/S5Church-ffvii-rooftopdown.png","6/66/Train_graveyard.png","6/67/ShinraBldg-ffvii-outside.png","4/4c/MidgarHighway-ffvii.png"];
 const src=p=>WIKI+encodeURI(p)+'/revision/latest';
 const art=id=>IMG[id]?`<img src="${src(IMG[id])}" data-pic="${id}" alt="${esc(IT[id].n)}" referrerpolicy="no-referrer" draggable="false">`:drawn(IT[id]);
 const slot=()=>'<span class="qm">?</span>';
@@ -342,9 +318,9 @@ draw();
 const LS='ff7book_v1',COL={state:'ff7State',found:'ff7Found'};
 const readLocal=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return {}}};
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({main:S.main,found:S.found}))}catch(e){note('This device would not save that change.')}}
-function useDevice(){if(mode==='device')return;db=null;mode='device';const l=readLocal();S.main=l.main||{};S.found=l.found||{};note('');draw()}
+function useDevice(){if(mode==='device')return;db=null;mode='device';const l=readLocal();S.main=up(l.main);S.found=l.found||{};note('');draw()}
 /* once per device: add anything it saved on its own to the shared book, never taking anything away */
-function merge(){let done;try{done=localStorage.getItem(LS+'_merged')}catch(e){done=1}if(done)return;const l=readLocal(),m=l.main||{},f=l.found||{},cut=S.main.resetAt||0;if(cut)m.chapter=0;
+function merge(){let done;try{done=localStorage.getItem(LS+'_merged')}catch(e){done=1}if(done)return;const l=readLocal(),m=up(l.main),f=l.found||{},cut=S.main.resetAt||0;if(cut)m.chapter=0;
   if((m.chapter|0)>(S.main.chapter|0)||m.pin&&!S.main.pin)put('state/main',{...S.main,pin:S.main.pin||m.pin||null,chapter:Math.max(m.chapter|0,S.main.chapter|0)});
   for(const id in f)if((f[id].at||0)>cut)if(!S.found[id]||(f[id].n|0)>(S.found[id].n|0))put('found/'+id,f[id]);
   chain.then(()=>{try{localStorage.setItem(LS+'_merged','1')}catch(e){}})}
@@ -356,7 +332,7 @@ function merge(){let done;try{done=localStorage.getItem(LS+'_merged')}catch(e){d
     const ref=p=>{const[c,id]=p.split('/');return F.doc(fs,COL[c],id)},api={doc:p=>({set:v=>F.setDoc(ref(p),v),delete:()=>F.deleteDoc(ref(p))})};
     const fail=e=>{clearTimeout(slow);if(mode==='opening'&&/permission/.test(e.code||''))useDevice();else if(mode!=='device')note('Lost touch with the saved book. Close it and open it again.')};
     for(const c in COL)F.onSnapshot(F.collection(fs,COL[c]),s=>{if(mode==='device')return;const o=raw[c]={};s.forEach(d=>o[d.id]=d.data());if(!s.metadata.fromCache)got.add(c);
-      if(c==='state'){S.main=o.main||{}}else S[c]=o;
+      if(c==='state'){S.main=up(o.main)}else S[c]=o;
       if(mode==='opening'&&got.size===2){clearTimeout(slow);note('');db=api;live=true;mode='shared';merge()}
       draw()},fail)}
   catch(e){note('Cannot reach the saved book. Check the connection, then open it again.')}})();
