@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FFVII adventure book</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#04221f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Oxanium:wght@600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#04221f;--deep:#021513;--slab:#0b3a34;--line:#1d5d52;--mako:#6ff2b4;--ink:#effff7;--dim:#a5cfc0;--gold:#ffc94d;--red:#ff6b57}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:600 16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}h1,h2,h3,.num{font-family:Oxanium,system-ui,sans-serif;font-weight:800;line-height:1.08}
+button,a.btn,label.btn{font:800 16px/1.2 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--slab);border:2px solid var(--line);border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation}
+button:disabled{opacity:.35;cursor:default}button:focus-visible,a:focus-visible,[contenteditable]:focus-visible,label:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.go{background:var(--mako);border-color:var(--mako);color:#03231a}.gold{background:var(--gold);border-color:var(--gold);color:#2b1b00}
+svg{display:block}.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+#app{height:100%;display:flex;flex-direction:column;max-width:1100px;margin:auto}
+.bar{height:6px;background:var(--deep);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mako);transition:width .6s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{display:flex;align-items:center;gap:12px;padding:8px 14px;flex:none}header h1{font-size:19px}header .bar{margin-top:6px}header>div{flex:1}header .num{color:var(--mako);font-size:17px;white-space:nowrap}
+header button{width:44px;padding:0;position:relative}.dot{position:absolute;top:-6px;right:-6px;background:var(--red);color:#1d0300;border-radius:10px;min-width:20px;height:20px;font-size:13px;line-height:20px;padding:0 5px}
+main{flex:1;min-height:0;padding:0 14px;display:flex;flex-direction:column;gap:8px}
+nav{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 14px max(8px,env(safe-area-inset-bottom))}
+nav button{flex-direction:column;gap:2px;font-size:13px;padding:5px 2px;background:none;border-color:transparent;color:var(--dim)}nav button[aria-current=page]{color:var(--mako);background:var(--slab)}
+#note{background:var(--gold);color:#2b1b00;padding:6px 14px;font-size:14px;flex:none}
+</style>
+<div id="app">
+<header><div><h1>Our FFVII adventure</h1><div class="bar"><i id="allbar" style="width:0"></i></div></div><span class="num" id="alln"></span>
+<button id="lock" aria-label="Dad's side"><svg class="ic"><use href="#i-lock"/></svg><span class="dot" id="lockn" hidden></span></button></header>
+<div id="note" role="status" hidden></div>
+<main id="view"><p style="margin:auto;color:var(--dim)">Opening the book</p></main>
+<nav id="nav" aria-label="Sections"></nav>
+</div>
+<style>
+.hero{flex:1 1 34%;min-height:90px;border-radius:16px;overflow:hidden;position:relative;background:#062c2b}.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero>div{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,#021513e6)}.hero h2{font-size:clamp(22px,5vw,36px)}.hero p{font-size:14px;color:var(--mako)}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}
+.mis{display:grid;gap:6px;flex:none}.mis>*{background:var(--slab);border:2px solid transparent;border-radius:12px;padding:6px 12px;min-height:46px;display:flex;align-items:center;gap:10px;font-size:16px;text-align:left;justify-content:flex-start;width:100%;line-height:1.2}.mis .done{border-color:var(--gold);color:var(--gold)}
+.mis b{margin-left:auto;font-family:Oxanium,sans-serif;white-space:nowrap}.big{width:100%;min-height:56px;font-size:19px;flex:none}
+.pg{flex:1;min-height:0;display:grid;gap:8px;touch-action:pan-y}
+.tile{background:var(--deep);border:2px dashed var(--line);border-radius:12px;padding:0;overflow:hidden;position:relative;display:flex;flex-direction:column;min-height:0;height:100%;width:100%;gap:0;color:var(--dim)}
+.tile .art{flex:1;min-height:0;width:100%;display:grid;place-items:center;overflow:hidden}.tile .art>*{width:100%;height:100%;object-fit:contain}
+.tile.on{border:2px solid var(--mako);background:var(--slab);color:var(--ink)}.tile.on.boss{border-color:var(--gold)}.tile small{font-size:13px;line-height:1.1;padding:3px 4px 5px;width:100%;text-align:center;overflow-wrap:anywhere}
+.tile.sil{border-style:solid;background:linear-gradient(#1f7a68,#0d4139)}.tile.sil img{filter:brightness(0);opacity:.9;padding:5px}img{-webkit-touch-callout:none;user-select:none;-webkit-user-drag:none}.tile .art img,.pic img{pointer-events:none}.tile.on.place .art img{object-fit:cover}.tile.on.mon .art img,.tile.on.boss .art img,.tile.on.party .art img{padding:4px}
+.tile .q{width:40%;max-width:44px;opacity:.5}.plinth{height:16%;width:78%;max-height:22px;background:linear-gradient(#2c6f63,#134840);border-radius:4px 4px 0 0;margin:0 auto;flex:none}
+.pager{flex:none;display:flex;align-items:center;justify-content:center;gap:14px;font-size:14px;color:var(--dim)}.pager button{width:52px;padding:0}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;flex:none}.tabs button{padding:4px 2px;font-size:13px;flex-direction:column;gap:2px;line-height:1.1}.tabs button[aria-pressed=true]{background:var(--mako);color:#03231a;border-color:var(--mako)}
+.card{flex:1;min-height:0;background:var(--slab);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}.card .scene{flex:1;min-height:60px;position:relative}.card .scene svg{position:absolute;inset:0;width:100%;height:100%}.card .txt{padding:12px 16px 14px;display:grid;gap:8px}
+.stamp{position:absolute;right:14px;top:14px;border:4px solid var(--gold);color:var(--gold);border-radius:50%;width:92px;height:92px;display:grid;place-items:center;text-align:center;transform:rotate(-12deg);font:800 14px/1.1 Oxanium,sans-serif;background:#021513cc}
+.ov{position:fixed;inset:0;background:#021513;z-index:5;display:flex;flex-direction:column;padding:12px 14px max(12px,env(safe-area-inset-bottom));gap:10px;align-items:stretch}.ov>.in{width:100%;max-width:720px;margin:auto;display:flex;flex-direction:column;gap:10px;min-height:0}.ov .full{flex:1;margin:0 auto}
+.pic{flex:1;min-height:80px;display:grid;place-items:center;overflow:hidden}.pic>*{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice button{flex-direction:column;min-height:92px;font-size:17px}.choice .ic{width:34px;height:34px}
+.pop{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.2) rotate(-20deg);opacity:0}}
+.orb{width:min(46vw,210px);aspect-ratio:1;border-radius:50%;border:0;margin:auto;background:radial-gradient(circle at 34% 28%,#fff,#a5ffd6 18%,#2bcf8c 48%,#05583e);animation:wob 1.1s infinite;color:#03231a;font-size:21px}@keyframes wob{50%{transform:scale(1.06) rotate(3deg)}}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:280px;margin:0 auto;width:100%}.keys button{font-size:22px;min-height:54px}
+.li{width:100%;height:100%;justify-content:flex-start;text-align:left;padding:4px 10px;font-size:15px;line-height:1.15}.li.on{border-color:var(--mako)}.li span{flex:1}.li em{font-style:normal;font-size:13px;color:var(--dim)}
+.dn{font-size:15px;line-height:1.35}.dn p{background:var(--slab);border-radius:12px;padding:10px 12px;height:100%;overflow:hidden}.dn b{color:var(--gold);display:block}
+@media(min-width:700px){.tile small{font-size:15px}.mis>*{font-size:18px;min-height:54px}nav button{font-size:15px}.dn{font-size:17px}}
+@media(max-height:560px){.mis>*{min-height:44px;font-size:15px}.big{min-height:48px;font-size:17px}.choice button{min-height:64px}.keys button{min-height:44px}}
+</style>
+<div id="ov"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-party" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M3 20c0-4 2.600-6 6-6s6 2 6 6M16 5a3.300 3.300 0 0 1 0 6.400M18 14.500c2 .8 3 2.700 3 5.500"/></symbol>
+<symbol id="i-boss" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3.500 5M17 6h3c0 3-1 5-3.500 5M12 14v4M8 20h8"/></symbol>
+<symbol id="i-mon" viewBox="0 0 24 24"><path d="M5 20V9L3 4l5 2h8l5-2-2 5v11l-3.500-2L12 20l-3.500-2zM9 11v1M15 11v1"/></symbol>
+<symbol id="i-mat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 11a4 4 0 0 1 4-4"/></symbol>
+<symbol id="i-sum" viewBox="0 0 24 24"><path d="M12 3l2.500 6.500L21 12l-6.500 2.500L12 21l-2.500-6.500L3 12l6.500-2.500z"/></symbol>
+<symbol id="i-place" viewBox="0 0 24 24"><path d="M12 21s7-6.500 7-11.500A7 7 0 0 0 5 9.500C5 14.500 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.400"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3v18M5 7h11l3 3-3 3H5zM8 21h8"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="1"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1"/></symbol>
+<symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 13l4.500 4.500L19 7"/></symbol>
+<symbol id="i-say" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></symbol>
+<symbol id="i-pic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 17l5-5 4 4 3-3 4 4"/><circle cx="16" cy="9" r="1.300"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 6 12 6s9.500 6 9.500 6-3.500 6-9.500 6-9.500-6-9.500-6z"/><circle cx="12" cy="12" r="2.600"/></symbol>
+</defs></svg>
+<script>
+{
+const VERSION='1.2';
+/* Totals only for anything not written up yet, so nothing ahead can leak from this file. */
+const KIND={party:['Friends',9,'We made a new friend!','party'],boss:['Hall of foes',41,'We beat a boss!','boss'],mon:['Monsters',223,'We beat a new monster!','mon'],mat:['Materia',67,'We found new materia!','mat'],sum:['Summons',16,'We found a summon!','sum'],place:['Places',48,'We reached a new place!','place']};
+const TOTAL=Object.values(KIND).reduce((a,k)=>a+k[1],0);
+/* id | name | look | line. The last chapter in the list is the end of what is written. */
+const CH=[
+{t:'The night raid',scene:'reactor',say:'Cloud and his new team sneaked into a giant reactor and made a daring escape.',items:{
+party:['cloud|Cloud|C|A quiet fighter with a very big sword.','barret|Barret|B|He is loud, he is brave, and he leads the team.'],
+place:['r1|No. 1 Reactor|reactor|A huge machine that drinks energy from the planet.','s8|Sector 8|city|Bright lights, busy streets, and guards everywhere.'],
+mat:['lightning|Lightning|#4fe08a|Zap! Great against machines.','ice|Ice|#4fe08a|A freezing cold blast.','restore|Restore|#4fe08a|Heals your friends.'],
+mon:['mp|MP|man|A guard on patrol.','hound|Guard Hound|dog|A guard dog with a nasty bite.','mono|Mono Drive|bot|A floating machine that casts fire.','grunt|Grunt|man|A soldier with blades on his arms.','ray|1st Ray|bot|A laser on the lookout.','sweeper|Sweeper|bot|A stomping robot with big guns.'],
+boss:['scorp|Guard Scorpion|bot|The first big boss. Watch out for that tail!']}},
+{t:'Under the plate',scene:'city',say:'The team hid out in the slums, and Tifa joined the adventure.',items:{
+party:['tifa|Tifa|T|Kind, strong, and amazing with her fists.'],place:['s7|Sector 7 Slums|city|The home base, with a secret hideout.'],
+mat:['fire|Fire|#4fe08a|A burst of flame.','all|All|#58b7ff|Makes one spell hit everybody.']}},
+{t:'The second reactor',scene:'reactor',say:'The next reactor was a trap! A giant robot attacked, and Cloud took a very big fall.',items:{
+place:['r5|No. 5 Reactor|reactor|Another giant machine, deep in the city.'],
+mon:['blugu|Blugu|crit|A floating blob that likes the dark.','chuse|Chuse Tank|crit|It rolls up and charges.','proto|Proto Machinegun|bot|A gun fixed to the spot.','rocket|Rocket Launcher|bot|It fires rockets. Duck!','smogger|Smogger|bot|A robot that puffs out smoke.','special|Special Combatant|man|A tougher kind of guard.','taste|Blood Taste|dog|A fierce beast with a long snout.','grash|Grashtrike|crit|A bug that shoots sticky thread.'],
+boss:['airb|Air Buster|bot|A giant robot. Hit it from behind!']}},
+{t:'The flower girl',scene:'church',say:'Cloud landed in a bed of flowers, met Aeris, and became her bodyguard.',items:{
+party:['aeris|Aeris|A|She grows flowers where nothing else will.'],
+place:['church|The old church|church|Flowers grow right through the floor.','s5|Sector 5 Slums|flower|Home to the prettiest garden in the city.'],
+mat:['cover|Cover|#c58bff|Jump in front to protect a friend.'],
+mon:['hedge|Hedgehog Pie|crit|A little spiky troublemaker.','vice|Vice|man|A sneaky thief who grabs and runs.','whole|Whole Eater|crit|A big bug with a big appetite.','hell|Hell House|house|It is a house. It fights!']}},
+{t:'The bright market',scene:'market',say:'The team tricked their way into a mansion, then tumbled down into the sewers.',items:{
+place:['wall|Wall Market|market|A noisy market full of odd shops.','sewer|The sewers|pipe|Smelly, dark, and full of monsters.'],mat:['steal|Steal|#ffd84f|Grab an item from a monster.'],
+mon:['lackey|Corneo\'s Lackey|man|He works for the boss of the mansion.','scotch|Scotch|man|Another of the mansion\'s guards.','ceasar|Ceasar|crit|A soggy sewer creature.','sahagin|Sahagin|fish|A fishy fighter with a spear.'],
+boss:['aps|Aps|crit|A sewer monster that makes giant waves.']}},
+{t:'Race to the tower',scene:'train',say:'They raced through a spooky train yard to save their home, but the plate came down.',items:{
+place:['yard|Train Graveyard|train|Old trains, and a few ghosts.','pillar|The great pillar|pillar|A tower that holds up the city above.'],
+mon:['crip|Cripshay|crit|A beetle that lives in old trains.','deen|Deenglow|ghost|A spooky floater that loves magic.','ghost|Ghost|ghost|Boo! It can vanish.','eligor|Eligor|ghost|A strange rider on wheels.','aero|Aero Combatant|man|A guard who can fly.'],
+boss:['reno|Reno|man|Fast, cheeky, and trouble.']}},
+{t:'The tallest building',scene:'pillar',say:'The team climbed a giant tower to rescue Aeris, and met a brave new friend.',items:{
+place:['hq|Shinra Building|pillar|Seventy floors. That is a lot of stairs.'],party:['red|Red XIII|R|A clever, four-legged friend with a fiery tail.'],
+mat:['sense|Sense|#ffd84f|Shows how strong an enemy is.','elemental|Elemental|#58b7ff|Adds magic power to swords and armour.','poison|Poison|#4fe08a|A green cloud that hurts over time.','eskill|Enemy Skill|#ffd84f|Learn the monsters\' own moves!'],
+mon:['mgun|Machine Gun|bot|A gun guarding the halls.','laser|Laser Cannon|bot|It shoots a hot beam.','vargid|Vargid Police|crit|A bug-like guard.','gren|Grenade Combatant|man|He throws grenades.','sword|Sword Dance|bot|A spinning machine of blades.','mighty|Mighty Grunt|man|It has a surprise under its armour.','hammer|Hammer Blaster|bot|It smashes with a giant hammer.','warn|Warning Board|bot|A sign that calls for help.','moth|Moth Slasher|bot|A fast, slicing robot.','sol3|SOLDIER:3rd|man|A member of an elite army.','brain|Brain Pod|crit|A gooey thing from a laboratory.','zen|Zenene|dog|A wild laboratory beast.'],
+boss:['h0512|Sample:H0512|crit|A laboratory monster with little helpers.','hundred|Hundred Gunner|bot|A tank covered in guns.','heli|Heli Gunner|bot|A flying gunner in the lift shaft.','rufus|Rufus|man|The new boss of Shinra, all in white.']}},
+{t:'The great escape',scene:'road',say:'A wild motorbike chase, one last boss, and the whole world is waiting outside.',items:{
+place:['road|Midgar Highway|road|The fast way out of the city.'],boss:['motor|Motor Ball|bot|A huge machine that chases you down the road.']}}];
+const NOTES=[
+[['Can be missed','Fight every monster here before the escape. You cannot come back to this reactor.'],['Heavier scenes','The mission is a bombing, and there is some swearing. Easy to talk about as "stopping the machine".']],
+[['Can be missed','The All materia is upstairs in the beginners\' hall. Get it now, as Sector 7 closes for good later.'],['Buy','Fire is sold in the Sector 7 item shop.']],
+[['Can be missed','The reactor is a one-time visit, so tick off its monsters as you go. Some are only met on the way there.']],
+[['Can be missed','Cover is in the garden at Aeris\' house.'],['Watch for','Whole Eater and Hell House are in Sector 6, on the way to the market.']],
+[['Can be missed','The mansion guards only appear during the mansion rescue.'],['Heavier scenes','Wall Market has adult jokes, the Honey Bee Inn, and a creepy mansion owner who picks a "bride". The inn is optional.']],
+[['Can be missed','Eligor in the train yard is the only enemy with the Striking Staff to steal. The pillar\'s flying guards are here only.'],['Heavier scenes','The plate falls and many people die, including friends of the team. This may be the page to pause and talk.']],
+[['Can be missed','Enemy Skill is on floor 67, after the Sample:H0512 fight. Elemental needs the mayor\'s password on floor 62. The Turtle\'s Paradise flyer is on the floor 1 notice board.'],['Watch for','Sense is in the Sector 5 and 6 playground before you climb.'],['Heavier scenes','Prisoners in a laboratory, a trail of blood, and a murdered president. The scariest stretch so far.']],
+[['Nothing to miss','After this you leave the city, and the written part of the book ends. Ask Claude for the next pages before you get here.']]];
+/* Always things that happen in the game. The numbers are the story pages where each one can be done. */
+const SPOTS=[['Win 5 battles',[0,2,3,4,5,6]],['Win a fight with nobody knocked out',[0,2,3,4,5,6]],['Use a Limit Break',[0,2,3,4,5,6,7]],['Beat an enemy with magic',[0,2,3,4,5,6,7]],['Heal a friend in battle',[0,2,3,4,5,6,7]],['Level up a character',[0,2,3,4,5,6,7]],['Open a treasure chest',[0,2,3,5,6]],['Save at a save point',[0,1,2,3,4,5,6]],['Buy something from a shop',[1,3,4]],['Put materia in a weapon',[1,2,3,4,5,6]],['Talk to 3 people in town',[1,3,4]]];
+const IT={},ORD={};for(const k in KIND)ORD[k]=[];
+CH.forEach((c,ci)=>{for(const k in c.items)c.items[k].forEach(s=>{const[id,n,look,line]=s.split('|');IT[id]={id,n,look,line,k,ci,no:ORD[k].length};ORD[k].push(id)})});
+const chItems=i=>Object.values(IT).filter(x=>x.ci===i);
+
+/* state */
+const S={found:{},claims:{},main:{},session:null,cleared:0};let db=null,live=false,mode='opening';
+let tab='today',ctab='mon',pageNo={},dad=null,sheet=null,pinBuf='',modal=null;
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ic=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const cur=()=>Math.min(Math.max(0,S.main.chapter|0),CH.length),chapter=()=>CH[Math.min(cur(),CH.length-1)];
+const has=id=>!!S.found[id],count=k=>ORD[k].filter(has).length,allCount=()=>Object.keys(IT).filter(has).length;
+const pending=()=>Object.entries(S.claims).filter(([,c])=>KIND[c.kind]).sort((a,b)=>a[1].at-b[1].at);
+const unopened=()=>Object.keys(IT).filter(id=>has(id)&&!S.found[id].shown);
+function note(t){const n=$('#note');n.hidden=!t;n.textContent=t||''}
+/* one write at a time, with the change shown straight away */
+let chain=Promise.resolve();
+function put(path,val){const[c,id]=path.split('/');
+  if(c==='state'){if(id==='main')S.main=val||{};if(id==='session')S.session=val;if(id==='score')S.cleared=val?val.cleared|0:0}
+  else if(val)S[c]={...S[c],[id]:val};else{const o={...S[c]};delete o[id];S[c]=o}
+  draw();if(!db){if(mode==='device')saveLocal();return}
+  chain=chain.then(()=>val?db.doc(path).set(val):db.doc(path).delete()).catch(()=>note('That change did not save. Check the connection, then reopen the book.'))}
+const ready=()=>{if(mode==='opening'){note('Still opening the saved book. Try again in a moment.');return false}return true};
+
+/* pictures drawn by the book itself, used until a real one is added */
+const G={bot:'<path d="M30 34h40v28H30zM38 62v16M62 62v16M30 42H18v16M70 42h12v16"/><circle cx="50" cy="47" r="7" fill="currentColor"/>',man:'<circle cx="50" cy="30" r="11"/><path d="M28 80c0-22 8-33 22-33s22 11 22 33M50 47v20"/>',dog:'<path d="M20 42l12-14 8 10h26l12 8v10H66v22M32 50v28M46 58v20M78 46l8-12"/><circle cx="33" cy="38" r="2.500" fill="currentColor"/>',crit:'<path d="M24 62c0-20 10-32 26-32s26 12 26 32c0 8-52 8-52 0zM30 34L22 20M70 34l8-14M32 70l-6 10M50 70v12M68 70l6 10"/><circle cx="42" cy="48" r="3" fill="currentColor"/><circle cx="58" cy="48" r="3" fill="currentColor"/>',ghost:'<path d="M28 78V44a22 22 0 0 1 44 0v34l-7-7-8 7-7-7-7 7-8-7z"/><circle cx="42" cy="45" r="3" fill="currentColor"/><circle cx="58" cy="45" r="3" fill="currentColor"/>',house:'<path d="M20 48l30-26 30 26M28 44v34h44V44M44 78V60h12v18M36 52h6M58 52h6"/>',fish:'<path d="M18 50c12-20 38-20 50 0-12 20-38 20-50 0zM68 50l16-14v28z"/><circle cx="34" cy="46" r="3" fill="currentColor"/>'};
+const P={reactor:'<path d="M20 100V52l14-18h32l14 18v48z" fill="#0f5148"/><path d="M34 34h32l-5-12H39z" fill="#1c7463"/><circle cx="50" cy="66" r="15" fill="#6ff2b4"/><circle cx="50" cy="66" r="8" fill="#eafff5"/><path d="M42 20q-8-8 0-18M56 20q8-9 1-18" stroke="#6ff2b4" stroke-width="4" fill="none"/>',city:'<path d="M4 100V60h16V42h14v24h12V30h18v36h10V48h14v52z" fill="#0f5148"/><path d="M24 50h6M24 60h6M50 38h8M50 50h8M50 62h8M78 58h6M78 70h6M9 70h7" stroke="#ffc94d" stroke-width="4"/>',church:'<path d="M20 100V56l30-26 30 26v44z" fill="#175a4e"/><path d="M50 30V10M43 17h14" stroke="#eafff5" stroke-width="4"/><path d="M40 100V72a10 10 0 0 1 20 0v28z" fill="#ffe9a6"/><path d="M26 98l0-9M34 98v-7M66 98v-7M74 98v-9" stroke="#ffc94d" stroke-width="6" stroke-linecap="round"/>',flower:'<path d="M50 100V56M50 84q-18-2-20-16M50 78q16-2 20-14" stroke="#36b67d" stroke-width="5" fill="none"/><g fill="#ffd84f"><circle cx="50" cy="28" r="10"/><circle cx="64" cy="38" r="10"/><circle cx="59" cy="54" r="10"/><circle cx="41" cy="54" r="10"/><circle cx="36" cy="38" r="10"/></g><circle cx="50" cy="43" r="9" fill="#fff6d6"/>',market:'<path d="M12 100V46h76v54z" fill="#43223a"/><path d="M8 46l8-18h68l8 18z" fill="#ff6b57"/><path d="M28 28l-5 18M43 28l-2 18M57 28l2 18M72 28l5 18" stroke="#ffe9a6" stroke-width="5"/><path d="M20 58h26v24H20zM56 58h24v42H56z" fill="#ffc94d"/>',pipe:'<circle cx="50" cy="52" r="36" fill="#1c5e53"/><circle cx="50" cy="52" r="27" fill="#021513"/><path d="M26 64q12-7 24 0t24 0v36H26z" fill="#3fae86"/>',train:'<path d="M18 26h64v54H18z" fill="#28695e"/><path d="M26 36h20v18H26zM54 36h20v18H54z" fill="#ffe9a6"/><circle cx="32" cy="82" r="8" fill="#021513"/><circle cx="68" cy="82" r="8" fill="#021513"/><path d="M4 94h92" stroke="#a5cfc0" stroke-width="4"/>',pillar:'<path d="M34 100V14h32v86z" fill="#1a6557"/><path d="M24 14h52v-8H24zM26 100V56h12v44zM62 100V44h12v56z" fill="#0f5148"/><path d="M42 24h16M42 36h16M42 48h16M42 60h16M42 72h16M42 84h16" stroke="#6ff2b4" stroke-width="5"/>',road:'<path d="M38 30h24l34 70H4z" fill="#17443d"/><path d="M50 36v8M50 54v12M50 78v18" stroke="#ffc94d" stroke-width="4"/><circle cx="50" cy="22" r="12" fill="#ff9a5c"/>'};
+/* Pictures come straight from the Final Fantasy Wiki when shown. If one fails: a picture proxy, then the book's own drawing. */
+const WIKI='https://static.wikia.nocookie.net/finalfantasy/images/',IMG={"scorp":"5/5e/Guard_scorpionFFVII.png","airb":"e/e8/Air_buster.png","aps":"b/b5/Aps.png","reno":"6/63/Reno_enemyFFVII.png","h0512":"1/1d/Sample_H0512FFVII.png","hundred":"c/c8/Hundred_gunnerFFVII.png","heli":"3/3d/Heli_gunnerFFVII.png","rufus":"5/5f/Rufus_enemyFFVII.png","motor":"0/03/MotorBall-ffvii-upright.png","mp":"0/0a/MP_FF7.png","hound":"1/14/Guard_Hound.png","mono":"7/78/Mono_Drive_FF7.png","grunt":"c/c6/Grunt_FF7.png","ray":"2/2d/1st_Ray_FF7.png","sweeper":"a/a0/Sweeper_FF7.png","blugu":"6/6a/Blugu_FF7.png","chuse":"4/44/Chuse_Tank_FF7.png","proto":"a/a1/Proto_Machinegun_FF7.png","rocket":"b/bd/Rocket_Launcher_FF7.png","smogger":"4/4d/Smogger_FF7.png","special":"2/26/Special_Combatant_FF7.png","taste":"4/4f/Blood_Taste.png","grash":"5/52/Grashtrike_FF7.png","hedge":"4/4a/Hedgehogpie.png","vice":"d/db/Vice_FF7.png","whole":"4/4a/Whole_Eater_FF7.png","hell":"a/a2/Hellhouse-calm.png","lackey":"d/d9/Corneos_Lackey_FF7.png","scotch":"b/b1/Scotch_from_FFVII_field_render.png","ceasar":"2/25/Ceasar_FF7.png","sahagin":"3/39/Sahagin_FF7.png","crip":"4/4b/Cripshay_FF7.png","deen":"1/1a/Deenglow_FVII.png","ghost":"6/67/Ghost_FF7.png","eligor":"5/5d/Eligor_FF7.png","aero":"7/7c/Aero_Combatant_FF7.png","mgun":"b/b1/Machinegun_FF7.png","laser":"6/60/Laser_Cannon_FF7.png","vargid":"1/1c/Vargid_Police_FF7.png","gren":"9/9c/Grenade_Combatant_FF7.png","sword":"4/43/Sword-Dance-FF7.png","mighty":"e/e4/Mighty_Grunt_FF7.png","hammer":"c/c1/Hammer-Blaster-FF7.png","warn":"9/93/Warning-Board-FF7.png","moth":"4/4e/Moth_Slasher_FF7.png","sol3":"a/a3/SOLDIER_3RD_FF7.png","brain":"a/a9/Brain_Pod_FF7.png","zen":"3/38/Zenene_FF7.png","cloud":"5/54/Cloud_Strife_from_FFVII_battle_render.png","barret":"2/2e/Barret_Wallace_from_FFVII_battle_render.png","tifa":"1/13/Tifa_Lockhart_from_FFVII_battle_render.png","aeris":"4/4f/Aeris_Gainsborough_from_FFVII_battle_render.png","red":"2/21/Red_XIII_from_FFVII_battle_render.png","r1":"c/ce/Battlebg-ffvii-reactor1-main.png","s8":"3/32/Battlebg-ffvii-sector8.png","s7":"a/a1/Sector7-ffvii.png","r5":"2/21/Battlebg-ffvii-reactor5-main.png","church":"c/cd/S5Church-ffvii-outside.png","s5":"9/96/Battlebg-ffvii-slums.png","wall":"6/6c/WallMarket-ffvii-bar.png","sewer":"e/e7/Battlebg-ffvii-sewer.png","yard":"1/10/Battlebg-ffvii-traingraveyard.png","pillar":"1/1a/Battlebg-ffvii-s7pillarstairs.png","hq":"7/7a/Battlebg-ffvii-shinrabldg.png","road":"1/15/Battlebg-ffvii-highway.png"},LATER=["Yi9iZS9ZdWZmaWVfS2lzYXJhZ2lfZnJvbV9GRlZJSV9maWVsZF9yZW5kZXIucG5n","Ni82ZC9DYWl0X1NpdGhfZnJvbV9GRlZJSV9iYXR0bGVfcmVuZGVyLnBuZw==","ZS9lNS9WaW5jZW50X1ZhbGVudGluZV9mcm9tX0ZGVklJX2JhdHRsZV9yZW5kZXIucG5n","Yy9jYy9DaWRfSGlnaHdpbmRfZnJvbV9GRlZJSV9iYXR0bGVfcmVuZGVyLnBuZw=="];
+const src=p=>WIKI+encodeURI(p)+'/revision/latest';
+const art=id=>IMG[id]?`<img src="${src(IMG[id])}" data-pic="${id}" alt="${esc(IT[id].n)}" referrerpolicy="no-referrer" draggable="false">`:drawn(IT[id]);
+const slot=k=>`<svg class="q" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:40%;height:40%"><use href="#i-${k}"/></svg>`;
+/* Shadows: every friend, plus the bosses and monsters on story pages already reached. Later foes stay blank. */
+function shadow(k,i){const id=ORD[k][i];if(k==='party')return id?IMG[id]:atob(LATER[i-ORD.party.length]||'');return (k==='boss'||k==='mon')&&id&&IT[id].ci<=cur()?IMG[id]:''}
+document.addEventListener('error',e=>{const m=e.target;if(!m||m.tagName!=='IMG')return;if(!m.dataset.retry){m.dataset.retry=1;m.src='https://wsrv.nl/?url='+encodeURIComponent(m.src.replace(/^https:\/\//,''))+'&w=600&output=webp';return}
+  if(m.dataset.sil){const t=m.closest('.tile');t&&t.classList.remove('sil');m.outerHTML=slot(m.dataset.sil)}else if(IT[m.dataset.pic])m.outerHTML=drawn(IT[m.dataset.pic])},true);
+function drawn(x){if(x.k==='place')return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${P[x.look]}</svg>`;
+  if(x.k==='mat')return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="${x.look}"/><path d="M18 60a34 34 0 0 0 64 0c-12 14-52 14-64 0z" fill="#021513" opacity=".35"/><ellipse cx="39" cy="35" rx="11" ry="7" fill="#fff" opacity=".85" transform="rotate(-30 39 35)"/></svg>`;
+  if(x.k==='party')return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="#0f5148" stroke="#6ff2b4" stroke-width="4"/><text x="50" y="66" text-anchor="middle" font-family="Oxanium,sans-serif" font-weight="800" font-size="46" fill="#effff7">${x.look}</text></svg>`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="color:${x.k==='boss'?'#ffc94d':'#a9f5d2'}">${G[x.look]}</svg>`}
+function scene(s){return `<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03211f"/><stop offset="1" stop-color="#16755f"/></linearGradient></defs><path fill="url(#sk)" d="M0 0h400v200H0z"/><circle cx="70" cy="46" r="18" fill="#d8ffe9" opacity=".85"/><path d="M0 200v-60h26v-22h30v34h22V96h28v50h30v-24h34v30h40v-40h26v24h30v-44h30v54h26v-28h30v32h48v82z" fill="#0c4a41"/><path d="M0 200v-26q100-22 200 0t200-4v30z" fill="#052b27"/><svg x="222" y="52" width="144" height="144" viewBox="0 0 100 100">${P[s]}</svg></svg>`}
+
+/* pager: fills the space with whole rows and pages sideways, so nothing scrolls */
+let ro=null;
+function pager(host,key,n,min,h,cell){const g=document.createElement('div'),f=document.createElement('div');g.className='pg';f.className='pager';host.append(g,f);
+  const go=d=>{pageNo[key]=(pageNo[key]||0)+d;fill()};let last='';
+  const fill=()=>{const W=g.clientWidth,H=g.clientHeight;if(!W||!H)return;const c=Math.max(1,Math.floor((W+8)/(min+8))),r=Math.max(1,Math.floor((H+8)/(h+8))),per=c*r,pages=Math.max(1,Math.ceil(n/per)),p=pageNo[key]=Math.min(pages-1,Math.max(0,pageNo[key]||0)),sig=[c,r,p].join();if(sig===last)return;last=sig;
+    g.style.gridTemplateColumns=`repeat(${c},minmax(0,1fr))`;g.style.gridTemplateRows=`repeat(${r},minmax(0,1fr))`;let s='';for(let i=p*per;i<Math.min(n,(p+1)*per);i++)s+=cell(i);g.innerHTML=s;
+    f.innerHTML=`<button data-d="-1" aria-label="Previous page" ${p?'':'disabled'}>${ic('l')}</button><span>${p+1} of ${pages}</span><button data-d="1" aria-label="Next page" ${p<pages-1?'':'disabled'}>${ic('r')}</button>`;f.style.visibility=pages>1?'visible':'hidden'};
+  f.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.d)};let x0=null;g.ontouchstart=e=>x0=e.touches[0].clientX;g.ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(d<0?1:-1)};
+  ro.observe(g);g._fill=fill;fill()}
+
+function tile(k,i){const id=ORD[k][i],on=id&&has(id)&&S.found[id].shown,wait=id&&has(id)&&!on,sh=on?'':shadow(k,i);
+  return `<button class="tile ${on?'on':sh?'sil':''} ${k}" ${on?`data-open="${id}"`:'data-blank="1"'} aria-label="${on?esc(IT[id].n):wait?'Ready to open':'Not found yet'}"><span class="art">${on?art(id):sh?`<img src="${src(sh)}" data-sil="${k}" alt="" referrerpolicy="no-referrer" draggable="false">`:slot(k)}</span>${k==='boss'?'<span class="plinth"></span>':''}${on?`<small>${esc(IT[id].n)}</small>`:''}</button>`}
+
+/* missions */
+const misProg=m=>m.k?Object.keys(IT).filter(id=>IT[id].k===m.k&&has(id)&&S.found[id].at>S.session.at).length:m.done?1:0;
+const misDone=m=>misProg(m)>=(m.k?m.n:1);
+function newSession(){if(!ready())return;const left={};for(const x of chItems(Math.min(cur(),CH.length-1)))if(!has(x.id))left[x.k]=(left[x.k]||0)+1;const L=[];
+  if(left.mon)L.push(left.mon>1?{t:'Beat 2 new monsters',k:'mon',n:2}:{t:'Beat a new monster',k:'mon',n:1});
+  const o=[left.place&&{t:'Reach a new place',k:'place',n:1},left.mat&&{t:'Find new materia',k:'mat',n:1},left.boss&&{t:'Beat a boss',k:'boss',n:1}].filter(Boolean).sort(()=>Math.random()-.5);if(o[0])L.push(o[0]);
+  const sp=SPOTS.filter(x=>x[1].includes(Math.min(cur(),CH.length-1))).map(x=>x[0]).sort(()=>Math.random()-.5);while(L.length<3)L.push({t:sp.pop(),done:false});put('state/session',{at:Date.now(),list:L,done:false})}
+function checkSession(){const s=S.session;if(!s||s.done||!s.list||!s.list.every(misDone)||dad)return;put('state/session',{...s,done:true});put('state/score',{cleared:S.cleared+1});chime([523,659,784,1047]);modal={type:'win'};drawOv()}
+
+/* views */
+function draw(){ro&&ro.disconnect();ro=new ResizeObserver(es=>es.forEach(e=>e.target._fill&&e.target._fill()));
+  $('#alln').textContent=`${allCount()} of ${TOTAL}`;$('#allbar').style.width=100*allCount()/TOTAL+'%';const pn=pending().length;$('#lockn').hidden=!pn;$('#lockn').textContent=pn;
+  $('#nav').innerHTML=[['today','home','Today'],['hall','boss','Hall of foes'],['col','grid','Collections'],['story','book','Story']].map(([k,i,t])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${ic(i)}${t}</button>`).join('');
+  const v=$('#view');v.innerHTML='';({today,hall,col,story})[tab](v);drawOv()}
+function today(v){const c=chapter(),its=chItems(CH.indexOf(c)),got=its.filter(x=>has(x.id)).length,s=S.session,u=unopened().length,pn=pending().length,end=cur()>=CH.length;
+  v.innerHTML=`<div class="hero">${scene(c.scene)}<div><h2>${end?'You left the city!':esc(c.t)}</h2><p>${end?'The next page is being written':`Page ${cur()+1}: ${got} of ${its.length} slots filled`}</p><div class="bar" style="margin-top:6px"><i style="width:${100*got/its.length}%"></i></div></div></div>
+  <div class="row sp"><h3 style="font-size:18px">${s&&!s.done?'Missions':'Ready to play?'}</h3><span style="font-size:14px;color:var(--gold)">Sessions cleared: ${S.cleared}</span></div>
+  ${s&&!s.done?`<div class="mis">${s.list.map((m,i)=>{const d=misDone(m);return `<button data-mis="${i}" class="${d?'done':''}" ${m.k?'aria-disabled="true"':''}>${ic(d?'ok':m.k?KIND[m.k][3]:'home')}<span>${esc(m.t)}</span><b>${m.k?Math.min(misProg(m),m.n)+'/'+m.n:d?'Done':'Tap'}</b></button>`}).join('')}</div>`:`<button class="big" data-act="session">Get three missions</button>`}
+  ${u?`<button class="big gold" data-act="open">Open ${u} new ${u>1?'discoveries':'discovery'}!</button>`:`<button class="big go" data-act="claim">We found something!</button>`}
+  <p style="font-size:14px;color:var(--dim);text-align:center;flex:none">${pn?`Waiting for Dad: ${pn}`:'Every discovery fills a slot in the book'}</p>`}
+function hall(v){v.innerHTML=`<div class="row sp"><h2 style="font-size:26px">Hall of foes</h2><span class="num" style="color:var(--gold)">${count('boss')} of ${KIND.boss[1]}</span></div>`;pager(v,'hall',KIND.boss[1],innerWidth>700?150:100,innerWidth>700?160:118,i=>tile('boss',i))}
+function col(v){v.innerHTML=`<div class="tabs">${['party','mon','mat','sum','place'].map(k=>`<button data-ctab="${k}" aria-pressed="${ctab===k}">${ic(k)}${KIND[k][0]}</button>`).join('')}</div><div class="row sp"><h2 style="font-size:23px">${KIND[ctab][0]}</h2><span class="num" style="color:var(--mako)">${count(ctab)} of ${KIND[ctab][1]}</span></div>`;const w=innerWidth>700;pager(v,ctab,KIND[ctab][1],w?125:78,w?125:84,i=>tile(ctab,i))}
+function story(v){const n=Math.min(cur()+1,CH.length),p=pageNo.story=Math.min(n-1,Math.max(0,pageNo.story??n-1)),c=CH[p],its=chItems(p),got=its.filter(x=>has(x.id)).length,past=p<cur();
+  v.innerHTML=`<h2 style="font-size:26px">The story so far</h2><div class="card"><div class="scene">${scene(c.scene)}${got===its.length?'<div class="stamp">Page complete</div>':''}</div><div class="txt"><h3 style="font-size:23px">${esc(c.t)}</h3><p style="font-size:18px">${past?esc(c.say):'This part is happening now!'}</p><div class="row sp"><span style="color:var(--gold)">${got} of ${its.length} slots filled</span>${past?`<button data-say="${esc(c.say)}">${ic('say')}Read it to me</button>`:''}</div></div></div>
+  <div class="pager"><button data-story="-1" aria-label="Earlier" ${p?'':'disabled'}>${ic('l')}</button><span>Page ${p+1}</span><button data-story="1" aria-label="Later" ${p<n-1?'':'disabled'}>${ic('r')}</button></div>`}
+
+/* overlays */
+const close=`<button data-act="close" aria-label="Close" style="width:48px;padding:0">${ic('x')}</button>`;
+function drawOv(){const o=$('#ov');
+  if(sheet||dad)o._h=null;if(sheet)return drawSheet(o);if(dad)return drawDad(o);if(!modal){o.innerHTML='';o._h=null;return}
+  const m=modal;let h='';
+  if(m.type==='claim')h=`<div class="row sp"><h2 style="font-size:26px">What did you find?</h2>${close}</div><div class="choice">${Object.entries(KIND).map(([k,d])=>`<button data-claim="${k}">${ic(d[3])}${d[2]}</button>`).join('')}</div>`;
+  if(m.type==='sent')h=`<h2 style="font-size:32px;text-align:center" class="pop">Sent to Dad!</h2><p style="text-align:center;font-size:18px">Once he says yes, you can open it.</p><button class="big go" data-act="close">Keep playing</button>`;
+  if(m.type==='win')h=`<div class="stamp pop" style="position:static;margin:auto;width:170px;height:170px;font-size:25px">Session cleared</div><h2 style="font-size:30px;text-align:center">All three missions done!</h2><button class="big gold" data-act="close">Hooray!</button>`;
+  if(m.type==='item'){const x=IT[m.id];h=`<div class="row sp"><h2 style="font-size:28px">${esc(x.n)}</h2>${close}</div><div class="pic ${m.fresh?'pop':''}" style="height:44vh;flex:none">${art(m.id)}</div><p style="font-size:20px;text-align:center">${esc(x.line)}</p><div class="row" style="justify-content:center"><button data-say="${esc(x.n+'. '+x.line)}">${ic('say')}Read it to me</button>${m.fresh?`<button class="go" data-act="${unopened().length?'open':'close'}">${unopened().length?'Open the next one':'Put it in the book'}</button>`:''}</div>`}
+  if(m.type==='orb')h=`<h2 style="font-size:30px;text-align:center">Something new!</h2><button class="orb" data-act="burst">Tap to open</button>`;
+  if(m.type==='pin')h=`<div class="row sp"><h2 style="font-size:26px">${S.main.pin?'Dad\'s PIN':'Choose a PIN'}</h2>${close}</div><p style="text-align:center">${m.msg||(S.main.pin?'Kids, no peeking!':'Four numbers the kids will not guess')}</p><p class="num" style="font-size:36px;text-align:center;letter-spacing:12px;height:42px" aria-label="${pinBuf.length} of 4 entered">${'●'.repeat(pinBuf.length)}${'○'.repeat(4-pinBuf.length)}</p><div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-key="${n}">${n}</button>`).join('')}<span></span><button data-key="0">0</button><button data-key="b" aria-label="Delete">${ic('l')}</button></div>`;
+  if(o._h===h)return;o._h=h;o.innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="in">${h}</div></div>`}
+
+/* Dad's side */
+function drawDad(o){const D=dad,pn=pending();o.innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="in full" id="dadin"><div class="row"><h2 style="font-size:22px;flex:1">Dad's side</h2>${close}</div>
+  <div class="tabs" style="grid-template-columns:repeat(3,1fr)">${[['claims','Claims'+(pn.length?` (${pn.length})`:'')],['list','Checklist'],['notes','Page notes']].map(([k,t])=>`<button data-dt="${k}" aria-pressed="${D.t===k}">${t}</button>`).join('')}</div></div></div>`;const v=$('#dadin');
+  const nav=`<div class="row sp"><button data-ch="-1" aria-label="Previous page" ${D.ch?'':'disabled'}>${ic('l')}</button><b style="text-align:center;font-size:15px">${D.ch+1}. ${esc(CH[D.ch].t)}${D.ch===cur()?' (now)':''}</b><button data-ch="1" aria-label="Next page" ${D.ch<CH.length-1?'':'disabled'}>${ic('r')}</button></div>`;
+  const add=h=>v.insertAdjacentHTML('beforeend',h);
+  if(D.t==='claims'&&!D.claim){if(!pn.length)return add('<p style="margin:auto;text-align:center;color:var(--dim)">Nothing waiting. When the kids tap "We found something!", it shows here.</p>');
+    pager(v,'claims',pn.length,300,62,i=>{const[id,c]=pn[i];return `<div class="row"><button class="li" data-cl="${esc(id)}">${ic(KIND[c.kind][3])}<span>${KIND[c.kind][2]}<br><em>${new Date(c.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}. Tap to choose which</em></span></button><button data-no="${esc(id)}" aria-label="Turn down" style="width:50px;padding:0">${ic('x')}</button></div>`});return}
+  if(D.t==='notes'){add(nav+'<div class="dn pg" id="nt" style="grid-auto-rows:minmax(0,1fr)"></div>');$('#nt').innerHTML=NOTES[D.ch].map(([a,b])=>`<p><b>${esc(a)}</b>${esc(b)}</p>`).join('');
+    add(D.ch===cur()?'<button class="big go" data-act="next">We have finished this page</button>':D.ch===cur()-1?'<button class="big" data-act="back">Go back to this page</button>':'');add(`<p style="font-size:13px;color:var(--dim);text-align:center">Version ${VERSION}. ${mode==='shared'?'Progress is shared between devices.':'Progress is saved on this device only.'}</p>`);return}
+  const kind=D.t==='claims'?S.claims[D.claim]?.kind:null;if(D.t==='claims'&&!kind){D.claim=null;return drawDad(o)}
+  const L=chItems(D.ch).filter(x=>!kind||x.k===kind);if(kind)add(`<p style="text-align:center">Which one? <b style="color:var(--gold)">${KIND[kind][0]}</b></p>`);add(nav);
+  if(!L.length)return add('<p style="margin:auto;color:var(--dim);text-align:center">None on this page. Try another with the arrows.</p>');
+  pager(v,'l'+D.ch+(kind||''),L.length,220,52,i=>{const x=L[i],on=has(x.id);return `<button class="li ${on?'on':''}" data-it="${x.id}">${ic(on?'ok':KIND[x.k][3])}<span>${esc(x.n)}<br><em>${on?'In the book':'Hidden'}</em></span></button>`})}
+function drawSheet(o){const x=IT[sheet.id],on=has(x.id);o.innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="in full"><div class="row sp"><h2 style="font-size:24px">${esc(x.n)}</h2><button data-act="shut" aria-label="Back" style="width:48px;padding:0">${ic('x')}</button></div><div class="pic">${art(x.id)}</div><p style="text-align:center;font-size:18px">${esc(x.line)}</p>
+  <button class="big ${on?'':'go'}" data-act="${on?'hide':'reveal'}">${on?'Take it back out of the book':'Reveal to the kids'}</button></div></div>`}
+/* sound */
+let ac;function chime(f){try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();f.forEach((n,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.13;o.type='triangle';o.frequency.value=n;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.5)})}catch(e){}}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.95;const v=speechSynthesis.getVoices().find(v=>v.lang==='en-GB');if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){note('Reading aloud is not available here.')}}
+const hash=p=>{let h=5381;for(const c of 'ff7'+p)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
+const openDad=()=>{modal=null;dad={t:pending().length?'claims':'list',ch:Math.min(cur(),CH.length-1),claim:null};draw()};
+function reveal(id){if(!ready())return;put('found/'+id,{at:Date.now(),shown:false});if(dad&&dad.claim){const c=dad.claim;dad.claim=null;put('claims/'+c,null)}sheet=null;draw()}
+
+const ACT={session:newSession,claim(){modal={type:'claim'};drawOv()},close(){if(dad){if(dad.claim){dad.claim=null;return drawOv()}dad=null}modal=null;draw();checkSession()},
+ open(){modal={type:'orb'};drawOv()},burst(){const id=unopened()[0];if(!id)return ACT.close();chime(IT[id].k==='boss'?[392,523,659,784,1047]:[659,784,1047]);modal={type:'item',id,fresh:true};put('found/'+id,{...S.found[id],shown:true})},
+ shut(){sheet=null;drawOv()},reveal(){reveal(sheet.id)},hide(){if(ready())put('found/'+sheet.id,null)},
+ next(){if(!ready())return;delete pageNo.story;put('state/main',{...S.main,chapter:cur()+1});dad.ch=Math.min(cur(),CH.length-1);drawOv()},back(){if(!ready())return;delete pageNo.story;put('state/main',{...S.main,chapter:cur()-1});drawOv()}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+  if(b.id==='lock'){pinBuf='';modal={type:'pin'};return drawOv()}
+  if(d.tab){tab=d.tab;return draw()}if(d.ctab){ctab=d.ctab;return draw()}if(d.act)return ACT[d.act]();if(d.say)return speak(d.say);
+  if(d.open){modal={type:'item',id:d.open};return drawOv()}if(d.blank){b.animate&&b.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],180);return}
+  if(d.story){pageNo.story+=+d.story;return draw()}
+  if(d.claim){if(!ready())return;const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);modal={type:'sent'};chime([523,784]);return put('claims/'+id,{kind:d.claim,at:Date.now()})}
+  if(d.mis){const m=S.session.list[+d.mis];if(m.k||!ready())return;const list=S.session.list.map((x,i)=>i===+d.mis?{...x,done:!x.done}:x);put('state/session',{...S.session,list});return checkSession()}
+  if(d.key){if(d.key==='b')pinBuf=pinBuf.slice(0,-1);else if(pinBuf.length<4)pinBuf+=d.key;if(pinBuf.length<4)return drawOv();if(!ready()){pinBuf='';return drawOv()}
+    if(!S.main.pin){put('state/main',{...S.main,pin:hash(pinBuf)});pinBuf='';return openDad()}const ok=hash(pinBuf)===S.main.pin;pinBuf='';if(ok)return openDad();modal={type:'pin',msg:'Not quite. Try again.'};return drawOv()}
+  if(d.dt){dad.t=d.dt;dad.claim=null;return drawOv()}if(d.ch){dad.ch+=+d.ch;return drawOv()}if(d.cl){dad.claim=d.cl;dad.ch=Math.min(cur(),CH.length-1);return drawOv()}if(d.no)return ready()&&put('claims/'+d.no,null);if(d.it){sheet={id:d.it};return drawOv()}});
+draw();
+
+/* saving: shared through Firebase; on this device only if Firebase refuses, or with #demo in the address */
+const LS='ff7book_v1',COL={state:'ff7State',found:'ff7Found',claims:'ff7Claims'};
+const readLocal=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return {}}};
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({main:S.main,session:S.session,cleared:S.cleared,found:S.found,claims:S.claims}))}catch(e){note('This device would not save that change.')}}
+function useDevice(){if(mode==='device')return;db=null;mode='device';Object.assign(S,readLocal());note('');draw();checkSession()}
+(async()=>{if(location.hash==='#demo')return useDevice();
+  const slow=setTimeout(()=>note('Cannot reach the saved book yet. Check the internet connection.'),10000);
+  try{const b='https://www.gstatic.com/firebasejs/10.12.2',[A,U,F]=await Promise.all([import(b+'/firebase-app.js'),import(b+'/firebase-auth.js'),import(b+'/firebase-firestore.js')]);
+    const auth=U.getAuth(A.initializeApp({apiKey:'AIzaSyBRPZgESoFpIrDzE50Jiav6hdtLWFOoWWM',authDomain:'project-sam-ae8b8.firebaseapp.com',projectId:'project-sam-ae8b8',appId:'1:314156956561:web:be0328726855484be0b830'},'ff7-book'));
+    await U.signInAnonymously(auth);const fs=F.getFirestore(auth.app),raw={},got=new Set();
+    const ref=p=>{const[c,id]=p.split('/');return F.doc(fs,COL[c],id)},api={doc:p=>({set:v=>F.setDoc(ref(p),v),delete:()=>F.deleteDoc(ref(p))})};
+    const fail=e=>{clearTimeout(slow);if(mode==='opening'&&/permission/.test(e.code||''))useDevice();else if(mode!=='device')note('Lost touch with the saved book. Close it and open it again.')};
+    for(const c in COL)F.onSnapshot(F.collection(fs,COL[c]),s=>{if(mode==='device')return;const o=raw[c]={};s.forEach(d=>o[d.id]=d.data());if(!s.metadata.fromCache)got.add(c);
+      if(c==='state'){S.main=o.main||{};S.session=o.session||null;S.cleared=o.score?o.score.cleared|0:0}else S[c]=o;
+      if(mode==='opening'&&got.size===3){clearTimeout(slow);note('');db=api;live=true;mode='shared';const l=readLocal();
+        /* first shared visit: bring over anything this device saved on its own */
+        if(!Object.keys(raw.state).length&&!Object.keys(raw.found).length&&l.main){put('state/main',l.main);if(l.session)put('state/session',l.session);if(l.cleared)put('state/score',{cleared:l.cleared});for(const id in l.found||{})put('found/'+id,l.found[id]);for(const id in l.claims||{})put('claims/'+id,l.claims[id])}}
+      draw();if(mode==='shared')checkSession()},fail)}
+  catch(e){note('Cannot reach the saved book. Check the connection, then open it again.')}})();
+}
+</script></body></html>
